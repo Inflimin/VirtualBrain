@@ -1,0 +1,345 @@
+\section{Variation}\label{sec:2.6}
+
+In Section~\ref{sec:2.5} we tried to draw the tangent to a Brownian path, and found that there is nowhere to put the ruler: the quotient of the movement by the time it took does not settle down to any number when the time is made short. So the path has no slope. But a path without a slope is still a path. The grain has wandered from the time $0$ to the time $T$, and it must have travelled some distance on the way. You might say: ``Then let us measure it the way a surveyor would. We walk along the path in short stretches, we add up the length of each stretch, and we get the distance. Why should that not give a number?'' It is a sensible plan, and we shall carry it out. What comes out of it is that the slope is not the only thing the grain's path lacks.
+
+\subsection{The distance travelled}\label{sec:2.6.1}
+
+Let us first do it for something we know, an ordinary function $f(t)$ on the interval from $0$ to $T$. We cut the interval into $L$ equal pieces, each of the length
+\[
+\Delta t=\frac TL ,
+\]
+with the points of division
+\[
+t_i=i\,\Delta t,\qquad i=0,1,\dots,L .
+\]
+During the step from $t_i$ to $t_{i+1}$ the function moves by the difference of its two values,
+\[
+f(t_{i+1})-f(t_i),
+\]
+and it does not matter whether the move is up or down, because a walker who goes down a hill has walked just as far as one who goes up. So the distance covered in that step is the absolute value of the move. In all the steps together the distance covered is
+\[
+\sum_{i=0}^{L-1}\big|f(t_{i+1})-f(t_i)\big| .
+\]
+Look at Figure~\ref{fig:2.6.a}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/s26_a.pdf}
+\caption{A smooth function $f$ on the interval from $0$ to $T$. The dots are the values of $f$ at the points $t_i$ of a grid of ten steps, and the dashed lines join them.}
+\label{fig:2.6.a}
+\end{figure}
+
+The dashed line is the walk we are measuring. It climbs, runs level for one step at the top, comes down below zero, runs level again at the bottom, and climbs back to where it started. That sum is the total of all the rises and all the falls, each counted as a positive number. If we make the steps shorter, we follow the curve more closely and we notice more of its small bends, so the sum can change. How does it change? Does it keep growing, or does it settle? We say that $f$ has \emph{finite variation} if the sums stay below some fixed number however small we make $\Delta t$. The number they settle on is called the \emph{variation} of $f$. If no fixed number can hold them, we say that $f$ has \emph{infinite variation}.
+
+\subsection{A function with a slope has finite variation}\label{sec:2.6.2}
+
+Suppose that $f$ has a slope at every point, and that the slope $f'(t)$ changes continuously with $t$. Then the sums cannot grow without limit, and we can see why from a fact of ordinary calculus, the mean value theorem. Take the chord that joins two points of the graph, say the ones at $t_i$ and $t_{i+1}$, and slide a ruler parallel to it until it just touches the curve somewhere between the two points. At the place where it touches, the curve has the same slope as the chord. In a formula this says that there is a number $\theta_i$ between $t_i$ and $t_{i+1}$ for which
+\[
+f(t_{i+1})-f(t_i)=\Delta t\,f'(\theta_i) .
+\]
+So every move is a short time $\Delta t$ multiplied by a slope. We take the absolute value of both sides and add over all the steps,
+\[
+\sum_{i=0}^{L-1}\big|f(t_{i+1})-f(t_i)\big|=\Delta t\sum_{i=0}^{L-1}\big|f'(\theta_i)\big| .
+\]
+Now let $M$ be the largest absolute value of the slope on the interval, which exists because the slope is continuous. Every one of the $L$ terms on the right is at most $M$, and so
+\[
+\Delta t\sum_{i=0}^{L-1}\big|f'(\theta_i)\big|\le L\,\Delta t\,M=T\,M .
+\]
+Whatever the number of steps, then, the sum never exceeds the number $T\,M$. This means that every function with a continuous slope has finite variation.
+
+Let us watch it happen for the sine function on the interval from $0$ to $1$,
+\[
+f(t)=\sin(2\pi t),\qquad M=2\pi,\qquad T\,M=2\pi ,
+\]
+where the slope $2\pi\cos(2\pi t)$ is at most $2\pi$ in absolute value. While the computer is adding up the moves, we let it add up their squares as well, for a reason that will be clear in a moment.
+\begin{lstlisting}
+import numpy as np
+
+T = 1.0
+for L in [10, 50, 250]:
+    dt = T / L
+    t = dt * np.arange(L + 1)                   # the points t_0, ..., t_L
+    f = np.sin(2 * np.pi * t)                   # f(t_i)
+    jumps = np.abs(f[1:] - f[:-1])              # |f(t_(i+1)) - f(t_i)|
+    print(L, round(np.sum(jumps), 4), round(np.sum(jumps**2), 4))
+print("bound T max|f'| =", round(2 * np.pi, 4))
+\end{lstlisting}
+It prints
+\begin{lstlisting}[language={}]
+10 3.8042 1.9098
+50 3.9921 0.3943
+250 3.9997 0.079
+bound T max|f'| = 6.2832
+\end{lstlisting}
+In the columns we have the number of steps, then the sum of the moves, then the sum of their squares. The second column creeps up and settles near $4$, which is right, because the curve goes up one unit, down two and up one again. It stays well below the bound $6.2832$, as it must. The third column does something else, and it falls fast: each time the number of steps is multiplied by five, the sum of squares becomes about five times smaller.
+
+That is no accident. Take the square of one move, which by the mean value theorem is
+\[
+\big(f(t_{i+1})-f(t_i)\big)^2=\Delta t^2\,f'(\theta_i)^2\le \Delta t^2\,M^2 ,
+\]
+and add over the $L$ steps,
+\[
+\sum_{i=0}^{L-1}\big(f(t_{i+1})-f(t_i)\big)^2\le L\,\Delta t^2\,M^2=T\,M^2\,\Delta t .
+\]
+So for a function with a continuous slope the sum of squared moves is at most a constant times $\Delta t$, and it goes to zero with $\Delta t$. Each move is of the size $\Delta t$ and its square of the size of $\Delta t$ squared. There are $L$ of them, with $L$ equal to $T$ divided by $\Delta t$, which add up to something of the size $\Delta t$. Keep this in mind. We are going to ask the same thing of a Brownian path, where a move over the time $\Delta t$ will be of the size of the square root of $\Delta t$, and not of $\Delta t$.
+
+\subsection{The same sum for the Brownian path}\label{sec:2.6.3}
+
+Now we do the same for the path of the grain. We cut the time into $L$ pieces of length $\Delta t$ as before, and write the movement of the grain during the step from $t_i$ to $t_{i+1}$ as
+\[
+\Delta W_i=W(t_{i+1})-W(t_i),\qquad i=0,1,\dots,L-1 .
+\]
+You will remember from Section~\ref{sec:2.1.2} that the second and the third condition tell us what these are like: each one is normal with mean zero and variance $\Delta t$, which we may write as
+\[
+\Delta W_i\sim\sqrt{\Delta t}\;Y,\qquad Y\sim\mathcal N(0,1),
+\]
+and increments of different steps are independent, because the steps may touch but do not overlap. Look at Figure~\ref{fig:2.6.b}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/s26_b.pdf}
+\caption{The sampled path of this section on the interval from $0$ to $T$, with $T$ taken as one, drawn with $16384$ steps. The dots are the values of the path at the points of a grid with $16$ steps, and the dashed lines join them.}
+\label{fig:2.6.b}
+\end{figure}
+
+This is the one path we shall keep using, and it was drawn with the random number generator \texttt{default\_rng(11)}. The thin line is the path on a grid so fine that it looks continuous. The dots keep only every thousand and twenty-fourth point of it. The dashed line through them is the walk of Figure~\ref{fig:2.6.a} again, with sixteen steps. Notice how much the thin line does between two dots which the dashed line knows nothing about. Is it legitimate to take a coarser grid in this way, simply by forgetting points? It is, because an increment over a long stretch of time is the sum of the increments over the short stretches inside it, which is how we filled in a path in Section~\ref{sec:2.3}. So the dots are a path drawn on the coarse grid, and every grid we shall use below is made from the same fine path in this way.
+
+For the function $f$ the sum of the absolute moves was bounded and the sum of the squares went to zero. What happens to the Brownian path? The sum of the squares is not hard to get at, because the square of an increment has an average that we know. The sum of the absolute values is harder. But the two are connected by a simple inequality. Every term of the sum of squares is a product,
+\[
+(\Delta W_i)^2=|\Delta W_i|\cdot|\Delta W_i| ,
+\]
+and one of the two factors is at most the largest increment of all, so that
+\[
+(\Delta W_i)^2\le\Big(\max_{0\le j\le L-1}|\Delta W_j|\Big)\,|\Delta W_i| .
+\]
+If we add this over all the steps, the largest increment comes out of the sum,
+\[
+\sum_{i=0}^{L-1}(\Delta W_i)^2\le\Big(\max_{0\le j\le L-1}|\Delta W_j|\Big)\sum_{i=0}^{L-1}|\Delta W_i| .
+\]
+Now we have a question for each of the three pieces. What does the sum on the left do when $\Delta t$ becomes small? What does the largest increment do? And what is left for the sum of the absolute values, on the right, if we know the answers to the other two? We take them in turn.
+
+\subsection{The sum of squares on average}\label{sec:2.6.4}
+
+The sum on the left is a random variable, because it is made from the increments, and we begin with its average. The expectation of a sum is the sum of the expectations, whatever the variables, as we know from Section~\ref{sec:1.6}. The increment has mean zero, so that its second moment is its variance, which by the second condition is the length of the step,
+\[
+\E\big[(\Delta W_i)^2\big]=\Var[\Delta W_i]=\Delta t .
+\]
+Therefore
+\[
+\E\Big[\sum_{i=0}^{L-1}(\Delta W_i)^2\Big]=\sum_{i=0}^{L-1}\E\big[(\Delta W_i)^2\big]=L\,\Delta t=T .
+\]
+That is a surprise, if we think of what happened to $f$. There the sum of the squares went to zero, and here its average is the number $T$ for every grid, however fine. Perhaps you will object: ``Each increment is small, so its square is smaller still, and a sum of small things cannot stay as big as $T$.'' But we are adding a great many of them. The $L$ squares are each about $\Delta t$ in size, and
+\[
+L\,\Delta t=T .
+\]
+For the function $f$ the squares were of the size of $\Delta t$ squared, because $f$ moves by $\Delta t$ times a slope, and then
+\[
+L\,\Delta t^2=T\,\Delta t ,
+\]
+which is small. The Brownian path moves by about the square root of $\Delta t$ in a time $\Delta t$, which is much more, because the square root of a small number is a good deal larger than the number.
+
+An average is only an average, though. Is the sum itself near $T$, or does it only average $T$ over a wide scatter? To decide this we need its variance, which means the average of its square, and in that there will be the fourth power of an increment. So we had better find out what that is.
+
+\subsection{The fourth moment of an increment}\label{sec:2.6.5}
+
+We have to find the average of the fourth power of an increment. The increment is a stretched standard normal variable, which is property B of Section~\ref{sec:1.9.4},
+\[
+\Delta W_i=\sqrt{\Delta t}\;Y,
+\]
+so that
+\[
+(\Delta W_i)^4=\Delta t^2\,Y^4 \qquad\text{and}\qquad \E\big[(\Delta W_i)^4\big]=\Delta t^2\,\E\big[Y^4\big] .
+\]
+What is the average of the fourth power of a standard normal variable $Y$? We met it already in Section~\ref{sec:1.9.7}, where it showed that two uncorrelated normal variables were not independent, and we shall do it again here, since it is short. The average is the integral of the fourth power of $z$ against the bell,
+\[
+\E\big[Y^4\big]=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}z^4\,e^{-z^2/2}\,dz .
+\]
+We integrate by parts, as we did for the variance in Section~\ref{sec:1.9.3}, after writing the integrand as
+\[
+z^4\,e^{-z^2/2}=z^3\cdot\frac{d}{dz}\Big(-e^{-z^2/2}\Big).
+\]
+This gives
+\[
+\int_{-\infty}^{\infty}z^4\,e^{-z^2/2}\,dz=\Big[-z^3e^{-z^2/2}\Big]_{-\infty}^{\infty}+3\int_{-\infty}^{\infty}z^2\,e^{-z^2/2}\,dz=0+3\sqrt{2\pi},
+\]
+where the boundary term is zero because the exponential kills every power of $z$, and where the remaining integral is the one that gave the variance in Section~\ref{sec:1.9.3}. Dividing by the square root of $2\pi$ we get
+\[
+\E\big[Y^4\big]=3 ,
+\]
+and so
+\[
+\E\big[(\Delta W_i)^4\big]=3\,\Delta t^2 .
+\]
+The second moment of an increment is $\Delta t$, and the square of that is $\Delta t$ squared, but the fourth moment is three times as large. It could not have been smaller. Jensen's inequality of Section~\ref{sec:1.7}, for the convex function that squares, applied to the squared increment, gives
+\[
+\E\big[(\Delta W_i)^4\big]\ge\Big(\E\big[(\Delta W_i)^2\big]\Big)^2=\Delta t^2 ,
+\]
+and for the normal variable it is exactly three times as large. Let us check the number on the computer, with a million increments of length $0.01$, made the way Section~\ref{sec:2.2} taught us, as the square root of $\Delta t$ times a standard normal number.
+\begin{lstlisting}
+import numpy as np
+
+rng = np.random.default_rng(4)
+M = 10**6                            # a million draws
+dt = 0.01
+Z = rng.standard_normal(M)           # standard normal numbers
+dW = np.sqrt(dt) * Z                 # increments of length dt
+
+print("E[Z^4]  ~", round(np.sum(Z**4) / M, 2))
+print("E[dW^4] ~", round(np.sum(dW**4) / M, 6), "  3 dt^2 =", round(3 * dt**2, 6))
+\end{lstlisting}
+It prints
+\begin{lstlisting}[language={}]
+E[Z^4]  ~ 2.98
+E[dW^4] ~ 0.000298   3 dt^2 = 0.0003
+\end{lstlisting}
+The average of the fourth powers comes out near three and not near one. The second line is the same fact with the length $0.01$ put in. It misses by two hundredths, which is not strange: a fourth power gives a great weight to the rare large values, so the average of a million of them still wobbles in the second decimal.
+
+\subsection{How much the sum of squares spreads}\label{sec:2.6.6}
+
+Now we can find the variance of the sum of squares. Remember that the variance is the average of the square minus the square of the average,
+\[
+\Var[X]=\E[X^2]-\big(\E[X]\big)^2 ,
+\]
+and call the sum of squares $S$,
+\[
+S=\sum_{i=0}^{L-1}(\Delta W_i)^2 ,
+\]
+so that we already know
+\[
+\E[S]=T .
+\]
+The average of the square of $S$ is the average of a double sum, in which the index of each factor runs over all the steps,
+\[
+\E[S^2]=\E\Big[\sum_{i=0}^{L-1}\sum_{j=0}^{L-1}(\Delta W_i)^2(\Delta W_j)^2\Big]=\sum_{i=0}^{L-1}\sum_{j=0}^{L-1}\E\Big[(\Delta W_i)^2(\Delta W_j)^2\Big].
+\]
+We separate the terms where the two indices are different from those where they are the same. If $i$ is not equal to $j$, the two steps do not overlap, so by the third condition $\Delta W_i$ and $\Delta W_j$ are independent. Independence, as we defined it in Section~\ref{sec:1.8}, means that the average of a product of any function of one with any function of the other is the product of the averages, and for the squares this gives
+\[
+\E\Big[(\Delta W_i)^2(\Delta W_j)^2\Big]=\E\big[(\Delta W_i)^2\big]\,\E\big[(\Delta W_j)^2\big]=\Delta t\cdot\Delta t=\Delta t^2 .
+\]
+There are $L$ choices for $i$, and for each of them $L$ minus one choices for $j$, so the number of such terms is
+\[
+L(L-1) .
+\]
+If $i$ is equal to $j$, the term is the fourth moment which we have just found, and there are $L$ of those. So
+\[
+\E[S^2]=L(L-1)\,\Delta t^2+3L\,\Delta t^2=L^2\Delta t^2+2L\,\Delta t^2 ,
+\]
+and since $L\,\Delta t$ is $T$,
+\[
+\E[S^2]=T^2+2\,T\,\Delta t .
+\]
+The variance is then
+\[
+\Var[S]=\E[S^2]-\big(\E[S]\big)^2=T^2+2\,T\,\Delta t-T^2=2\,T\,\Delta t .
+\]
+It goes to zero with $\Delta t$, and it does so at the same speed as $\Delta t$ itself. Is this good enough to say that the sum is close to $T$? Here Chebyshev's inequality of Section~\ref{sec:1.7.5} is what we want, because it needs only the average and the variance. For any positive number $a$, it says
+\[
+\P\big(|S-T|\ge a\big)\le\frac{\Var[S]}{a^2}=\frac{2\,T\,\Delta t}{a^2} .
+\]
+However small we choose $a$, the right side goes to zero when $\Delta t$ does. So when the steps are short, it becomes as improbable as we like that the sum of squares is as far as $a$ from $T$. Let us see how well this works, and check the variance at the same time. The computer draws twenty thousand paths on each of two grids, makes the sum of squares of each, and counts how often it is at least $0.1$ away from $T$.
+\begin{lstlisting}
+import numpy as np
+
+rng = np.random.default_rng(5)
+T, n = 1.0, 20000                    # n sampled paths
+print("L     mean    variance   2 T dt   P(|S-T|>=0.1)   Chebyshev")
+for L in [100, 1000]:
+    dt = T / L
+    dW = np.sqrt(dt) * rng.standard_normal((n, L))   # one row of L increments per path
+    S = np.sum(dW**2, axis=1)                        # sum of squared increments, one per path
+    outside = np.sum(np.abs(S - T) >= 0.1) / n       # fraction of paths with S at least 0.1 from T
+    print(L, round(np.mean(S), 3), round(np.var(S), 5), 2 * T * dt, outside, round(2 * T * dt / 0.1**2, 2))
+\end{lstlisting}
+It prints
+\begin{lstlisting}[language={}]
+L     mean    variance   2 T dt   P(|S-T|>=0.1)   Chebyshev
+100 0.999 0.01985 0.02 0.4771 2.0
+1000 1.0 0.002 0.002 0.025 0.2
+\end{lstlisting}
+We see that the mean is $T$ and the variance is $2\,T\,\Delta t$, to the number of digits shown, just as we derived. For a hundred steps Chebyshev allows a probability of $2.0$, which is no information at all, because a probability is never above one, and in fact the sum misses $T$ by $0.1$ or more in nearly half of the paths. For a thousand steps the bound is $0.2$ against a truth of $0.025$. The bound is crude, as it was in the coin game, but it goes the right way. The actual scatter closes up much faster than the bound requires. Look at Figure~\ref{fig:2.6.c}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/s26_c.pdf}
+\caption{The sum of the squared increments for $100$ sampled paths, on grids of $10$, $100$ and $1000$ steps. Every circle is one path, spread sideways only so that they do not overlap. The horizontal line is at the height $T$, which is one.}
+\label{fig:2.6.c}
+\end{figure}
+
+Along the bottom are the three grids and up the side is the value of the sum. For ten steps the circles lie anywhere between $0.2$ and $2.7$. For a hundred they lie between $0.7$ and $1.5$, and for a thousand they have crowded round the line at $T$. That is how a sum of squares can be random, with every path giving another value, and yet become, for short steps, practically the number $T$.
+
+\subsection{The largest step, and the variation of the path}\label{sec:2.6.7}
+
+There is one piece of the inequality left, the largest of the increments. Each increment has mean zero and variance $\Delta t$, which is small when the steps are short, but there are $L$ of them, and one might have thought that the largest of so many small numbers could stay large. It does not, because the path is continuous. We said in Section~\ref{sec:2.1.2} that Wiener showed the path can be taken continuous, and a path which is continuous on a closed interval cannot move by more than any given amount in a short enough time, anywhere in the interval at once. We take this from calculus without proving it. It means that
+\[
+\max_{0\le j\le L-1}|\Delta W_j|\to 0\qquad\text{when}\qquad \Delta t\to 0 .
+\]
+Now we can put the three pieces of the inequality together. We have one path to try it on, the one of Figure~\ref{fig:2.6.b}, and we let the computer cut it into coarser and coarser grids. For each grid it finds the sum of the squares, the largest increment and the sum of the absolute values, and last the quotient of the first by the second. That quotient is a lower bound for the sum of the absolute values, because dividing both sides of the inequality by the largest increment gives
+\[
+\sum_{i=0}^{L-1}|\Delta W_i|\ge\frac{\sum_{i=0}^{L-1}(\Delta W_i)^2}{\max_{0\le j\le L-1}|\Delta W_j|} .
+\]
+In the last column we put the average of the sum of the absolute values, which we shall work out in a moment.
+\begin{lstlisting}
+import numpy as np
+
+rng = np.random.default_rng(11)
+T, Lfine = 1.0, 2**14
+dW = np.sqrt(T / Lfine) * rng.standard_normal(Lfine)   # increments on the finest grid
+W = np.concatenate(([0.0], np.cumsum(dW)))             # W(t_i), with W(0) = 0
+
+print("L      sum sq   max    sum abs   sum sq/max   expected sum abs")
+for L in [4, 16, 64, 256, 1024, 4096, 16384]:
+    Wc = W[::Lfine // L]                 # keep every (Lfine/L)-th point: a path on the coarser grid
+    d = np.abs(Wc[1:] - Wc[:-1])         # |W(t_(i+1)) - W(t_i)|
+    print(L, round(np.sum(d**2), 3), round(np.max(d), 3), round(np.sum(d), 2),
+          round(np.sum(d**2) / np.max(d), 2), round(np.sqrt(2 * L * T / np.pi), 2))
+\end{lstlisting}
+It prints
+\begin{lstlisting}[language={}]
+L      sum sq   max    sum abs   sum sq/max   expected sum abs
+4 0.961 0.75 1.78 1.28 1.6
+16 0.709 0.57 2.53 1.24 3.19
+64 0.623 0.317 4.85 1.96 6.38
+256 1.013 0.204 13.19 4.96 12.77
+1024 1.026 0.123 25.61 8.31 25.53
+4096 1.012 0.062 51.55 16.36 51.06
+16384 1.001 0.03 102.21 33.43 102.13
+\end{lstlisting}
+The second column wanders for the coarse grids, where the variance $2\,T\,\Delta t$ is still large (with $4$ steps it is $0.5$), and from $256$ steps on it sits close to $T$, which is one. The largest increment in the third column falls from $0.75$ to $0.03$, roughly by half each time the number of steps is multiplied by four, which is how the square root of $\Delta t$ behaves. And the fifth column, the quotient, which is a lower bound for the sum of the absolute values, grows from $1.28$ to $33.43$. It keeps growing because the numerator stays near $T$ while the denominator goes to zero. Larger still is the fourth column, the sum of the absolute values itself, which is $102.21$ for the finest grid and grows without any sign of settling. Look at Figure~\ref{fig:2.6.d}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/s26_d.pdf}
+\caption{The sum of the absolute values of the increments, for grids of $4$ up to $16384$ steps, on a logarithmic scale on both axes. The solid line is the sampled path of this section, the dashed line the smooth function of Figure~\ref{fig:2.6.a}.}
+\label{fig:2.6.d}
+\end{figure}
+
+The dashed line is the sine function of Section~\ref{sec:2.6.2}, which stays at $4$ for these grids. Beside it the Brownian path climbs steadily. Since the scale is logarithmic on both sides and the line is nearly straight, the sum must grow like a power of $L$. Which power? We can work it out, because the average of the absolute value of an increment needs only the bell and an antiderivative which we know. For a standard normal $Y$,
+\[
+\E\big[|Y|\big]=\frac{2}{\sqrt{2\pi}}\int_0^{\infty}z\,e^{-z^2/2}\,dz=\frac{2}{\sqrt{2\pi}}\Big[-e^{-z^2/2}\Big]_0^{\infty}=\sqrt{\frac{2}{\pi}} ,
+\]
+and since $\Delta W_i$ is the square root of $\Delta t$ times such a variable, while
+\[
+L\sqrt{\Delta t}=L\sqrt{\frac TL}=\sqrt{L\,T},
+\]
+we get
+\[
+\E\Big[\sum_{i=0}^{L-1}|\Delta W_i|\Big]=L\sqrt{\Delta t}\,\sqrt{\frac2\pi}=\sqrt{\frac{2\,L\,T}{\pi}} .
+\]
+It grows like the square root of $L$, and that is the last column of the listing, which from $256$ steps on agrees with the fourth one to within half a unit.
+
+So the sum of the absolute moves has no fixed number to settle on. The path of the grain, between the times $0$ and $T$, has infinite variation. We can say it in the surveyor's language of the beginning of this section: the finer the ruler with which we walk along the path, the longer the path turns out to be, without end. The sum of the squares of the moves, on the other hand, is as steady as could be, and it goes to $T$. For every function with a continuous slope the same two sums do the opposite, with the absolute moves settling and the squares going to zero. So a path like this cannot have a continuous slope, since a continuous slope would have given a finite variation and squares that go to zero. That fits the missing tangent of Section~\ref{sec:2.5}.
+
+How much have we really shown? For the sum of squares we found its average and its variance, so we know that it is close to $T$ with a probability which becomes as large as we like, but we did not prove it for each path. For the largest increment we used the continuity of the path, which Section~\ref{sec:2.1} took from Wiener. And all the grids were made of equal steps. But none of this changes the conclusion.
+
+What is still missing is the equation we began with. In Section~\ref{sec:1.2} the right-hand side had a noise term $\xi(t)$, which we should like to think of as the slope of Brownian motion, and we now know that this slope does not exist, and that the path moves by the square root of $\Delta t$ in a step where a function with a slope would have moved by $\Delta t$ itself. What can be done with such a thing is the subject of Section~\ref{sec:2.7}.
+
+\begin{mainconcept}
+\begin{itemize}
+  \item For a function $f$ on the interval from $0$ to $T$, cut into $L$ steps of length $\Delta t$ with the points $t_i$, the distance travelled is the sum of the absolute moves, \[\sum_{i=0}^{L-1}\big|f(t_{i+1})-f(t_i)\big| .\] The function has finite variation if these sums stay bounded as $\Delta t$ goes to zero.
+  \item If $f$ has a continuous slope, the mean value theorem gives \[f(t_{i+1})-f(t_i)=\Delta t\,f'(\theta_i),\] so the sum is at most $T$ times the largest absolute value $M$ of the slope, while the sum of the squared moves satisfies \[\sum_{i=0}^{L-1}\big(f(t_{i+1})-f(t_i)\big)^2\le T\,M^2\,\Delta t ,\] which goes to zero.
+  \item For the increments of Brownian motion, \[\Delta W_i=W(t_{i+1})-W(t_i)=\sqrt{\Delta t}\,Y,\qquad \E\big[(\Delta W_i)^2\big]=\Delta t,\qquad \E\big[(\Delta W_i)^4\big]=3\,\Delta t^2 ,\] the last one because the standard normal variable $Y$ has \[\E\big[Y^4\big]=3 .\]
+  \item The sum of the squared increments has \[\E\Big[\sum_{i=0}^{L-1}(\Delta W_i)^2\Big]=T,\qquad \Var\Big[\sum_{i=0}^{L-1}(\Delta W_i)^2\Big]=2\,T\,\Delta t ,\] so by Chebyshev it is close to $T$ for short steps.
+  \item Since \[\sum_{i=0}^{L-1}(\Delta W_i)^2\le\Big(\max_{0\le j\le L-1}|\Delta W_j|\Big)\sum_{i=0}^{L-1}|\Delta W_i|,\] and the largest increment goes to zero by continuity of the path, the sum of the absolute increments goes to infinity: Brownian motion has infinite variation. On average this sum is \[\E\Big[\sum_{i=0}^{L-1}|\Delta W_i|\Big]=\sqrt{\frac{2\,L\,T}{\pi}} .\]
+  \item The squared increments add up to $T$, where for a function with a slope they add up to nothing. What this means for the noise term of an equation is the subject of Section~\ref{sec:2.7}.
+\end{itemize}
+\end{mainconcept}

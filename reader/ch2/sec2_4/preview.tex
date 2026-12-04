@@ -1,0 +1,10 @@
+\input{../preamble2.tex}
+\makeatletter
+\def\futurelabel#1#2{\expandafter\gdef\csname r@#1\endcsname{{#2}{}{}{}{}}}
+\input{/mnt/project-files/reader/ch2/ch1labels.tex}
+\futurelabel{sec:2.1}{2.1}\futurelabel{sec:2.1.2}{2.1.2}\futurelabel{sec:2.1.3}{2.1.3}\futurelabel{sec:2.1.4}{2.1.4}\futurelabel{sec:2.2}{2.2}\futurelabel{sec:2.5}{2.5}
+\makeatother
+\begin{document}
+\setcounter{section}{3}
+\input{section.tex}
+\end{document}

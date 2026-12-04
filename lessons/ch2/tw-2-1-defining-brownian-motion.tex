@@ -1,0 +1,305 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{virtualbrain}
+\title{Defining Brownian Motion}
+\begin{document}
+\maketitle
+
+\section{Many Small Kicks}
+\say{We finished Chapter 1 with an equation that gets a small random push at every step, and with two questions about the push that we could not answer. How big should it be, and what kind of random object is it? To find out, we shall look at something you can watch under a microscope. But first a quick piece of arithmetic from Chapter 1, because we shall need it at once. Work it out, and then we go and look at the grain.}
+Chapter 1 left us with a noisy equation, in which the noise \(\xi(t)\) has a strength \(\sigma\),
+\[
+\frac{dx}{dt} = -x + \sigma\,\xi(t),
+\]
+and with the idea that the noise is the sum of very many small independent kicks. For independent variables the variances add,
+\[
+\operatorname{Var}[X+Y]=\operatorname{Var}[X]+\operatorname{Var}[Y].
+\]
+Suppose a grain of pollen in water is hit by 100 independent kicks, each with mean 0 and variance 0.01.
+\begin{solve}
+\qid{tw21-recall-kicks}
+What is the variance of the total movement of the grain? Give a number.
+\accept{1}
+\mistake{0.01}{That is the variance of one kick. The movement is the sum of a hundred of them, and a hundred independent variances add.}
+\mistake{100}{That would be right if the hundred kicks were one kick copied a hundred times, since then the sum is a hundred times one kick, and \[100^2\cdot 0.01=100.\] These kicks are independent, so nothing is copied and the variances simply add.}
+\mistake{0.1}{That is the standard deviation of one kick. We want the variance of the sum, and for independent variables that is the sum of the variances.}
+\ifcorrect{Yes, a hundred times 0.01 is 1. And the Central Limit Theorem tells us more: the total of so many small independent kicks looks like a normal variable, whatever the single kicks looked like. That is exactly the grain's situation.}
+\hint{Independent variances add. How many are there, and how big is each?}
+\hint{Compute \[100\cdot 0.01\]}
+\end{solve}
+
+\section{A Grain in Water}
+\say{Robert Brown looked at pollen grains floating in water and saw that no grain ever keeps still. Each one wanders about, and nobody can say where it will go next. Einstein explained that the water is made of molecules which hit the grain from all sides, and Wiener, much later, gave the motion a solid mathematical basis. Here are five wanderings of the same kind of grain. Slide from one to the next and look at what they have in common, and what they do not.}
+Follow the grain along one line only, and measure its position from where we began to watch. We call the position \(W(t)\), where \(t\) is the time, running from 0 to a final time \(T\). The four times \(s\), \(t\), \(u\) and \(v\) are marked, and the two arrows show how far the grain moved from \(s\) to \(t\) and from \(u\) to \(v\).
+\begin{figslider}
+\vary{path}
+\start{1}
+\frame{/img/lessons/tw-2-1/path-1.png}{1}
+\frame{/img/lessons/tw-2-1/path-2.png}{2}
+\frame{/img/lessons/tw-2-1/path-3.png}{3}
+\frame{/img/lessons/tw-2-1/path-4.png}{4}
+\frame{/img/lessons/tw-2-1/path-5.png}{5}
+\caption{Five possible paths of the grain, with the same four times marked and the two movements shown by arrows.}
+\end{figslider}
+Every path starts at zero, wanders, goes away and comes back, and no path has a favourite direction. Yet no two are alike. A difference of two positions, such as
+\[
+W(t)-W(s),
+\]
+is called an increment of \(W\). For any fixed time \(t\) the position \(W(t)\) is a random variable, and the whole family of them, one for every \(t\), is a stochastic process. We can also think of it as a random function, where every outcome of the experiment gives one whole path.
+\ask{So is \(W(t)\) a number or a function?}{Both, in the way you look at it. For one fixed time it is a random number, and one outcome of the experiment gives a whole function of time, which is a path.}
+
+\section{The Speed Argument}
+\say{What can we say about the movement of the grain during a stretch of time? Molecules hit it a tremendous number of times in every second, and each hit is far too small to see. So the movement is a sum of very many small, independent pushes, and the water is at rest, so a push to the left is as likely as a push to the right. That fixes the shape and the mean. The variance is the thing to think about. A student has an idea, and I want you to find what is wrong with it.}
+So the movement of the grain in a stretch of time of length \(h\) is a normal variable with mean 0. Call its variance \(v(h)\). It must grow with \(h\), because a longer stretch holds more kicks. But how? A student says: ``The grain has a speed, and distance is speed times time, so a stretch twice as long should give a distance twice as big. The variance is the square of a distance, so it should be the square of the length,''
+\[
+v(h)=h^2.
+\]
+\begin{mcq}
+\qid{tw21-speed-flaw}
+What is wrong with the student's argument?
+\option*{The grain does not go straight ahead: the kicks come from all directions and partly cancel, so distance is not speed times time.}{Yes. The argument would be right for a grain moving in a straight line. Here the pieces are independent, and independent variances add, which we are going to use in a moment.}
+\option{The grain has no speed at all, so the word speed means nothing.}{It is not that the word is forbidden. It is that the grain keeps changing direction, so that the distance it gets from the start is far less than a steady speed would give. Distance equal to speed times time holds only for a straight line.}
+\option{Nothing is wrong: a longer stretch always gives a variance equal to its length squared.}{It is the natural first guess, so let us test it on the next screen. Cut a stretch in two halves and you will see that it cannot hold.}
+\option{Variance is not the square of a distance.}{It is. The variance is the average of the squared distance from the mean. What goes wrong is that the distance itself does not grow like the time.}
+\hint{Think of what happens to a grain that is hit from the left and from the right in turn.}
+\end{mcq}
+
+\section{Cutting a Stretch in Two}
+\say{Here is the short argument that settles the matter. Call v of h the variance of the movement during a stretch of length h. Suppose two stretches of the same length are alike, and two stretches that do not overlap give independent movements. Cut a stretch in two halves. The movement over the whole is the movement over the first half plus the movement over the second. Then the variances add, and you can test any guess against that.}
+Call \(v(h)\) the variance of the movement during a stretch of length \(h\). The whole movement is the first half plus the second half, which are independent and alike, so that
+\[
+v(h)=v\Big(\frac h2\Big)+v\Big(\frac h2\Big)=2\,v\Big(\frac h2\Big).
+\]
+Try the guess from the speed, the square of the length,
+\[
+v(h)=h^2.
+\]
+The right side is
+\[
+2\Big(\frac h2\Big)^2=\frac{h^2}{2},
+\]
+and that is not the left side. No! Now try a constant \(c\) times the length,
+\[
+v(h)=c\,h.
+\]
+The right side is
+\[
+2\,c\,\frac h2=c\,h,
+\]
+which is exactly the left side.
+\begin{mselect}
+\qid{tw21-which-variance}
+Which of these choices of \(v(h)\) satisfy the relation for every \(h\)? Tick all that apply.
+\option*{\(5h\)}{Yes. Here \[2\cdot 5\cdot\frac h2=5h,\] so the relation holds for any constant in front of \(h\).}
+\option*{\(h/10\)}{Yes, it is a constant times \(h\) again, so cutting the stretch in two gives back the same number.}
+\option{\(h^2\)}{The right side comes out at \[2\Big(\frac h2\Big)^2=\frac{h^2}{2},\] which is half of what we need. Doubling the length would then multiply the variance by four, but two halves can give only twice.}
+\option{\(h+1\)}{The right side is \[2\Big(\frac h2+1\Big)=h+2,\] which is one more than the left side. The extra 1 is counted twice, once in each half.}
+\option{\(\sqrt{h}\)}{It is tempting because it makes the standard deviation grow slowly, but the right side is \[2\sqrt{\frac h2}=\sqrt2\,\sqrt h,\] which is a different function from the left side.}
+\hint{Put each choice into the right side and see whether you get the left side back.}
+\end{mselect}
+
+\section{The Three Conditions}
+\say{So the variance is proportional to the length of the stretch. How big the constant is depends on the grain, the water and the temperature, and Einstein worked out how. For us it will be one, and any other value we can get afterwards by stretching. Now we have everything we want from the grain, and we can write it down as a definition, in three conditions. Fill in the blanks, and notice what each condition says about the water.}
+A stochastic process \(W(t)\) on the interval from 0 to \(T\) is called Brownian motion, or a standard Wiener process, if it satisfies three conditions. First, the grain starts at the origin,
+\[
+\mathbb{P}\big(W(0)=0\big)=1.
+\]
+Second, for any two times \(s\) and \(t\) with
+\[
+0\le s<t\le T,
+\]
+the increment is normal,
+\[
+W(t)-W(s)\sim\mathcal N(0,\,t-s),
+\]
+and its distribution depends only on the length of the stretch. This is called stationary increments, and it means that the water does not change while we watch. Third, increments over stretches that do not overlap are independent.
+\begin{blanks}
+\qid{tw21-blanks-conditions}
+The increment of \(W\) over a stretch has mean \blank{0} and variance \blank{t-s}, and increments over stretches that do not \blank{overlap} are independent.
+\chip{0}
+\chip{1}
+\chip{t-s}
+\chip{t}
+\chip{overlap}
+\chip{touch}
+\end{blanks}
+
+\section{Stretches That Touch}
+\say{The third condition says non overlapping, and it is worth being careful about what that allows. Stretches may touch at an end, but they may not share any time inside. Here are five pairs of quantities for a grain watched from zero to one. Decide which pairs the third condition makes independent. One of them contains a trap, because a position is not obviously an increment.}
+The third condition says that if
+\[
+0\le s\le t\le u\le v\le T,
+\]
+then the increments over the stretches from \(s\) to \(t\) and from \(u\) to \(v\) are independent. Remember that \(W(0)\) is zero, so a position \(W(t)\) is itself an increment, the one from 0 to \(t\).
+\begin{mselect}
+\qid{tw21-which-independent}
+Which pairs does the third condition make independent? Tick all that apply.
+\option*{\(W(0.5)-W(0.2),\;W(0.9)-W(0.5)\)}{Yes. The two stretches touch at 0.5 but do not overlap.}
+\option*{\(W(0.5),\;W(0.9)-W(0.5)\)}{Yes. Since \(W(0)\) is zero, the position \(W(0.5)\) is the increment from 0 to 0.5, and it touches the stretch from 0.5 to 0.9 without overlapping it.}
+\option*{\(W(0.3)-W(0.1),\;W(0.9)-W(0.6)\)}{Yes. The two stretches are apart, with nothing in common.}
+\option{\(W(0.6)-W(0.2),\;W(0.9)-W(0.4)\)}{The stretches from 0.2 to 0.6 and from 0.4 to 0.9 overlap between 0.4 and 0.6, so that the same kicks are in both and the condition says nothing.}
+\option{\(W(0.5),\;W(0.9)\)}{It is natural to think so, since we only gave the grain independent kicks. But \(W(0.9)\) contains the whole of \(W(0.5)\) as its first part, so they cannot be independent.}
+\hint{Write each quantity as increments from a start time to an end time, and ask whether the two stretches share more than an end point.}
+\end{mselect}
+
+\section{Where Is the Grain at One Time?}
+\say{Suppose we only ask where the grain is at one time t. Since W of zero is zero, the position is the same thing as the increment from zero to t, so the second condition tells us at once that it is normal, with mean zero and variance t. Drag t in the picture and watch the bell. How much wider does it get when the time grows? Make up your mind before you move it far.}
+Since \(W(0)\) is zero, the position \(W(t)\) is the increment from 0 to \(t\), and so
+\[
+W(t)\sim\mathcal N(0,\,t).
+\]
+This gives the mean and the second moment,
+\[
+\mathbb{E}[W(t)]=0,\qquad \mathbb{E}[W(t)^2]=t.
+\]
+Here is its density. Drag \(t\).
+\begin{iplot}
+\curve{exp(-x^2/(2*t))/sqrt(2*pi*t)}{the density of W(t) at time t}
+\xrange{-5}{5}
+\slider{t}{0.25}{4}{1}
+\end{iplot}
+All the bells are centred at zero, and the later time gives the wider one. The width is the standard deviation, the square root of \(t\), which is 0.5 at the time 0.25, 1 at the time 1, and 2 at the time 4.
+
+\section{Twice as Far}
+\say{Now think about what that picture says about patience. Suppose you watch a grain, and you want it to wander typically twice as far from the start as it does now. The student from before has an answer, and by now you know why it is tempting. Is it right? It is the same thing that happened in the coin game, where the spread of the total gain grew only like the square root of the number of tosses.}
+At time \(t\) the typical distance of the grain from the start is the standard deviation,
+\[
+\sqrt{t}.
+\]
+\begin{mcq}
+\qid{tw21-twice-as-far}
+How much longer must we wait for the grain to wander typically twice as far?
+\option*{Four times as long}{Yes. If \(t\) becomes \(4t\), the width becomes \[\sqrt{4t}=2\sqrt{t}.\]}
+\option{Twice as long}{This is the speed argument again, with distance proportional to time. It gives a width of \[\sqrt{2t}\approx 1.41\sqrt{t},\] which is only 41 percent more.}
+\option{Eight times as long}{It would give \[\sqrt{8t}\approx 2.83\sqrt{t},\] almost three times as far. The square root grows more slowly than that.}
+\option{Sixteen times as long}{That is the answer for a width four times as big, since \[\sqrt{16t}=4\sqrt{t}.\] We only want twice.}
+\hint{The width is the square root of the time. What time makes the square root twice as big?}
+\end{mcq}
+
+\section{Are W(t) and W(s) Independent?}
+\say{Next we ask how the position at one time is connected with the position at another. If the grain is on the positive side at time s, is it likely to be on the positive side at a later time t as well? We shall find the answer from the average of the product. But a student has a quick answer, and I want you to say what is wrong with it. Take your time, and write it as you would explain it to a friend.}
+Take two times \(s\) and \(t\), with \(t\) the larger. We ask for the average of the product,
+\[
+\mathbb{E}[W(t)W(s)].
+\]
+A student says: ``The third condition makes the movements independent, so \(W(t)\) and \(W(s)\) are independent, the average of the product is the product of the averages, and that is zero.'' Notice how \(W(t)\) is built from \(W(s)\):
+\[
+W(t)=W(s)+\big(W(t)-W(s)\big).
+\]
+\begin{freeresponse}
+\qid{tw21-flaw-independent}
+What is wrong with the student's argument?
+\keypoint{The third condition is about increments over stretches that do not overlap, and W(t) is not such an increment of W(s).}
+\keypoint{W(t) contains W(s) as its first part, so the two cannot be independent.}
+\keypoint{The pieces that are independent are W(s) and the later increment, which is where the answer will come from.}
+\modelanswer{The third condition speaks of increments over stretches that do not overlap, and \(W(t)\) is not one of those next to \(W(s)\): the stretch from 0 to \(t\) covers the stretch from 0 to \(s\). Written out, \(W(t)\) is \(W(s)\) plus the later increment, so \(W(s)\) is part of \(W(t)\), and a variable cannot be independent of a part of itself. What is independent of \(W(s)\) is the later increment, from \(s\) to \(t\), and that is the piece we shall use.}
+\end{freeresponse}
+
+\section{Multiplying It Out}
+\say{So let us do it properly. We put the split of W of t into the product and multiply out. The first term is the second moment of W of s, which we know is s. For the second term, the two pieces are increments over stretches that touch but do not overlap, so by the third condition they are independent, and the average of the product is the product of the averages. Both averages are zero. Follow the lines, and then we look at the answer.}
+Put the split into the product and multiply out,
+\[
+\mathbb{E}[W(t)W(s)]=\mathbb{E}[W(s)^2]+\mathbb{E}\big[(W(t)-W(s))W(s)\big].
+\]
+The first term is the second moment we found, equal to \(s\). In the second term, \(W(s)\) is the increment from 0 to \(s\), and the other factor is the increment from \(s\) to \(t\). They touch but do not overlap, so they are independent. For independent variables the average of the product is the product of the averages,
+\[
+\mathbb{E}\big[(W(t)-W(s))W(s)\big]=0\cdot 0=0.
+\]
+Therefore, for \(t\) larger than \(s\),
+\[
+\mathbb{E}[W(t)W(s)]=s.
+\]
+If \(t\) is smaller than \(s\), we exchange the two names and get \(t\). So for any two times
+\[
+\mathbb{E}[W(t)W(s)]=\min(s,t).
+\]
+\ask{Why may the two stretches touch?}{A stretch has a length, and two stretches that only share the end point share no kicks at all, because a single moment of time has no length. Overlapping means sharing a stretch of positive length.}
+
+\section{The Average of the Product}
+\say{Here is what that result looks like for a fixed s, as a function of the later time t. Slide s and look at where the line bends. Up to s it climbs, and after s it goes flat. Why should it go flat? Whatever the grain does after time s is independent of where it was at s, and it has mean zero, so it adds nothing to the average of the product. Then try one yourself, with numbers.}
+Here is the average of \(W(t)W(s)\) for a fixed \(s\), as a function of the later time \(t\). Slide \(s\).
+\begin{figslider}
+\vary{s}
+\start{2}
+\frame{/img/lessons/tw-2-1/min-25.png}{0.25}
+\frame{/img/lessons/tw-2-1/min-50.png}{0.5}
+\frame{/img/lessons/tw-2-1/min-75.png}{0.75}
+\caption{The average of W(t)W(s) for a fixed s as the later time t runs from 0 to 2.}
+\end{figslider}
+The line climbs until \(t\) reaches \(s\) and then stays flat. Since both means are zero, this number is also the covariance, and it is positive: a grain which is on the positive side at time \(s\) tends to be on the positive side later too.
+
+For two times we may take \(0.3\) and \(0.8\), and recall that for any two times
+\[
+\mathbb{E}[W(t)W(s)]=\min(s,t).
+\]
+\begin{solve}
+\qid{tw21-min-number}
+What is the average of the product of \(W(0.3)\) and \(W(0.8)\)? Give a number.
+\accept{0.3}
+\mistake{0.8}{That is the larger time, the variance of \(W(0.8)\). The part of \(W(0.8)\) that comes after 0.3 is independent of \(W(0.3)\) and adds nothing, so only the smaller time counts.}
+\mistake{0.24}{That is the product of the two times, which is what you get if you multiply the two variances. The formula is the smaller of the two times.}
+\mistake{0}{That is the student's answer from before. But \(W(0.8)\) contains \(W(0.3)\) as its first part, so the two are positively related and the average cannot be zero.}
+\ifcorrect{Yes, 0.3. The grain keeps a memory of where it was at 0.3, and everything it does afterwards averages to nothing.}
+\hint{Which of the two times is the smaller?}
+\hint{Use \[\min(s,t)\] with the numbers 0.3 and 0.8.}
+\end{solve}
+
+\section{Can the Computer Show It?}
+\say{Can we see this number come out of a computer? We let the computer draw W of s as a normal variable with variance s, add to it an independent normal variable with variance equal to the length of the stretch from s to t, which gives W of t, and then average the product over two hundred thousand pairs. Look at how the cloud of points tilts, for the two pairs of times. Then tell me what this experiment really shows.}
+The computer draws \(W(s)\) with variance \(s\), adds an independent normal variable with variance equal to the length of the stretch from \(s\) to \(t\), and averages the product over 200000 pairs. Here are the first 1500 pairs for two choices of the times. Slide from one to the other.
+\begin{figslider}
+\vary{times (s, t)}
+\start{1}
+\frame{/img/lessons/tw-2-1/pairs-50-100.png}{0.5 and 1}
+\frame{/img/lessons/tw-2-1/pairs-25-75.png}{0.25 and 0.75}
+\caption{Pairs of W(s) and W(t) drawn by the computer, with the average of the product over all 200000 pairs in the title.}
+\end{figslider}
+The cloud leans to the upper right, because a grain on the positive side at \(s\) tends to be on the positive side at \(t\). The averages come out as 0.50 and 0.25, which are the smaller times. A student says: ``It agrees with the formula, so the computer has confirmed the definition.''
+\begin{mcq}
+\qid{tw21-computer-test}
+What does the agreement really show?
+\option*{Only that our arithmetic is right: we built the pairs from the definition, so the computer cannot test the definition.}{Yes. We drew \(W(s)\) and the later increment from the definition, so that the formula had to come out. What the experiment checks is our calculation of it.}
+\option{That the definition is right for real grains of pollen.}{A real grain would have to be watched under a microscope. The computer only follows the rules that we gave it.}
+\option{That the formula holds for every pair of times.}{We tried two pairs. Two cases agreeing is evidence for a formula, but it is the derivation, not the computer, which gives it for all times.}
+\option{Nothing, because random numbers cannot give an exact average.}{The average is not exact, since it uses 200000 pairs, but it comes out at two decimals. What it checks is the arithmetic.}
+\hint{Where did the computer get its pairs from?}
+\end{mcq}
+
+\section{Do the Conditions Agree?}
+\say{There is one more doubt. We have asked for a lot at once: every increment normal, the variance equal to the length, and increments independent. Could the conditions quarrel? Cut the stretch from zero to t at a time s, and add the two pieces. We can see the whole thing in numbers by trying the speed argument one last time, and looking at what happens to the conditions when we use it.}
+Cut the stretch at \(s\), so that
+\[
+W(t)=W(s)+\big(W(t)-W(s)\big).
+\]
+The pieces are independent and normal, and for independent normal variables the means add and the variances add,
+\[
+\mathcal N(0,s)+\mathcal N(0,t-s)=\mathcal N(0,t),
+\]
+which is what the second condition gives for \(W(t)\) directly. So the conditions agree, wherever we cut. Now suppose instead that the variance of an increment were the square of the length of its stretch, and cut at the time 0.5 the stretch from 0 to 1. The two pieces would be
+\[
+\mathcal N(0,\,0.5^2)\quad\text{and}\quad\mathcal N(0,\,0.5^2).
+\]
+\begin{solve}
+\qid{tw21-quarrel}
+What variance does the sum of the two independent pieces have?
+\accept{0.5}
+\accept{1/2}
+\mistake{1}{That is the square of the whole length, which this rule gives for \(W(1)\) directly. The sum of the two pieces comes out differently, so the rule quarrels with itself.}
+\mistake{0.25}{That is the variance of one piece. The sum has two independent pieces, which means that the variances add.}
+\ifcorrect{Yes, 0.5. But the rule itself says that \(W(1)\) has the variance \[1^2=1,\] so we get two different answers and the conditions quarrel. With the variance equal to the length we get \[0.5+0.5=1\] every time, which is why it had to be proportional to the length and not to its square.}
+\hint{Each piece has the variance 0.25. What is the sum?}
+\hint{Compute \[0.5^2+0.5^2\]}
+\end{solve}
+
+\section{Where We Stand}
+\say{So here is where we stand. Brownian motion is a process which starts at zero, with increments that are normal with variance equal to the length of the stretch, and independent over stretches that do not overlap. Wiener showed that such a process exists, and that its path can be taken continuous. But the definition gives no formula for a path. It only tells us how the increments behave. How can a computer draw one, then?}
+We now have the grain as a definition. The process starts at the origin, its increments over a stretch are normal with mean 0 and variance equal to the length, and increments over stretches that do not overlap are independent. Out of it came the position at one time,
+\[
+W(t)\sim\mathcal N(0,t),
+\]
+and the position at two times,
+\[
+\mathbb{E}[W(t)W(s)]=\min(s,t).
+\]
+The definition does not give us a formula for a path, and so we cannot yet draw one. If we cut the time from 0 to \(T\) into many short stretches of the same length, the definition tells us what the movement over each is like, and we may add the movements one after another. How this is done, and what it gives, is the subject of the next section. The full argument is in Section 2.1 of the reader.
+\end{document}

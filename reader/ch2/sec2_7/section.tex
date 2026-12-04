@@ -1,0 +1,433 @@
+\section{What This Has to Do with SDEs}\label{sec:2.7}
+
+In Chapter~1 we followed an equation with a push in it,
+\[
+\frac{dx}{dt}=-x+\sigma\,\xi(t),\qquad x(0)=1,\qquad \sigma=0.3,
+\]
+and twice we put off the same two questions. When the computer drew the runs of Section~\ref{sec:1.1.1} it gave $x$ a small random push at every step of length $0.001$, and we said that exactly how big the push must be was a subtle point, which belonged to Chapter~2. Then, in Section~\ref{sec:1.2.5}, we wrote down a formula for the thin lines, and it turned out to be only as good as the integral of $\xi(t)$ in it, because nobody had said what $\xi(t)$ really is. Since then we have been busy with something that looks quite different, a grain of pollen wandering about in water. What has the grain to do with the push?
+
+\subsection{The push and the path of the grain}\label{sec:2.7.1}
+
+Let us think again about what the source is meant to do. It pushes $x$ a little at every moment, and since the pushes at different moments have nothing to do with each other, we may ask whether we know anything that behaves in that way. We do. You will remember from Section~\ref{sec:2.1.2} that the increments of $W$ over stretches which do not overlap are independent, and that over a stretch of length $\Delta t$ the increment has mean zero and variance $\Delta t$. So the push which the source delivers during a short stretch of time is the kind of thing that $W$ does over that stretch. If the stretch begins at the time $t$,
+\[
+\xi(t)\,\Delta t\approx W(t+\Delta t)-W(t),
+\]
+and if we divide by $\Delta t$, the right side is the slope of a chord of the path,
+\[
+\xi(t)\approx\frac{W(t+\Delta t)-W(t)}{\Delta t}.
+\]
+This looks like the derivative of $W$, and the lecture says it just that way: pretend that
+\[
+\frac{dW}{dt}=:\xi(t),
+\]
+and call this $\xi(t)$ \emph{white noise}, a source in which nothing at one time is correlated with anything at another. The equations we are going to study are then, as in Section~\ref{sec:1.2.5},
+\[
+\frac{dx}{dt}=f(x,t)+\xi(t)\,g(x,t),
+\]
+with $f$ and $g$ given functions.
+
+You may object: ``We found in Section~\ref{sec:2.5} that $W$ has no derivative at any time, and in Section~\ref{sec:2.6} that the sum of the sizes of the increments grows without bound when the steps get small. How can you write a derivative of $W$ at all?'' That is right. We cannot, if it is to be a function with a value at every time. The lecture says \emph{pretend}, and I think that is the honest word. We shall write down what we would like $\xi$ to be, find out which properties it would have to have, and then see what is left of it when we are careful.
+
+\subsection{A substitute for the derivative}\label{sec:2.7.2}
+
+What can we do with a derivative which is not there? We can look at the quotient that was supposed to have a limit, and see what it does instead. Fix a time $t$ and a small number $h$, and call the quotient
+\[
+D_h(t)=\frac{W(t+h)-W(t)}{h}.
+\]
+For every $h$ larger than zero it is a perfectly good random variable. By the second condition of Section~\ref{sec:2.1.2} the increment is normal with mean zero and variance $h$, so that by property B of Section~\ref{sec:1.9.4} the quotient is a standard normal variable $Y$ which has been stretched,
+\[
+D_h(t)\sim\frac{1}{\sqrt h}\,Y,\qquad Y\sim\mathcal N(0,1),
+\]
+which means that
+\[
+\E[D_h(t)]=0,\qquad \Var[D_h(t)]=\frac1h .
+\]
+Look at Figure~\ref{fig:2.7.a}, which is the path we shall carry through this section, with the time running up to the final time $T$, which is $1$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/s27_a.pdf}
+\caption{The running example, one sampled Brownian path up to the time $T$, drawn in steps of $0.0001$ with a generator started from the seed 27.}
+\label{fig:2.7.a}
+\end{figure}
+
+Now we ask what the quotient does along this path. Look at Figure~\ref{fig:2.7.b}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/s27_b.pdf}
+\caption{The quotient $D_h(t)$ for the path of Figure~\ref{fig:2.7.a} at every time $t$, with $h$ equal to $0.1$.}
+\label{fig:2.7.b}
+\end{figure}
+
+For this $h$ the quotient wobbles quietly about zero. Its standard deviation is the square root of its variance,
+\[
+\frac1{\sqrt{0.1}}\approx 3.2 .
+\]
+Now we make $h$ a hundred times smaller and keep the vertical scale. Look at Figure~\ref{fig:2.7.c}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/s27_c.pdf}
+\caption{The same quotient for the same path, with $h$ equal to $0.001$, on the same vertical scale.}
+\label{fig:2.7.c}
+\end{figure}
+
+It fills the whole picture, because now
+\[
+\frac1{\sqrt{0.001}}\approx 31.6 ,
+\]
+and a smaller $h$ would make it worse. The variance of the quotient grows without bound when $h$ goes to zero, so there is no number, and no random variable, for it to settle on. This is the lack of a derivative once more, seen in the one place where we can measure it.
+
+Yet the lecture does not give up here. It asks a different question: we cannot say what $D_h(t)$ does at one time, but perhaps we can say how it is connected with itself at another time. That is a question we know how to answer.
+
+\subsection{Two times at once}\label{sec:2.7.3}
+
+Fix the time $t$ and let $s$ be a second time. Since both means are zero, the covariance of the two quotients, which you will remember from Section~\ref{sec:1.8.5}, is the average of their product, and we give it a name,
+\[
+d_h(s)=\E\big[D_h(t)\,D_h(s)\big]=\E\left[\frac{W(t+h)-W(t)}{h}\,\frac{W(s+h)-W(s)}{h}\right].
+\]
+If we multiply out the two brackets we get four terms,
+\[
+d_h(s)=\frac1{h^2}\Big(\E[W(t+h)W(s+h)]-\E[W(t+h)W(s)]-\E[W(t)W(s+h)]+\E[W(t)W(s)]\Big),
+\]
+and we know every one of them. In Section~\ref{sec:2.1.4} we found that for any two times $a$ and $b$ the average of the product of $W$ at the two times is the smaller of them,
+\[
+\E[W(a)W(b)]=\min(a,b),
+\]
+and so
+\[
+d_h(s)=\frac1{h^2}\Big(\min(t+h,s+h)-\min(t+h,s)-\min(t,s+h)+\min(t,s)\Big).
+\]
+What does this look like as a function of $s$? Each minimum is one of its two numbers, and it keeps being the same one until $s$ passes a certain place, so the whole thing is made of straight pieces. It can bend only where one of the minima changes its mind, which happens at three places,
+\[
+s=t-h,\qquad s=t,\qquad s=t+h .
+\]
+Between them we take the cases one after another. In the first case
+\[
+s\le t-h ,
+\]
+the four minima are
+\[
+\min(t+h,s+h)=s+h,\quad \min(t+h,s)=s,\quad \min(t,s+h)=s+h,\quad \min(t,s)=s,
+\]
+and
+\[
+d_h(s)=\frac1{h^2}\Big((s+h)-s-(s+h)+s\Big)=0 .
+\]
+In the second case
+\[
+t-h\le s\le t ,
+\]
+the minima are
+\[
+\min(t+h,s+h)=s+h,\quad \min(t+h,s)=s,\quad \min(t,s+h)=t,\quad \min(t,s)=s,
+\]
+and
+\[
+d_h(s)=\frac1{h^2}\Big((s+h)-s-t+s\Big)=\frac{h-(t-s)}{h^2}.
+\]
+In the third case
+\[
+t\le s\le t+h ,
+\]
+they are
+\[
+\min(t+h,s+h)=t+h,\quad \min(t+h,s)=s,\quad \min(t,s+h)=t,\quad \min(t,s)=t,
+\]
+and
+\[
+d_h(s)=\frac1{h^2}\Big((t+h)-s-t+t\Big)=\frac{h-(s-t)}{h^2}.
+\]
+In the last case
+\[
+s\ge t+h ,
+\]
+the minima are
+\[
+\min(t+h,s+h)=t+h,\quad \min(t+h,s)=t+h,\quad \min(t,s+h)=t,\quad \min(t,s)=t,
+\]
+and
+\[
+d_h(s)=\frac1{h^2}\Big((t+h)-(t+h)-t+t\Big)=0 .
+\]
+The two middle cases are one formula, which has the distance from $s$ to $t$ in it, and so altogether
+\[
+d_h(s)=\begin{cases}\dfrac{h-|s-t|}{h^2}&\text{if }|s-t|\le h,\\[2mm] 0&\text{otherwise.}\end{cases}
+\]
+At the point $t$ itself it is the variance that we found before, which is as it should be,
+\[
+d_h(t)=\frac1h .
+\]
+And the zero is exactly what the third condition of Section~\ref{sec:2.1.2} promises. If $s$ is a distance $h$ or more from $t$, the stretch of length $h$ which begins at $s$ does not overlap the one which begins at $t$, and independent increments have covariance zero. In between, the two stretches overlap over a length
+\[
+h-|s-t| ,
+\]
+and the covariance is this length divided by the square of $h$.
+
+Can we see this come out of a computer? We draw $W$ on a grid with the step $0.05$ for two hundred thousand runs, take $0.1$ for $h$ and $0.5$ for $t$, form the two quotients, and average their product for four values of $s$.
+\begin{lstlisting}
+import numpy as np
+
+rng = np.random.default_rng(3)
+n = 200000                 # how many runs we draw
+dt = 0.05                  # W is drawn on a grid with this step
+h = 0.1                    # two grid steps
+t = 0.5
+
+# W at the times 0, 0.05, 0.10, ..., 1.00, one row for each run
+steps = np.sqrt(dt) * rng.standard_normal((n, 20))
+W = np.concatenate([np.zeros((n, 1)), np.cumsum(steps, axis=1)], axis=1)
+
+i = round(t / dt)          # position of t on the grid
+D_t = (W[:, i + 2] - W[:, i]) / h          # (W(t+h) - W(t)) / h
+print("variance of the quotient:", round(np.sum(D_t**2) / n, 2), " 1/h =", round(1 / h, 2))
+for s in [0.5, 0.45, 0.4, 0.3]:
+    j = round(s / dt)
+    D_s = (W[:, j + 2] - W[:, j]) / h      # (W(s+h) - W(s)) / h
+    print(f"s = {s:4.2f}  average of the product = {np.sum(D_t * D_s) / n:5.2f}")
+\end{lstlisting}
+It prints
+\begin{lstlisting}[language={}]
+variance of the quotient: 9.94  1/h = 10.0
+s = 0.50  average of the product =  9.94
+s = 0.45  average of the product =  4.98
+s = 0.40  average of the product =  0.04
+s = 0.30  average of the product = -0.03
+\end{lstlisting}
+whereas the formula gives $10$, $5$, $0$ and $0$. The small differences come from having only two hundred thousand runs. Of course the computer has done no more than repeat our arithmetic, since it too builds $W$ from independent normal pieces.
+
+Look at Figure~\ref{fig:2.7.d}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/s27_d.pdf}
+\caption{The function $d_h(s)$ for three values of $h$, with the time $t$ marked on the horizontal axis.}
+\label{fig:2.7.d}
+\end{figure}
+
+It is a tent standing at $t$, with a base of width $2h$. Making $h$ smaller makes the tent narrower and, at the same time, taller, since the height at $t$ is the variance of the quotient. How big is the area under it? A triangle has half the base times the height,
+\[
+\int_{-\infty}^{\infty}d_h(s)\,ds=\frac12\cdot 2h\cdot\frac1h=1 ,
+\]
+and the $h$ has dropped out. All three tents of the figure have the same area, which is exactly one.
+
+\subsection{What is left when $h$ goes to zero}\label{sec:2.7.4}
+
+Let us now make $h$ go to zero and ask what becomes of the tent. At any $s$ different from $t$ it is zero as soon as $h$ is smaller than the distance from $s$ to $t$, so the limit is zero there. At the point $t$ itself the height grows beyond all bounds. What is left is a thing which is zero everywhere except at one point, and infinite at that one. The lecture gives it the name
+\[
+\delta_0(s-t),
+\]
+and so far the name is all that we have.
+
+You may object: ``A function which is zero everywhere except at one point has no area under it, and you have just shown that the tents all have area one.'' That is perfectly right, and it tells us what we must not do. Each tent has the area one, but the limit of the tents is not a function, and we must not ask for the area under it. What we can ask is what a tent does inside an integral, together with a smooth function $\varphi$, which is a function whose graph has no jumps and does not wiggle wildly, like the curves we have been integrating since Chapter~1. If we multiply the tent by $\varphi(s)$ and add up thin strips,
+\[
+\int_{-\infty}^{\infty}d_h(s)\,\varphi(s)\,ds ,
+\]
+what happens when $h$ goes to zero? The tent lives only within a distance $h$ of $t$, where $\varphi$ hardly changes, so we expect the answer to be the value of $\varphi$ at the tent's own place. We can make this exact in a few lines. Since the area of the tent is one, we can write $\varphi(t)$ as
+\[
+\varphi(t)=\varphi(t)\int_{-\infty}^{\infty}d_h(s)\,ds=\int_{-\infty}^{\infty}d_h(s)\,\varphi(t)\,ds ,
+\]
+and subtract it from the integral above,
+\[
+\int_{-\infty}^{\infty}d_h(s)\,\varphi(s)\,ds-\varphi(t)=\int_{t-h}^{t+h}d_h(s)\,\big(\varphi(s)-\varphi(t)\big)\,ds .
+\]
+Here the integral runs only over the stretch within a distance $h$ of $t$, because outside it the tent is zero. Let $m_h$ be the largest change of $\varphi$ in that stretch, measured from its value at $t$,
+\[
+m_h=\max_{|s-t|\le h}\big|\varphi(s)-\varphi(t)\big| .
+\]
+The tent is never negative, so every strip of the integral is at most $m_h$ times the same strip of the tent, and
+\[
+\left|\int_{-\infty}^{\infty}d_h(s)\,\varphi(s)\,ds-\varphi(t)\right|\le m_h\int_{t-h}^{t+h}d_h(s)\,ds=m_h .
+\]
+If the graph of $\varphi$ has no jumps, $m_h$ goes to zero with $h$, because the stretch shrinks around $t$. Therefore
+\[
+\lim_{h\to0}\int_{-\infty}^{\infty}d_h(s)\,\varphi(s)\,ds=\varphi(t).
+\]
+It is this, and not the picture of an infinite spike, that the symbol stands for. We write it
+\[
+\int_{-\infty}^{\infty}\delta_0(s-t)\,\varphi(s)\,ds=\varphi(t),
+\]
+and we say that $\delta_0$ \emph{picks out} the value of $\varphi$ at $t$. It is called the \emph{Dirac delta}, after Dirac, who needed such a thing in quantum mechanics before the mathematicians had a place for it. It is not a function. It is a short way of saying what a very narrow tent of area one does inside an integral.
+
+Let us see it happen. We take for $\varphi(s)$ the cosine of $s$, put $0.5$ for $t$, and add up two thousand thin strips of the tent times $\varphi$ within a distance $h$ of $t$, for smaller and smaller $h$.
+\begin{lstlisting}
+import numpy as np
+
+t = 0.5
+phi = lambda s: np.cos(s)            # a smooth function
+print("phi(t) =", round(phi(t), 4))
+
+def spike(s, h):                     # the tent: height 1/h at t, zero beyond t-h and t+h
+    return np.maximum(0.0, (h - abs(s - t)) / h**2)
+
+for h in [0.5, 0.1, 0.01, 0.001]:
+    n = 2000                         # thin strips between t-h and t+h
+    ds = 2 * h / n                   # width of one strip
+    area, total = 0.0, 0.0
+    for k in range(n):
+        s = t - h + (k + 0.5) * ds   # the middle of strip number k
+        area = area + spike(s, h) * ds
+        total = total + spike(s, h) * phi(s) * ds
+    print(f"h = {h:5.3f}  area = {area:.4f}  integral with phi = {total:.4f}")
+\end{lstlisting}
+It prints
+\begin{lstlisting}[language={}]
+phi(t) = 0.8776
+h = 0.500  area = 1.0000  integral with phi = 0.8595
+h = 0.100  area = 1.0000  integral with phi = 0.8769
+h = 0.010  area = 1.0000  integral with phi = 0.8776
+h = 0.001  area = 1.0000  integral with phi = 0.8776
+\end{lstlisting}
+The area stays at one for every $h$, and the integral with $\varphi$ creeps up to $0.8776$, the value of $\varphi$ at $t$. For the first $h$ the tent is so wide that the cosine changes a good deal under it, which is why that line is a little off. By the third there is nothing left to change.
+
+\subsection{White noise}\label{sec:2.7.5}
+
+We can now say what we ask of the noise $\xi(t)$. Each quotient has mean zero, which with the covariance of two of them being the tent gives, in the limit,
+\[
+\E[\xi(t)]=0,\qquad \E[\xi(t)\,\xi(s)]=\delta_0(s-t).
+\]
+For $s$ different from $t$ the right side is zero. The noise at one time is not correlated with the noise at any other time, however close, and this is the \emph{no correlation} that the lecture writes beside the words white noise. At $s$ equal to $t$ the right side is infinite, which tells us once more that $\xi(t)$ is not an ordinary random variable with a variance. Nothing here is a function that we could draw, which means that the equations have to be read as shorthand for what happens inside an integral.
+
+On the computer there is no infinity, because the grid has a step. Take the grid times
+\[
+t_i=i\,\Delta t ,
+\]
+and the quotients with $h$ equal to $\Delta t$,
+\[
+D_i=\frac{W(t_{i+1})-W(t_i)}{\Delta t}=\frac{\Delta W_i}{\Delta t}.
+\]
+Two different grid times are at least $\Delta t$ apart, so by what we found,
+\[
+\E[D_iD_j]=0\quad(i\ne j),\qquad \E[D_i^2]=\frac1{\Delta t} .
+\]
+This is the tent looked at only at the grid points, with a height of one over $\Delta t$ at one point and a width of $\Delta t$, which makes the area one once more.
+
+\subsection{Back to the noisy equation}\label{sec:2.7.6}
+
+Now we can answer the two questions of the beginning. The first was how big the push of one step must be. In a step of length $\Delta t$ the source gives $x$ the push
+\[
+\xi(t_i)\,\Delta t\approx D_i\,\Delta t=\Delta W_i ,
+\]
+and from Section~\ref{sec:2.2} we know how the computer draws it. We write $Z_i$ for a standard normal sample, and then
+\[
+\Delta W_i=\sqrt{\Delta t}\,Z_i .
+\]
+Its variance is $\Delta t$, which is also the square of $\Delta t$ times the height of the tent,
+\[
+\Delta t=\Delta t^2\cdot\frac1{\Delta t}.
+\]
+Euler's method of Section~\ref{sec:1.2.4} for the equation with $f$ and $g$ then reads
+\[
+x_{i+1}=x_i+f(x_i,t_i)\,\Delta t+g(x_i,t_i)\,\Delta W_i ,
+\]
+and for our noisy equation, where
+\[
+f(x,t)=-x,\qquad g(x,t)=\sigma ,
+\]
+it is
+\[
+x_{i+1}=x_i-x_i\,\Delta t+\sigma\sqrt{\Delta t}\,Z_i .
+\]
+That is just what the computer did in Section~\ref{sec:1.1.1}.
+
+You might say: ``Why the square root? A source of ordinary size would give each step a push of the same size as the step, a number times $\Delta t$.'' Let us try it. The number of steps is
+\[
+N=\frac{T}{\Delta t},
+\]
+the pushes are independent, and so their variances add. With the push $\Delta t\,Z_i$ the variance of the sum is
+\[
+N\,\Delta t^2=T\,\Delta t ,
+\]
+which goes to zero with $\Delta t$, and the noise would die away as we made the steps smaller. With the push $\Delta W_i$ it is
+\[
+N\,\Delta t=T ,
+\]
+which is the same for every step size. It is the only size that does this, and we are back at what we found in Section~\ref{sec:2.1.1} for the grain, that the variance grows in proportion to the time.
+
+Look at Figure~\ref{fig:2.7.e}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/s27_e.pdf}
+\caption{The noisy equation started at $1$ with $\sigma$ equal to $0.3$, driven by the pushes of the path of Figure~\ref{fig:2.7.a} (solid), and the solution without noise (dashed).}
+\label{fig:2.7.e}
+\end{figure}
+
+The pushes are the increments of the path of Figure~\ref{fig:2.7.a}, in steps of $0.0001$. The solid line follows the dashed one down at first, then wanders away from it, mostly above, because that path climbs in its first half.
+
+The second question was what to make of the formula for the thin lines in Section~\ref{sec:1.2.5},
+\[
+x(t)=e^{-t}+\sigma\int_0^te^{-(t-u)}\,\xi(u)\,du .
+\]
+We cut the time into steps and add up the strips, putting the increment $\Delta W_i$ for each push, and the integral becomes a sum,
+\[
+x(t)\approx e^{-t}+\sigma\sum_i e^{-(t-t_i)}\,\Delta W_i .
+\]
+Every term is a normal variable and they are independent, so by property C of Section~\ref{sec:1.9.5} the sum is normal. Its mean is the first term, because every $\Delta W_i$ has mean zero,
+\[
+\E[x(t)]=e^{-t},
+\]
+and for the variance we call the weights
+\[
+a_i=e^{-(t-t_i)} .
+\]
+The variance of a sum has cross terms, which you will remember from Section~\ref{sec:1.8.6},
+\[
+\Var[x(t)]=\sigma^2\sum_i\sum_j a_i\,a_j\,\E[\Delta W_i\,\Delta W_j],
+\]
+and by what we found above, the average in it is
+\[
+\E[\Delta W_i\,\Delta W_j]=0\quad(i\ne j),\qquad \E[\Delta W_i^2]=\Delta t .
+\]
+Only the diagonal is left,
+\[
+\Var[x(t)]=\sigma^2\sum_i e^{-2(t-t_i)}\,\Delta t .
+\]
+This is the delta at work: because the noise at different times is not correlated, the double sum has collapsed onto its diagonal. What remains is a sum of thin strips, and when $\Delta t$ goes to zero it becomes an integral that we can do,
+\[
+\sigma^2\int_0^te^{-2(t-u)}\,du=\sigma^2\,\frac{1-e^{-2t}}{2}.
+\]
+Can we check it? We run the equation for twenty thousand paths, with the step $0.001$, up to the time $1$, and look at the average and the variance of $x$ there.
+\begin{lstlisting}
+import numpy as np
+
+rng = np.random.default_rng(5)
+sigma, dt, runs = 0.3, 0.001, 20000
+x = np.ones(runs)                          # every run starts at x(0) = 1
+for n in range(1000):                      # 1000 steps of length 0.001 reach t = 1
+    dW = np.sqrt(dt) * rng.standard_normal(runs)   # the push: increment of W
+    x = x - x * dt + sigma * dW            # Euler step with the push
+mean = np.sum(x) / runs
+print("average of x(1):", round(mean, 4), " e^-1 =", round(np.exp(-1), 4))
+print("variance of x(1):", round(np.sum((x - mean)**2) / runs, 4))
+print("sigma^2 (1 - e^-2)/2:", round(sigma**2 * (1 - np.exp(-2)) / 2, 4))
+print("long time, standard deviation:", round(sigma / np.sqrt(2), 4))
+\end{lstlisting}
+It prints
+\begin{lstlisting}[language={}]
+average of x(1): 0.3679  e^-1 = 0.3679
+variance of x(1): 0.0385
+sigma^2 (1 - e^-2)/2: 0.0389
+long time, standard deviation: 0.2121
+\end{lstlisting}
+The average agrees with the noiseless value to four places, and the variance agrees with the formula to about one part in a hundred, which is what twenty thousand paths can give. Now let $t$ grow in the formula. The exponential dies away, and the variance settles at
+\[
+\frac{\sigma^2}{2},
+\]
+a standard deviation of $0.2121$. This is why the five runs of Figure~\ref{fig:1.1.b}, long after the noiseless curve had gone to zero, kept wandering to both sides by about a fifth of a unit.
+
+There is one more thing we should say plainly. We have not shown that the quotients $D_h(t)$ have a limit, and they do not. What we have shown is that their covariances approach the delta, and that a sum like the one above, which is all the computer ever does, has a variance that approaches an integral. If $g$ depends on $x$, the weights which multiply the increments are random as well, which makes it far from obvious that the sums settle down at all. The integral against $dW$ has to be built with care, which is done in Section~\ref{sec:3.4}, as promised at the end of Section~\ref{sec:1.3.4}. For the moment we know what the noise of Chapter~1 was. It is no function. It is the increment of a Brownian path divided by the length of the step, which is exactly how the computer uses it.
+
+\begin{mainconcept}
+\begin{itemize}
+  \item An SDE is written \[\frac{dx}{dt}=f(x,t)+\xi(t)\,g(x,t),\] where $\xi(t)$ is white noise, with no correlation between different times. The lecture says to pretend that \[\frac{dW}{dt}=:\xi(t).\]
+  \item $W$ has no derivative, so we look at the quotient \[D_h(t)=\frac{W(t+h)-W(t)}{h},\] which has mean zero and variance \[\frac1h ,\] and this grows without bound when $h$ goes to zero.
+  \item For two times, the covariance \[d_h(s)=\E[D_h(t)D_h(s)]\] is a tent, \[d_h(s)=\frac{h-|s-t|}{h^2}\quad\text{if }|s-t|\le h,\qquad d_h(s)=0\quad\text{otherwise},\] with its height at $t$, a base of width $2h$ and the area one.
+  \item The limit of the tents is the Dirac delta, which is not a function. What it means is \[\int_{-\infty}^{\infty}\delta_0(s-t)\,\varphi(s)\,ds=\varphi(t)\] for a smooth $\varphi$, because the tent has area one and lives only near $t$.
+  \item White noise has \[\E[\xi(t)]=0,\qquad \E[\xi(t)\,\xi(s)]=\delta_0(s-t).\]
+  \item The push in one step is \[\xi(t_i)\,\Delta t=\Delta W_i=\sqrt{\Delta t}\,Z_i ,\] and Euler's method becomes \[x_{i+1}=x_i+f(x_i,t_i)\,\Delta t+g(x_i,t_i)\,\Delta W_i .\] A push of size $\Delta t$ would make the noise vanish, and only the square root keeps the variance fixed.
+  \item For the noisy equation of Chapter~1 the solution at the time $t$ is normal, with \[\E[x(t)]=e^{-t},\qquad \Var[x(t)]=\sigma^2\,\frac{1-e^{-2t}}{2}.\]
+  \item The integral against $dW$, and what happens when $g$ depends on $x$, is the subject of Section~\ref{sec:3.4}.
+\end{itemize}
+\end{mainconcept}

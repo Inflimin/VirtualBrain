@@ -1,0 +1,253 @@
+\section{The Scaling Property}\label{sec:2.4}
+
+In Section~\ref{sec:2.1} we found that the grain wanders only as the square root of the time, which means that if we want it to go twice as far we must wait four times as long,
+\[
+\sqrt{4}=2 .
+\]
+So far we have only looked at this fact. It ties the time and the distance together by a fixed rule, and a fixed rule between two scales ought to tell us something about what the path looks like when we change the scale, for instance when we put a small piece of it under a microscope. What should we expect? You know what happens to a smooth curve. A small piece of the road over a hill looks like a straight line, which gets straighter the more we magnify it. You might say: ``A path is a path. If we take a small enough piece of the grain's path and magnify it, it must straighten out in the same way.'' Let us find out, by looking.
+
+\subsection{A piece of the path under the microscope}\label{sec:2.4.1}
+
+Our example in this chapter is one path of the grain over the time from $0$ to $T$, with $T$ equal to $1$. We cut the time into $L$ steps, with $L$ equal to $4096$, each of the length
+\[
+\Delta t=\frac{T}{L}=\frac{1}{4096},
+\]
+and we build the path one step after another, as we learned in Section~\ref{sec:2.2},
+\[
+W_{i+1}=W_i+\sqrt{\Delta t}\;\xi_i ,\qquad W_0=0,
+\]
+where the numbers $\xi_i$ are independent samples of a standard normal variable. We draw them with the random generator started from the seed $14$, so that the path is always the same one. Look at Figure~\ref{fig:2.4.a}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/s24_a.pdf}
+\caption{The path $W(t)$ of the grain for $t$ from $0$ to $1$. The first quarter of the time, from $0$ to one quarter, is drawn with a thick line.}
+\label{fig:2.4.a}
+\end{figure}
+
+The thick piece is the first quarter of the time, which is $1024$ of the $4096$ steps. Let us put it under the microscope. First we stretch its time axis by the factor $4$, so that the piece fills the whole interval from $0$ to $1$. A time $t$ in the new picture is then the time
+\[
+\frac{t}{4}
+\]
+in the old one. And the heights? A real microscope magnifies in both directions by the same factor, so let us do that and multiply the heights by $4$ as well. Look at Figure~\ref{fig:2.4.b}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/s24_b.pdf}
+\caption{The thick piece of the path, with the time axis and the heights both stretched by the factor four. The vertical scale is the same as in the previous figure.}
+\label{fig:2.4.b}
+\end{figure}
+
+This does not look like the path we started with. It climbs past the mark $2$ on the vertical axis, which the whole path in Figure~\ref{fig:2.4.a} never came near, so that the piece has become wilder than the thing it was cut from. A magnification that is the same in both directions does not give us back a path of the same kind. How much should the heights be stretched, then? We have the rule from Section~\ref{sec:2.1.3}: four times the time, twice the distance. So let us stretch the heights by the factor $2$, the square root of $4$. Look at Figure~\ref{fig:2.4.c}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/s24_c.pdf}
+\caption{The same thick piece, with the time axis stretched by the factor four and the heights by the factor two.}
+\label{fig:2.4.c}
+\end{figure}
+
+Now it fits. The piece wanders about the zero line as the whole path in Figure~\ref{fig:2.4.a} did, over to one side and then to the other, and it is rough all the way down to the smallest wiggle that we can draw. It is a path of the same kind as the one we started with! You may object: ``Of course it looks alike. You made it out of the first path, and all you did was to blow up a piece of it.'' That is right, and for one picture it settles nothing. What we want to know is whether the blown up piece obeys the same laws as a path of Brownian motion, and for that we have the three conditions of Section~\ref{sec:2.1.2}, which we can try out one at a time.
+
+\subsection{What the property says}\label{sec:2.4.2}
+
+Let us write down what we did, and for any stretching and not only for the factor four. Let $c$ be any positive number, and let $W(t)$ be Brownian motion over the interval from $0$ to $T$. We make a new function of time out of it,
+\[
+V(t)=\frac{1}{c}\,W\big(c^{2}t\big).
+\]
+The time is multiplied by $c$ squared while the height is divided by $c$. For the piece in our figures the time was stretched by the factor $4$ and the heights by the factor $2$. That is the choice of $c$ equal to one half, which gives
+\[
+V(t)=2\,W\Big(\frac{t}{4}\Big),
+\]
+and this is the curve of Figure~\ref{fig:2.4.c}.
+
+For which times is $V(t)$ defined? We know $W$ only up to the time $T$, so we need
+\[
+c^{2}t\le T,
+\]
+which means that $t$ runs from $0$ to
+\[
+\frac{T}{c^{2}} .
+\]
+For $c$ equal to one half this is the interval from $0$ to $4T$, much longer than our path, and we only drew the part of $V$ from $0$ to $1$. For $c$ equal to $2$ the interval is a quarter as long as the one we started with. What we shall show is that $V(t)$ is Brownian motion over the interval from $0$ to the time above, whatever the number $c$ is. This is called the \emph{scaling property} of Brownian motion.
+
+What must we check? You will remember that a process is Brownian motion if it satisfies the three conditions, and that the path is continuous. For the new process we have to show these things. First, the process starts at the origin with probability $1$,
+\[
+\P\big(V(0)=0\big)=1 .
+\]
+Second, for two times $s$ and $t$ in the interval, with
+\[
+s<t,
+\]
+the increment is normal with mean zero and variance equal to the length of the stretch, which can also be said by using a standard normal variable $Y$,
+\[
+V(t)-V(s)\sim\mathcal N(0,\,t-s)\sim\sqrt{t-s}\;Y,\qquad Y\sim\mathcal N(0,1),
+\]
+and this distribution depends on the length of the stretch and on nothing else. Third, for four times with
+\[
+s\le t\le u\le v,
+\]
+the two increments
+\[
+V(t)-V(s)\qquad\text{and}\qquad V(v)-V(u)
+\]
+are independent random variables. We take them in this order.
+
+\subsection{The first and the second condition}\label{sec:2.4.3}
+
+The first one is quick. By the definition of $V$ and by the first condition for $W$,
+\[
+V(0)=\frac{1}{c}\,W(0)=\frac{1}{c}\cdot 0=0,
+\]
+and this holds with probability $1$, because $W(0)$ is zero with probability $1$.
+
+For the second, take two times $s$ and $t$ with $s$ the smaller, in the interval of $V$. The increment of $V$ is
+\[
+V(t)-V(s)=\frac{1}{c}\Big(W\big(c^{2}t\big)-W\big(c^{2}s\big)\Big).
+\]
+Since $c$ squared is positive, the two times inside the brackets keep their order, and both lie between $0$ and $T$,
+\[
+0\le c^{2}s<c^{2}t\le T,
+\]
+so that the second condition for $W$ applies to the increment inside the bracket. It tells us that its variance is the length of its stretch, and since
+\[
+c^{2}t-c^{2}s=c^{2}(t-s),
+\]
+we get
+\[
+W\big(c^{2}t\big)-W\big(c^{2}s\big)\sim\mathcal N\big(0,\,c^{2}(t-s)\big)\sim\sqrt{c^{2}(t-s)}\;Y=c\sqrt{t-s}\;Y,
+\]
+with $Y$ a standard normal variable. Now we multiply by one over $c$, so that the factor $c$ which came out of the square root cancels,
+\[
+V(t)-V(s)\sim\frac{1}{c}\,c\sqrt{t-s}\;Y=\sqrt{t-s}\;Y\sim\mathcal N(0,\,t-s).
+\]
+That is the second condition for $V$, with an answer that depends on the length of the stretch and on nothing else, as it has to. Let us see with the numbers of our picture what has happened. With $c$ equal to one half, a stretch of the new time is a stretch of the old time which is four times shorter, and in it the grain wanders only half as far as it would in a stretch of the new length. The factor $2$ in the heights puts this back,
+\[
+2\sqrt{\frac{t-s}{4}}=\sqrt{t-s}.
+\]
+Had we stretched the heights by the factor $4$, as in Figure~\ref{fig:2.4.b}, we would have got twice as much, which makes the variance four times as much, just as the picture showed us.
+
+\subsection{The third condition}\label{sec:2.4.4}
+
+Now take four times
+\[
+s\le t\le u\le v
+\]
+in the interval of $V$. We multiply all of them by $c$ squared, which is positive and so does not change the order,
+\[
+c^{2}s\le c^{2}t\le c^{2}u\le c^{2}v\le T .
+\]
+So the two stretches of $W$ in this chain do not overlap, though they may touch, and by the third condition for $W$ the two increments
+\[
+A=W\big(c^{2}t\big)-W\big(c^{2}s\big),\qquad B=W\big(c^{2}v\big)-W\big(c^{2}u\big)
+\]
+are independent. The increments of $V$ are these two, each one divided by $c$,
+\[
+V(t)-V(s)=\frac{A}{c},\qquad V(v)-V(u)=\frac{B}{c}.
+\]
+Are they independent too? It seems very likely, because dividing by a number tells us nothing new about the other increment, but we have a precise definition of independence from Section~\ref{sec:1.8.2}, and we can use it. Two variables are independent if
+\[
+\E\big[g(X)\,h(Y)\big]=\E\big[g(X)\big]\,\E\big[h(Y)\big]
+\]
+for all functions $g$ and $h$ for which these expectations are finite. Take any two such functions $g$ and $h$, and call
+\[
+\tilde g(x)=g\Big(\frac{x}{c}\Big),\qquad \tilde h(x)=h\Big(\frac{x}{c}\Big),
+\]
+which are two functions again. Then, because $A$ and $B$ are independent and the product rule holds for every pair of functions, in particular for $\tilde g$ and $\tilde h$,
+\[
+\E\Big[g\Big(\frac{A}{c}\Big)\,h\Big(\frac{B}{c}\Big)\Big]=\E\big[\tilde g(A)\,\tilde h(B)\big]=\E\big[\tilde g(A)\big]\,\E\big[\tilde h(B)\big]=\E\Big[g\Big(\frac{A}{c}\Big)\Big]\,\E\Big[h\Big(\frac{B}{c}\Big)\Big].
+\]
+This is the product rule for the two increments of $V$ and for any pair of functions, which means that they are independent. So the third condition holds as well.
+
+Is that all? There is the continuity of the path. The path of $V$ is made from the path of $W$ by changing the time, which is a continuous change, and by dividing by the number $c$, so if the path of $W$ is continuous then so is the path of $V$. All the conditions are satisfied, and we have shown the scaling property: for any fixed positive $c$ the process
+\[
+V(t)=\frac{1}{c}\,W\big(c^{2}t\big)
+\]
+is Brownian motion over the interval from $0$ to
+\[
+\frac{T}{c^{2}} .
+\]
+
+\subsection{The same step on the grid, and a check}\label{sec:2.4.5}
+
+What does this mean for the computer? Our path was built from $4096$ steps, each one a sample of a standard normal variable multiplied by the square root of $\Delta t$, which is the standard deviation of the step,
+\[
+\sqrt{\Delta t}=\sqrt{\frac{1}{4096}}=\frac{1}{64}.
+\]
+The thick piece in Figure~\ref{fig:2.4.a} holds the first $1024$ of these steps, and for $V$ every one of them is multiplied by $2$, so that a step of $V$ has the standard deviation
+\[
+2\cdot\frac{1}{64}=\frac{1}{32}=\sqrt{\frac{1}{1024}} .
+\]
+But $1024$ steps with this standard deviation are exactly what the recipe of Section~\ref{sec:2.2} prescribes for a path over the time $1$ with $1024$ steps, since the square root of one over $1024$ is the number we just found! The piece we blew up is therefore drawn in the same way as any other path, on a grid four times coarser. For a general $c$ the same cancellation is at work. The standard deviation of a step of $W$ over a stretch which is $c$ squared times as long as $\Delta t$ becomes, when we divide it by $c$,
+\[
+\frac{1}{c}\sqrt{c^{2}\,\Delta t}=\sqrt{\Delta t},
+\]
+the standard deviation of a step of the original size, so that the recipe does not care at which scale we use it.
+
+We can also make the computer test the claim on quantities that we know, without drawing a single picture. If $V$ is Brownian motion, the second moment of $V$ at the time $1$ must be $1$, because the variance of $W(t)$ is $t$, and since the means are zero the second moment is the variance. For two times the average of the product must be the smaller of the two, as we found in Section~\ref{sec:2.1.4}, and for the times one half and one this is
+\[
+\E\big[V(\tfrac12)\,V(1)\big]=\min\big(\tfrac12,1\big)=\tfrac12 .
+\]
+And what would the microscope with equal magnification give? The heights multiplied by $4$ make the variance sixteen times that of $W$ at the time one quarter, which is one quarter,
+\[
+\Var\big[4\,W(\tfrac14)\big]=16\cdot\frac14=4 .
+\]
+Let us draw two hundred thousand pairs of values, the path at the time one eighth and at the time one quarter, building the second from the first and an independent step of the variance one eighth, and average the squares and the product.
+\begin{lstlisting}
+import numpy as np
+
+rng = np.random.default_rng(24)
+n = 200000                          # how many pairs we draw
+
+# W(1/8), and W(1/4) = W(1/8) plus an independent step of variance 1/8
+W8 = np.sqrt(1/8) * rng.standard_normal(n)
+W4 = W8 + np.sqrt(1/8) * rng.standard_normal(n)
+
+V_half = 2 * W8                     # V(1/2), with V(t) = 2 W(t/4)
+V_one = 2 * W4                      # V(1)
+M_one = 4 * W4                      # the equal magnification, 4 W(1/4)
+
+print("variance of V(1):   ", f"{np.sum(V_one**2) / n:.2f}")
+print("average V(1/2)V(1): ", f"{np.sum(V_half * V_one) / n:.2f}")
+print("variance of 4W(1/4):", f"{np.sum(M_one**2) / n:.2f}")
+\end{lstlisting}
+It prints
+\begin{lstlisting}
+variance of V(1):    1.00
+average V(1/2)V(1):  0.50
+variance of 4W(1/4): 3.99
+\end{lstlisting}
+So $V$ has the variance $1$ at the time $1$ and the average $0.5$ for the product at the times one half and one, both just as Brownian motion should give, while the equal magnification gives $3.99$, which is the $4$ that we worked out, and not $1$. We must be clear about what this does, though. We built the pairs from the definition, so the computer cannot test the definition. It only tests the arithmetic of this section.
+
+\subsection{Similar to itself at every magnification}\label{sec:2.4.6}
+
+What have we learned? For one fixed time the scaling property says that $V(t)$ and $W(t)$ have the same distribution, since both are normal with mean zero and variance $t$. Writing $V$ out, this means that for every $t$
+\[
+W\big(c^{2}t\big)\sim c\,W(t),
+\]
+because both sides are normal with mean zero and the same variance,
+\[
+\Var\big[W\big(c^{2}t\big)\big]=c^{2}t=\Var\big[c\,W(t)\big].
+\]
+For $c$ equal to $2$ this is the rule we started with, that after four times the time the grain is twice as far,
+\[
+W(4t)\sim 2\,W(t).
+\]
+But the property says much more than this. It is about the whole path at once, with all the increments and with their independence. If we look at a Brownian path through a microscope that stretches the time by a factor $k$ and the heights by the square root of $k$, the picture we see is again a path of Brownian motion. We did not have to be told which piece of the path to take, or how big a factor, and this is why we call the path \emph{similar to itself}. Shapes that look alike at every magnification have a name, \emph{fractals}, which was given to them by Mandelbrot, and Brownian paths are such shapes, in a statistical sense. The wiggles of a small piece are of the same kind as the wiggles of the whole path, and every wiggle, when we look at it closely, is made of smaller ones. A smooth curve does not behave in this way, because its small pieces become straight, and that is the difference between the hill road and the path of the grain.
+
+We should say carefully what it is that is the same. The path of $V$ is not the path of $W$. It is a different function, built from a piece of the first one, and nobody has promised that the two agree at any time. What agrees is the \emph{distribution}: if we ask any question about the increments of $V$, how large they are, how they depend on each other, we get the same answer as for $W$. And it holds only for the right pairing of the factors, the time by $c$ squared and the height by $c$. With the same factor in both directions, which is what a microscope does, we get the wilder picture of Figure~\ref{fig:2.4.b}, while a smooth piece of a curve is nearly straight whatever factors we choose.
+
+Now to our first question. Will a small piece of the path straighten out if we magnify it enough? We magnified with the factors which keep the path a Brownian path, and but the piece showed no sign of straightening: it was as rough as the whole. This suggests that the path has no direction at any point, that no speed can be assigned to the grain at any time. To make this sharp, we have to ask what happens to the ratio of the distance moved to the time taken, when the time taken becomes small, which the scaling property will tell us. That is the subject of Section~\ref{sec:2.5}.
+
+\begin{mainconcept}
+\begin{itemize}
+  \item Scaling property: if $W(t)$ is Brownian motion over the interval from $0$ to $T$ and $c$ is any positive number, then \[V(t)=\frac{1}{c}\,W\big(c^{2}t\big)\] is Brownian motion over the interval from $0$ to \[\frac{T}{c^{2}} .\]
+  \item To see it, the three conditions are tried on $V$. First, $V$ starts at the origin with probability $1$.
+  \item Second, the increment is normal with the length of the stretch as variance, \[V(t)-V(s)=\frac{1}{c}\Big(W\big(c^{2}t\big)-W\big(c^{2}s\big)\Big)\sim\frac{1}{c}\,c\sqrt{t-s}\;Y=\sqrt{t-s}\;Y\sim\mathcal N(0,\,t-s).\]
+  \item Third, the increments of $V$ over stretches which do not overlap are the increments of $W$ divided by $c$, and are independent because the product rule holds for every pair of functions. The path of $V$ is continuous.
+  \item The time is stretched by $c$ squared and the height by $c$: four times the time, twice the height. The same factor in both directions does not give back a Brownian path.
+  \item On the grid, a step of $W$ over a stretch $c$ squared times as long as $\Delta t$, divided by $c$, has the same standard deviation as a step of the original size, \[\frac{1}{c}\sqrt{c^{2}\,\Delta t}=\sqrt{\Delta t},\] so the recipe of Section~\ref{sec:2.2} is the same at every scale.
+  \item For each fixed time, \[W\big(c^{2}t\big)\sim c\,W(t).\]
+  \item The path of $V$ is a different path from that of $W$, with the same distribution. Brownian motion is similar to itself at every magnification, in this statistical sense, and a small piece does not straighten out.
+\end{itemize}
+\end{mainconcept}

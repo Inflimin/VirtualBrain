@@ -1,0 +1,269 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{virtualbrain}
+\title{The Scaling Property}
+\begin{document}
+
+\section{Half a Step}
+\say{Last time we refined a path: between two dots we put one more, and we had to be careful about how big the shift at the midpoint was. Let us use that right away. Each half of an old step is a stretch of time like any other, and a stretch of time has an increment with a variance. Work it out for our grid, because in a moment we shall look at the path through a microscope, and this is the first thing a microscope sees.}
+Our path has the grid of
+\[\Delta t = \frac{1}{4096}\]
+and the refinement of Section 2.3 cuts every step of it in two halves. By the second condition each half is an increment of \(W\) over a stretch of the time which is half as long as \(\Delta t\).
+\begin{solve}
+\qid{tw24-half-step}
+What is the variance of the increment over one half step? Give it as a fraction.
+\accept{1/8192}
+\accept[0.000001]{0.000122}
+\mistake{1/16384}{That is a quarter of \(\Delta t\), which is what the plain average of the two neighbours would give for each half. The refinement was built to avoid it. The variance of an increment is the length of its stretch, and the stretch is half of \(\Delta t\).}
+\mistake{1/4096}{That is the variance of a whole step. A half step is a shorter stretch of time, so the grain has less time to wander in it.}
+\mistake{1/64}{That is the standard deviation of a whole step, the square root of \(\Delta t\). We want the variance of a half step.}
+\hint{The variance of an increment is the length of the stretch. How long is a half step?}
+\hint{The stretch has the length \[\frac{\Delta t}{2}\]}
+\explain{The variance is the length of the stretch,
+\[\frac{\Delta t}{2} = \frac{1}{2\cdot 4096} = \frac{1}{8192}\]
+so the standard deviation of a half step is smaller than that of a whole step, but only by the factor of the square root of one half.}
+\end{solve}
+
+\section{A Piece of the Path}
+\say{Here is the grain once more. Everything we have learned says that the time and the distance are tied together by a fixed rule: wait four times as long and the grain is twice as far. So what happens if we take a small piece of the path and put it under a microscope? For a smooth curve we know the answer. For this one, move the slider to see three different paths, each with its first quarter drawn thick.}
+In Section 2.1 we found that four times the time gives twice the distance,
+\[\sqrt{4} = 2\]
+Such a fixed rule between two scales ought to tell us what a small piece of the path looks like when we change the scale. A small piece of the road over a hill gets straighter the more we magnify it. You might say, ``A path is a path. If we take a small enough piece of the grain's path and magnify it, it must straighten out in the same way.'' Our path has the steps
+\[W_{i+1} = W_i + \sqrt{\Delta t}\;\xi_i, \qquad W_0 = 0\]
+with 4096 steps over the time from 0 to 1. The first path below is the one made with the seed 14, and we use it from now on.
+\begin{figslider}
+\vary{path}
+\start{1}
+\frame{/img/lessons/tw-2-4/paths-1.png}{1}
+\frame{/img/lessons/tw-2-4/paths-2.png}{2}
+\frame{/img/lessons/tw-2-4/paths-3.png}{3}
+\caption{Three paths of the grain from 0 to 1. The first quarter of the time, which is 1024 of the 4096 steps, is drawn thick.}
+\end{figslider}
+In the first path the thick piece climbs to about 0.55 and ends near minus 0.33. In every path it wanders over to one side and then to the other, and it is rough all the way down to the smallest wiggle that we can draw.
+\ask{Why the first quarter?}{Any piece would do. The first quarter is simply the one that begins at the origin, which makes it easy to compare with the whole path.}
+
+\section{Under the Microscope}
+\say{Now we are going to stretch the thick piece so that it fills the whole picture. First the time: a quarter of the time becomes the whole interval. Then the heights. A real microscope magnifies by the same factor in both directions, so let us do that. Before we look, make a guess. Will this piece look like a smaller version of the whole path, or something else?}
+Stretch the time of the thick piece by the factor 4, so that it fills the interval from 0 to 1. A time \(t\) in the new picture is then the time
+\[\frac{t}{4}\]
+in the old one. Multiply the heights by 4 as well. From Section 2.1 we know the variance of the position at one time, and from Chapter 1 what a factor does to a variance,
+\[\mathrm{Var}\big[W(t)\big] = t, \qquad \mathrm{Var}\big[aX\big] = a^{2}\,\mathrm{Var}\big[X\big]\]
+\begin{mcq}
+\qid{tw24-predict-equal}
+What will the stretched piece look like next to the whole path?
+\option*{It wanders higher and lower than the whole path ever did, wilder than the thing it was cut from}{Yes. At its end the piece has the height \[4\,W\big(\tfrac14\big)\] whose variance is sixteen times one quarter, which is 4, against the variance 1 of the whole path at its end. A magnification that is the same in both directions makes the piece wilder.}
+\option{It looks like the whole path, only with smaller wiggles}{It is a natural guess, since it is a piece of the same path. But a path of the same kind would end with the variance 1, and this piece ends with the variance 4. Look at the next screen.}
+\option{It is nearly a straight line}{That is what the hill road does. But the grain does not push in one direction, and a piece that is a quarter of the time still holds a thousand and twenty four independent pushes, as rough as the whole.}
+\option{It is smaller and quieter, because it is only a quarter of the time}{The piece is short, but we multiplied its heights by 4. What a short stretch takes away, the stretching of the heights gives back, and more.}
+\hint{Find the variance at the end of the piece, after the heights are multiplied by 4.}
+\hint{The piece ends at the old time one quarter, so its end is \[4\,W\big(\tfrac14\big), \qquad \mathrm{Var} = 16\cdot\frac14\]}
+\end{mcq}
+
+\section{How Much Should the Heights Stretch?}
+\say{Slide the heights up to four and you will see it: the piece climbs past the dashed lines, which mark how far the whole path ever went. It has become wilder than the thing it came from. So the same stretching in both directions does not give back a path of the same kind. How much should the heights be stretched, then? We have a rule. Four times the time, twice the distance. Slide down to two and see what happens.}
+Here is the thick piece with its time stretched by the factor 4. The heights are stretched by the factor on the slider. The dashed lines mark the highest and the lowest value of the whole path, about 0.95 and minus 0.75.
+\begin{figslider}
+\vary{stretch of the heights}
+\start{4}
+\frame{/img/lessons/tw-2-4/stretch-1.png}{1}
+\frame{/img/lessons/tw-2-4/stretch-2.png}{2}
+\frame{/img/lessons/tw-2-4/stretch-3.png}{3}
+\frame{/img/lessons/tw-2-4/stretch-4.png}{4}
+\caption{The first quarter of the path with the time stretched by 4 and the heights stretched by 1, 2, 3 or 4. The dashed lines are the range of the whole path.}
+\end{figslider}
+With the factor 4 the piece reaches 2.19, which the whole path never came near. With the factor 1 it is a gentle thing which never leaves the strip. The factor
+\[\sqrt{4} = 2\]
+fits: the piece wanders about the zero line as the whole path does, over to one side and then to the other, and it is just as rough.
+\ask{Why the square root of 4?}{Because the variance grows like the time, as we found in Section 2.1. Four times the time is four times the variance, which is twice the standard deviation, the size of a typical movement.}
+
+\section{Built From the First Path}
+\say{Now somebody in the class will say, of course it looks alike, you made it out of the first path. It is a fair thing to say, and I want you to think about what it settles. One picture does not tell us whether a piece obeys the laws of Brownian motion. So what would? Judge the statements one by one, and keep the other stretching, the one with the same factor in both directions, in your mind.}
+A student says, ``Of course it looks alike. You made it out of the first path, and all you did was to blow up a piece of it.'' We have two blown up pieces, the one with the heights stretched by 2 and the one with the heights stretched by 4, and both were made from the first path in this way.
+\begin{mselect}
+\qid{tw24-built-from}
+Which of these statements are true? Tick all that apply.
+\option*{For one picture it settles nothing: we want to know whether the blown up piece obeys the three conditions of Brownian motion}{Yes. The conditions are the test: it starts at the origin, its increments are normal with the length of the stretch as the variance, and increments over stretches that do not overlap are independent.}
+\option*{The piece with the heights stretched by 4 was also made from the first path, and it is not a path of the same kind}{Yes. Being cut out of a Brownian path does not make a piece Brownian. The stretching has to be the right one.}
+\option{A piece cut out of a Brownian path obeys the same laws as the whole path, so there is nothing left to try}{It sounds reasonable, but the piece with the heights stretched by 4 is cut out in the same way, and its variance at its end is 4, where Brownian motion has 1 at the time 1.}
+\option{Whatever factors we use in the two directions, the stretched piece is Brownian motion again}{It is the factors which decide. With 4 for the time and 4 for the heights the piece is wilder than the path. Only one pairing keeps it Brownian, and the next screen finds it.}
+\hint{Both pieces were made from the first path. Is one of them a path of the same kind?}
+\end{mselect}
+
+\section{The Scaling Property}
+\say{Let us write down what we did, and for any stretching, not only the factor four. Take any positive number c. The time is stretched by c squared and the height is divided by c. For the piece in our pictures, time by four and heights by two, there is one particular c. Find it. And notice that this new thing is defined only as long as the old path is, which tells us how long an interval we get.}
+Let \(c\) be any positive number, and \(W(t)\) Brownian motion over the interval from 0 to \(T\). We make a new function of time,
+\[V(t) = \frac{1}{c}\,W\big(c^{2}t\big)\]
+Inside \(W\) the time is multiplied by the factor
+\[c^{2}\]
+and in front the height is divided by \(c\). We know \(W\) only up to the time \(T\), so we need
+\[c^{2}t \le T\]
+and \(t\) runs from 0 to
+\[\frac{T}{c^{2}}\]
+What we shall show is that \(V(t)\) is Brownian motion over this interval, whatever \(c\) is. This is called the \emph{scaling property}. The piece in our pictures has its time stretched by the factor 4 and its heights by the factor 2, which means that
+\[V(t) = 2\,W\Big(\frac{t}{4}\Big)\]
+\begin{solve}
+\qid{tw24-find-c}
+Which number \(c\) gives this \(V\)? Give it as a fraction or a decimal.
+\accept{1/2}
+\accept{0.5}
+\mistake{2}{With \(c\) equal to 2 the time is multiplied by 4 and the height is divided by 2, which shrinks the piece. We want the time to be divided by 4 and the height multiplied by 2.}
+\mistake{4}{The number 4 is what the time is divided by, which is a statement about the factor on the time, \[c^{2} = \frac14\] and \(c\) itself is smaller than that.}
+\mistake{1/4}{One quarter is the factor on the time, \[c^{2} = \frac14\] The number \(c\) is its square root.}
+\hint{The time inside \(W\) is \(t\) divided by 4, and it must equal \(t\) times the factor \[c^{2}\] What is that factor, and then what is \(c\)?}
+\explain{We need
+\[c^{2} = \frac14, \qquad \frac{1}{c} = 2\]
+and both hold for
+\[c = \frac12\]
+The interval of \(V\) then runs from 0 to
+\[\frac{T}{c^{2}} = 4T\]
+which is much longer than our path, and we only drew the part of \(V\) from 0 to 1.}
+\end{solve}
+
+\section{The Second Condition}
+\say{We have three conditions to check, and the first is quick: V of zero is one over c times W of zero, which is zero. The second is where the numbers come together, and I want you to watch the factor c. It comes out of the square root, and it must cancel against the one over c in front. A student will try to do this too fast, so let me quote one.}
+The first condition is quick, because
+\[V(0) = \frac1c\,W(0) = 0\]
+For the second, take \(s\) smaller than \(t\). The increment of \(V\) is
+\[V(t)-V(s) = \frac1c\Big(W\big(c^{2}t\big)-W\big(c^{2}s\big)\Big)\]
+The stretch inside the bracket has the length
+\[c^{2}t-c^{2}s = c^{2}(t-s)\]
+so the increment of \(W\) in it is normal with that variance, and with a standard normal variable \(Y\),
+\[W\big(c^{2}t\big)-W\big(c^{2}s\big)\sim c\sqrt{t-s}\;Y\]
+A student writes, ``Dividing by \(c\) divides the variance by \(c\) as well. The variance of the increment of \(W\) is
+\[c^{2}(t-s)\]
+so for \(V\) we are left with
+\[c\,(t-s)\]
+and then \(V\) depends on \(c\).''
+\begin{mcq}
+\qid{tw24-flaw-divide}
+What is wrong with the student's step?
+\option*{Dividing a variable by \(c\) divides its variance by \(c^{2}\), which leaves \(t-s\) and no \(c\) at all}{Yes. The factor on a variance is squared, \[\mathrm{Var}\Big[\frac{X}{c}\Big] = \frac{1}{c^{2}}\,\mathrm{Var}[X]\] so the variance of Brownian motion over this stretch is what is left, \[\frac{1}{c^{2}}\,c^{2}(t-s) = t-s\]}
+\option{The variance of the increment of \(W\) is not \(c^{2}(t-s)\)}{It is. The stretch has the length \[c^{2}(t-s)\] and the variance of an increment is the length of its stretch.}
+\option{One may not divide an increment by a number}{One may. The result is a new variable, and what we ask is only what its distribution is. That is just what the step asks.}
+\option{Nothing is wrong: the variance of \(V\) does depend on \(c\), and that is why \(c\) is called a parameter}{It is a pity to be wrong in such a plausible way. The number \(c\) was chosen freely, and a variance that changed with it would make \(V\) different from Brownian motion for every \(c\) but one.}
+\hint{A factor on a variable changes its standard deviation by that factor. What does it do to the variance?}
+\explain{The standard deviation of the increment of \(W\) is
+\[c\sqrt{t-s}\]
+and dividing by \(c\) gives
+\[\frac1c\,c\sqrt{t-s}\;Y = \sqrt{t-s}\;Y\sim\mathcal N(0,\,t-s)\]
+which is the second condition for \(V\), with an answer that depends on the length of the stretch and on nothing else.}
+\end{mcq}
+
+\section{Too Much, Too Little, Just Right}
+\say{Here is what that cancellation looks like. The black curve is how far Brownian motion typically is from the origin at the time t, the square root of t. The other curve is the same thing for our stretched piece, with the heights stretched by the number a that you set. Slide it. Where do the two lie on top of each other, and what happens to the second one when you go beyond that?}
+For the piece with the time stretched by 4 and the heights by \(a\), the typical size of the height at the time \(t\) is the standard deviation
+\[\sqrt{\mathrm{Var}\big[a\,W(t/4)\big]} = a\sqrt{\frac{t}{4}}\]
+and for Brownian motion itself it is the square root of \(t\).
+\begin{iplot}
+\curve{a*sqrt(x/4)}{typical height of the piece, heights stretched by a}
+\curve{sqrt(x)}{typical height of Brownian motion}
+\xrange{0}{1}
+\yrange{0}{2.2}
+\slider{a}{1}{4}{2}
+\end{iplot}
+At \(a\) equal to 2 the two curves are the same curve. At 4 the piece is twice as high at every time, which makes its variance four times as large, and at 1 it is half as high. Only the square root of the time stretch puts it back, which is the factor 2 that we found with the slider.
+
+\section{The Third Condition}
+\say{The third condition needs an idea, because here the thing we have to show is not a number but independence. The two increments of W are independent. The increments of V are those two, each divided by c. It seems very likely that they are independent too. But I want to show it from the definition, because that is where the one small trick of this section is. The trick is to feed the old definition new functions.}
+Take four times with
+\[s\le t\le u\le v\]
+and multiply all of them by the factor that stands inside \(W\) in the definition of \(V\). It is positive, which keeps the order, so the two increments of \(W\) over these stretches,
+\[A = W\big(c^{2}t\big)-W\big(c^{2}s\big), \qquad B = W\big(c^{2}v\big)-W\big(c^{2}u\big)\]
+are independent, and the increments of \(V\) are \(A\) and \(B\), each divided by \(c\). Two variables are independent if for all functions \(g\) and \(h\) for which the expectations are finite
+\[\mathbb{E}\big[g(X)\,h(Y)\big] = \mathbb{E}\big[g(X)\big]\,\mathbb{E}\big[h(Y)\big]\]
+The product rule is known for \(A\) and \(B\), and we want it for the two increments of \(V\), for any \(g\) and \(h\). So we use it for two other functions \(\tilde g\) and \(\tilde h\), which are again functions, and which must satisfy
+\[\tilde g(A) = g\Big(\frac{A}{c}\Big), \qquad \tilde h(B) = h\Big(\frac{B}{c}\Big)\]
+\ask{Is it not obvious?}{It seems very likely, because dividing by a number tells us nothing new about the other increment. But a reason that seems very likely is not yet the product rule for every pair of functions, and this is how we get it.}
+\begin{blanks}
+\qid{tw24-tilde}
+Fill in what \(\tilde g\) and \(\tilde h\) do to a number \(x\).
+
+\(\tilde g(x)\) is \(g\) applied to \blank{\(\frac{x}{c}\)}
+
+\(\tilde h(x)\) is \(h\) applied to \blank{\(\frac{x}{c}\)}
+\chip{\(cx\)}
+\chip{\(x\)}
+\chip{\(c^{2}x\)}
+\chip{\(\frac{x}{c}\)}
+\hint{Apply \(\tilde g\) to \(A\). The result has to be \(g\) of \(A\) divided by \(c\).}
+\explain{With
+\[\tilde g(x) = g\Big(\frac{x}{c}\Big), \qquad \tilde h(x) = h\Big(\frac{x}{c}\Big)\]
+the product rule for \(A\) and \(B\) reads
+\[\mathbb{E}\Big[g\Big(\frac{A}{c}\Big)h\Big(\frac{B}{c}\Big)\Big] = \mathbb{E}\Big[g\Big(\frac{A}{c}\Big)\Big]\,\mathbb{E}\Big[h\Big(\frac{B}{c}\Big)\Big]\]
+for any \(g\) and \(h\), which is the product rule for the two increments of \(V\).}
+\end{blanks}
+
+\section{The Same Step on the Grid}
+\say{So the three conditions hold, and the path of V is continuous because it is made from the path of W by a continuous change of time and a division by a number. We have shown the scaling property. Now what does it mean for the computer? The recipe takes a step of W and multiplies a standard normal number by the square root of delta t. Let us follow what the stretching does to those steps, and see whether the recipe survives.}
+All the conditions are satisfied, and the path of \(V\) is continuous, being made from the path of \(W\) by a continuous change of time and a division by \(c\). Our path has 4096 steps, each of the standard deviation
+\[\sqrt{\Delta t} = \sqrt{\frac{1}{4096}} = \frac{1}{64}\]
+The thick piece holds the first 1024 of them. Every one is multiplied by 2 in \(V\), so a step of \(V\) has the standard deviation
+\[2\cdot\frac{1}{64} = \frac{1}{32}\]
+The recipe of Section 2.2 for a path over the time 1 with \(L\) steps takes the standard deviation
+\[\sqrt{\frac{1}{L}}\]
+\begin{solve}
+\qid{tw24-grid-steps}
+For how many steps \(L\) does the recipe give the step one thirty second?
+\accept{1024}
+\mistake{4096}{That is the number of steps we started from, with the step 1/64. The piece has the step 1/32, which is twice as big, and a bigger step means fewer steps over the same time.}
+\mistake{32}{That is the standard deviation turned upside down. We need \(L\) with the square root of one over \(L\) equal to one thirty second, and the square of 32 is 1024.}
+\mistake{4}{Four is the factor by which the time was stretched, not a number of steps.}
+\hint{Square both sides. The variance of a step is
+\[\frac{1}{L}\]
+and it must equal the square of one thirty second.}
+\explain{\[\frac{1}{L} = \Big(\frac{1}{32}\Big)^{2} = \frac{1}{1024}\]
+so \(L\) is 1024. The piece we blew up is drawn in the same way as any other path, on a grid four times coarser. For a general \(c\) the same cancellation is at work,
+\[\frac1c\sqrt{c^{2}\,\Delta t} = \sqrt{\Delta t}\]
+so the recipe does not care at which scale we use it.}
+\end{solve}
+
+\section{A Check by Computer}
+\say{We can also make the computer test the claim, on things that we know. If V is Brownian motion, its variance at time one must be one. The average of V at one half times V at one must be one half, the smaller of the two times. The computer drew two hundred thousand pairs of values and averaged. Before I tell you what came out, think about what such an agreement does and does not tell us.}
+The computer drew two hundred thousand pairs of values, the path at the time one eighth and at the time one quarter, the second built from the first and an independent step. It averaged the squares and the products for \(V\) and the square for the equal magnification. The results, next to what we worked out, are
+\[\text{variance of } V(1):\ 1.00 \ \text{ against } 1\]
+\[\text{average of } V(\tfrac12)\,V(1):\ 0.50\ \text{ against } \tfrac12\]
+\[\text{variance of } 4\,W(\tfrac14):\ 3.99\ \text{ against } 4\]
+A student says, ``The computer agrees with the scaling property, so now we have confirmed it by experiment.''
+\begin{mcq}
+\qid{tw24-check-meaning}
+What does the agreement really tell us?
+\option*{Only that our arithmetic is right: the pairs were built from the definition, so the computer cannot test the definition}{Yes. We drew \(W\) according to the three conditions, so averages of it must come out as the conditions say. What the computer checks is the factors 2 and 4 and the sums, not whether the definition is a good one.}
+\option{That Brownian motion exists, because the numbers came out right}{Existence is what Wiener showed, and a table of averages cannot show it. These averages would come out right for any construction that obeys the three conditions.}
+\option{That the scaling property holds for every positive \(c\)}{We tried the one number \(c\) equal to one half. The proof covers every \(c\), while the experiment would have to try them all.}
+\option{Nothing, because 3.99 is not 4}{The small difference is what two hundred thousand random pairs leave. A run with other pairs gives other small differences, as it does for the second check, 0.50 against one half, comes out just as close.}
+\hint{How were the pairs made? Could the averages have come out differently?}
+\end{mcq}
+
+\section{Similar to Itself at Every Magnification}
+\say{For one fixed time the scaling property says that V and W have the same distribution, since both are normal with mean zero and variance t. That is the rule we started with: four times the time, twice as far. But the property says much more, because it is about the whole path at once. Slide the magnification and watch the piece, and keep asking yourself whether any of them straightens out. Then tell me what exactly is the same, and what is not.}
+At one fixed time the scaling property says
+\[W\big(c^{2}t\big) \sim c\,W(t)\]
+because both sides are normal with mean zero and the same variance. For \(c\) equal to 2 it is the rule we began with,
+\[W(4t) \sim 2\,W(t)\]
+Now stretch the time by a factor \(k\) and the heights by the square root of \(k\). Move the slider.
+\begin{figslider}
+\vary{stretch of the time}
+\start{1}
+\frame{/img/lessons/tw-2-4/zoom-1.png}{1}
+\frame{/img/lessons/tw-2-4/zoom-4.png}{4}
+\frame{/img/lessons/tw-2-4/zoom-16.png}{16}
+\frame{/img/lessons/tw-2-4/zoom-64.png}{64}
+\caption{The first piece of the path, 1/k of the time, with the time stretched by k and the heights by the square root of k.}
+\end{figslider}
+At 4 it is the piece we know. At 16 and at 64 there are fewer steps of our grid left in the piece, so that the corners are the corners of the grid, but the roughness is the same and nothing straightens out. The picture we see is again a path of Brownian motion, which is why we call the path similar to itself.
+\begin{freeresponse}
+\qid{tw24-same-what}
+The path of \(V\) and the path of \(W\) both are Brownian paths. Is \(V\) the same path as \(W\)? Answer in two or three sentences.
+\keypoint{No: V is a different function, built from a piece of the path of W, and nobody promised that the two agree at any time.}
+\keypoint{What is the same is the distribution: any question about the increments of V, how large they are and how they depend on each other, has the same answer as for W.}
+\keypoint{It holds only for the right pairing, the time by c squared and the height by c. With the same factor in both directions the picture is wilder.}
+\modelanswer{No. The path of V is a different function. It is made from a piece of the path of W, which means that the two are not equal at any time. What agrees is the distribution: if we ask how large the increments of V are, or how they depend on each other, we get the same answer as for W. And it holds only for the right pairing of the factors, the time by c squared and the height by c. With the same factor in both directions, which is what an ordinary microscope does, we get the wilder picture.}
+\end{freeresponse}
+
+\section{Where We Stand}
+\say{So we asked whether a small piece of the path straightens out if we magnify it enough, and we have the answer. We magnified with the factors that keep it a Brownian path. The piece showed no sign of straightening. It was as rough as the whole. Shapes that look alike at every magnification have a name, fractals, given by Mandelbrot, and Brownian paths are such shapes in a statistical sense. But there is something left to be said about the grain at one instant.}
+With the factors which keep the path Brownian, a small piece of the path never straightens. It is as rough as the whole, in the statistical sense, because the scaling property makes the magnified piece a Brownian path again. A smooth curve does not behave in this way, since its small pieces become straight, and this is the difference between the hill road and the path of the grain. It suggests that the path has no direction at any point, so that no speed can be given to the grain at any time. To make this sharp we have to ask what happens to the ratio of the distance moved to the time taken,
+\[\frac{W(t+h)-W(t)}{h}\]
+when the time taken, \(h\), becomes small. That is the question left open, which the scaling property will answer. The full argument is in Section 2.4 of the reader.
+
+\end{document}

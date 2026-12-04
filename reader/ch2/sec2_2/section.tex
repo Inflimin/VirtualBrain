@@ -1,0 +1,319 @@
+\section{Discretizing a Path}\label{sec:2.2}
+
+In Section~\ref{sec:2.1} we looked at a path of the grain and then defined Brownian motion by three conditions on its increments. But look at what the definition leaves out. Nowhere is it said what $W(t)$ is for a given $t$, so there is no formula that we could type into a computer and plot, although the picture itself was drawn by a computer. You might ask: ``If nobody can write the path down, what does the computer do?'' We shall have to find out, because every equation with noise in it that we want to solve is going to be solved by drawing paths of this kind.
+
+\subsection{Times instead of time}\label{sec:2.2.1}
+
+A computer has a finite memory. It cannot keep the value $W(t)$ for every $t$ from $0$ to $T$, which would be infinitely many numbers, so we ask for less: the value of the path at a finite list of times, equally spaced. Let us cut the interval from $0$ to $T$ into $L$ pieces of the same length,
+\[
+\Delta t=\frac{T}{L},
+\]
+and call the ends of the pieces
+\[
+t_i=i\,\Delta t,\qquad i=0,1,\dots,L,
+\]
+which makes the first one and the last one
+\[
+t_0=0,\qquad t_L=T .
+\]
+At the time $t_i$ we write the value of the path as
+\[
+W_i=W(t_i)=W(i\,\Delta t).
+\]
+Look at Figure~\ref{fig:2.2.a}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/s22_a.pdf}
+\caption{The interval from $0$ to $T$ cut into $L$ pieces of length $\Delta t$, with the times $t_i$ at the ends of the pieces.}
+\label{fig:2.2.a}
+\end{figure}
+
+There is nothing random in this picture yet. It is a ruler, with $L$ stretches and a mark at the end of every one. What is random is the list of numbers
+\[
+W_0,\;W_1,\;\dots,\;W_L
+\]
+which the computer has to put against the marks, and which must be distributed as the definition says. For our running example we take, as in the pictures of Section~\ref{sec:2.1}, a final time of one unit, and first a coarse ruler with ten stretches,
+\[
+T=1,\qquad L=10,\qquad \Delta t=0.1 .
+\]
+Later we shall use a fine one with a thousand,
+\[
+L=1000,\qquad \Delta t=0.001 .
+\]
+
+It is easy to get the first number. By the first condition of Section~\ref{sec:2.1.2} the grain starts at the origin with probability one,
+\[
+\P\big(W(0)=0\big)=1,
+\]
+so the first dot is $W_0$ equal to zero. But how do we get the others?
+
+\subsection{The first thing anybody tries}\label{sec:2.2.2}
+
+We know what the position at one time looks like. You will remember from Section~\ref{sec:2.1.3} that for every $t$ it is a normal variable with mean zero and variance $t$,
+\[
+W(t)\sim\mathcal N(0,\,t).
+\]
+You will remember also property B of Section~\ref{sec:1.9.4}: if $Y$ is a standard normal variable and $\sigma$ is a positive number, then
+\[
+\sigma Y\sim\mathcal N(0,\sigma^2).
+\]
+If we take $\sigma$ equal to the square root of $t_i$, a computer, which is taught only to draw standard normal numbers, can make a number with exactly the distribution of $W_i$,
+\[
+W_i=\sqrt{t_i}\;\xi_i ,
+\]
+where $\xi_i$ is a standard normal variable. So why not do it for every $i$ in turn, with a new $\xi_i$ each time? Every dot would have the right distribution. Look at Figure~\ref{fig:2.2.b}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/s22_b.pdf}
+\caption{One thousand and one dots, each of them drawn on its own as a normal variable whose variance is the time of the dot.}
+\label{fig:2.2.b}
+\end{figure}
+
+Time runs along the bottom, and $W$ goes up, as before. This is not a path at all. Neighbouring dots are about as far from each other as dots that are far apart in time, so that they do not join up into a curve, and what grows with the time is only the width of the cloud.
+
+What went wrong? Every dot alone was right, but the definition contains more than the distribution of each dot: its conditions are about increments. Two dots that are drawn separately are independent. So the movement from $t_i$ to $t_{i+1}$ would be a difference of two independent variables, whose variances add, as we know from Section~\ref{sec:1.8.6},
+\[
+\Var\big[W_{i+1}-W_i\big]=\Var[W_{i+1}]+\Var[W_i]=t_{i+1}+t_i .
+\]
+For the stretch of the picture between two neighbouring times,
+\[
+t_{500}=0.5,\qquad t_{501}=0.501,
+\]
+this variance is
+\[
+0.501+0.5=1.001,
+\]
+though by the second condition it should be the length of the stretch, which is $0.001$. An increment would typically be about thirty times too large. The same trouble shows in the average of a product. For independent variables it is the product of the averages, as we learned in Section~\ref{sec:1.8},
+\[
+\E[W(s)W(t)]=\E[W(s)]\,\E[W(t)]=0\cdot 0=0,
+\]
+whereas in Section~\ref{sec:2.1.4} we found the smaller of the two times, which is not zero. It is because $W(t_{i+1})$ and $W(t_i)$ have a great deal in common: the whole movement from $0$ to $t_i$ belongs to both of them. We must not draw the positions separately. It is the movements that the definition describes, and so it is the movements that we have to draw.
+
+\subsection{One step}\label{sec:2.2.3}
+
+Let us cut the position at $t_{i+1}$ into the position at $t_i$ and the movement in between,
+\[
+W(t_{i+1})=W(t_i)+\big(W(t_{i+1})-W(t_i)\big).
+\]
+In the short notation, with a name for the movement, this is
+\[
+W_{i+1}=W_i+\Delta W_i,\qquad \Delta W_i=W(t_{i+1})-W(t_i).
+\]
+What do the three conditions give for $\Delta W_i$? From the second one, in its second form, we know that for two times $s$ and $t$ with
+\[
+0\le s<t\le T
+\]
+the increment is a standard normal variable multiplied by the square root of the length of the stretch,
+\[
+W(t)-W(s)\sim\sqrt{t-s}\;Y,\qquad Y\sim\mathcal N(0,1).
+\]
+We choose
+\[
+s=t_i,\qquad t=t_{i+1},
+\]
+so that the length of the stretch is
+\[
+t_{i+1}-t_i=\Delta t,
+\]
+and then
+\[
+\Delta W_i\sim\sqrt{\Delta t}\;Y .
+\]
+This is the step that we were looking for. It is only the distribution of $\Delta W_i$ that matters to us, so the computer may take the movement to be
+\[
+\Delta W_i=\sqrt{\Delta t}\;\xi_i,\qquad \xi_i\sim\mathcal N(0,1).
+\]
+How are the different numbers $\xi_i$ related? Here the third condition comes in. Take the stretch from $t_i$ to $t_{i+1}$ and the stretch from $t_{i+1}$ to $t_{i+2}$: they touch but do not overlap, which is true of any two of our stretches, so their increments are independent. In Section~\ref{sec:2.1.2} the third condition was written for two increments, but with more than two stretches it is meant to hold for all of them together, and we take it so. Then the numbers $\xi_0,\xi_1,\dots,\xi_{L-1}$ are independent of one another, and each of them is a new draw.
+
+With the first condition, which puts the start at zero, we now have the whole rule,
+\[
+W_0=0,\qquad W_{i+1}=W_i+\sqrt{\Delta t}\;\xi_i,\qquad 0\le i\le L-1 .
+\]
+If we use it over and over, every $W_i$ is found to be the sum of the movements before it,
+\[
+W_i=\Delta W_0+\Delta W_1+\dots+\Delta W_{i-1}=\sqrt{\Delta t}\,\big(\xi_0+\xi_1+\dots+\xi_{i-1}\big).
+\]
+Is this consistent with what we found in Section~\ref{sec:2.1.3}, that $W_i$ is normal with variance $t_i$? We have a sum of $i$ independent normal variables, each with mean zero and variance $\Delta t$. By property C of Section~\ref{sec:1.9.5} such a sum is normal again, with the variances added,
+\[
+W_i\sim\mathcal N\big(0,\;i\,\Delta t\big)=\mathcal N(0,\,t_i),
+\]
+which is what we need, now with the dots tied together in the right way. Notice that it is the \emph{steps} that are independent, and not the \emph{dots}. Of course not: $W_{i+1}$ contains $W_i$.
+
+Why the square root? You might say: ``In Euler's method of Section~\ref{sec:1.2} the step was a small number $h$ times something, so why should the noise not be $\Delta t$ times $\xi_i$?'' Let us try. At the end the dot $W_L$ is a sum of $L$ independent steps, which has as its variance the sum of their variances. If a step is $\Delta t\,\xi_i$, it has the variance $\Delta t$ squared, and
+\[
+\Var[W_L]=L\,(\Delta t)^2=T\,\Delta t .
+\]
+For a final time of one unit and ten stretches this is $0.1$, and it goes to zero as $\Delta t$ gets smaller, so that the path would lie flat along the axis. If we make the opposite mistake and take the step to be just $\xi_i$, which has variance $1$, then
+\[
+\Var[W_L]=L,
+\]
+which is $10$ for ten stretches and grows without end as the ruler gets finer. Only with a step of variance $\Delta t$, which is the square root of $\Delta t$ times $\xi_i$, do we get
+\[
+\Var[W_L]=L\,\Delta t=T,
+\]
+the same final variance for every $L$, as the definition has it. This has a price. A typical step has the size $0.3162$ on the coarse ruler and only $0.0316$ on the fine one: a step that takes a hundred times less time has become only ten times smaller. The steps shrink more slowly than the time they take, and in Section~\ref{sec:2.5} we shall see what that does to the path.
+
+\subsection{The loop}\label{sec:2.2.4}
+
+Now the computer has only to do the same thing $L$ times. In the order in which it happens, it first sets
+\[
+\Delta t=\frac TL,\qquad W_0=0,
+\]
+and then, for every $i$ in the range
+\[
+0\le i\le L-1,
+\]
+it draws a standard normal number $\xi_i$ and makes
+\[
+W_{i+1}=W_i+\sqrt{\Delta t}\;\xi_i .
+\]
+Let us write this in Python for the coarse ruler. Numbers $\xi_i$ are drawn by a random number generator, which is made by \texttt{np.random.default\_rng(5)}. Here $5$ is the seed, where the generator starts: if we start it at $5$ again we get the same numbers again, so that the path printed here is the path in the figure. Every time we write \texttt{rng.standard\_normal()} the generator hands us one new sample of the standard normal variable.
+\begin{lstlisting}
+import numpy as np
+
+T, L = 1.0, 10
+dt = T / L                            # length of one step, 0.1
+rng = np.random.default_rng(5)        # the random numbers start from the seed 5
+
+W = [0.0]                             # W_0 = 0
+for i in range(L):
+    xi = rng.standard_normal()                # one sample xi_i of N(0,1)
+    W.append(W[i] + np.sqrt(dt) * xi)         # W_{i+1} = W_i + sqrt(dt) xi_i
+    print(i, round(xi, 3), round(W[i + 1], 3))
+print("sqrt(dt) =", round(np.sqrt(dt), 4))
+\end{lstlisting}
+It prints, in the columns $i$, $\xi_i$ and $W_{i+1}$,
+\begin{lstlisting}[language={}]
+0 -0.802 -0.254
+1 -1.324 -0.672
+2 -0.248 -0.751
+3 0.42 -0.618
+4 1.136 -0.259
+5 0.11 -0.224
+6 -0.553 -0.399
+7 -0.785 -0.647
+8 0.749 -0.41
+9 1.635 0.107
+sqrt(dt) = 0.3162
+\end{lstlisting}
+We can follow the first step by hand. Take the first number drawn, $-0.802$:
+\[
+W_1=0+0.3162\cdot(-0.802)=-0.254 .
+\]
+Next the dot goes further down, because the second number is more negative still, and so it goes, until the last number, $1.635$, which is the largest of the ten and lifts the path from $-0.41$ to $0.107$. Look at Figure~\ref{fig:2.2.c}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/s22_c.pdf}
+\caption{The eleven dots $W_0,\dots,W_{10}$ printed above, joined by straight lines, with the increment $\Delta W_1$ marked by the arrow.}
+\label{fig:2.2.c}
+\end{figure}
+
+Dots sit on the marks of the ruler, a tenth of a unit apart, and each one is joined to the next by a straight line. The arrow shows $\Delta W_1$, the movement over the second stretch, which came out negative. Look also at the whole curve: it wanders, as the path of the grain did in Figure~\ref{fig:2.1.a}, and it ends on the other side of the axis from the one on which it spent most of its time.
+
+\subsection{An exact path?}\label{sec:2.2.5}
+
+Is this a Brownian path? We must be careful what we claim. Since the computer has produced eleven numbers only, the straight lines in Figure~\ref{fig:2.2.c} are just our way of drawing them. What the real path did between two dots we do not know. We have not drawn the path, then, but \emph{sampled} it, at the times $t_i$ and nowhere else.
+
+To see what this costs, let us make the ruler a hundred times finer, with a thousand stretches. The loop is the same, and now we also pick out every hundredth value, which gives back the eleven marks of the coarse ruler.
+\begin{lstlisting}
+import numpy as np
+
+T, L = 1.0, 1000
+dt = T / L                            # one thousandth
+rng = np.random.default_rng(8)
+
+W = [0.0]
+for i in range(L):
+    W.append(W[i] + np.sqrt(dt) * rng.standard_normal())
+
+dots = [W[i] for i in range(0, L + 1, 100)]       # every hundredth value: 11 dots, 0.1 apart
+print("sqrt(dt) =", round(np.sqrt(dt), 4))
+print("W(T) =", round(W[L], 3))
+print("largest value of the whole path =", round(max(W), 3))
+print("largest of the eleven dots      =", round(max(dots), 3))
+\end{lstlisting}
+It prints
+\begin{lstlisting}[language={}]
+sqrt(dt) = 0.0316
+W(T) = -0.915
+largest value of the whole path = 0.627
+largest of the eleven dots      = 0.218
+\end{lstlisting}
+Look at Figure~\ref{fig:2.2.d}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/s22_d.pdf}
+\caption{A path with one thousand steps (thin line), and every hundredth value of it as a large dot, joined by dashed straight lines.}
+\label{fig:2.2.d}
+\end{figure}
+
+Here the thin line is the path with a thousand steps, and the large dots are its eleven values at the times $0$, $0.1$, and so on up to $1$, which is what we would have if our ruler had ten stretches only. Between two large dots the thin line does a great deal that the dashed line knows nothing about. In particular the largest of the thousand and one values, $0.627$, is not reached by any of the eleven dots, of which the highest is $0.218$. And the thin line itself is only a coarse view of something finer, because a ruler with a million stretches would show wiggles on every piece of it that now looks smooth.
+
+So the path we get is not exact, in the sense that it is known only at the dots. Is it at least an approximation, with an error that gets smaller with $\Delta t$, as it was for Euler's method? No! At the dots nothing is approximate. Each step was built from the definition, so the numbers $W_i$ have exactly the joint distribution that the definition prescribes, for a ruler with four stretches as much as for one with a thousand. A coarser ruler gives fewer numbers, but not worse ones. We can see why from property C. The movement of the thin line over a stretch of $0.1$ is a sum of a hundred independent steps, each normal with variance $0.001$, and
+\[
+\mathcal N(0,0.001)+\dots+\mathcal N(0,0.001)=\mathcal N\big(0,\,100\cdot 0.001\big)=\mathcal N(0,0.1),
+\]
+which is the distribution of one step of the coarse ruler.
+
+Let us make the computer show it, on two quantities that we know from Section~\ref{sec:2.1}. One is the second moment at the final time,
+\[
+\E\big[W(T)^2\big]=T=1,
+\]
+and the other is the average of the product at half the final time and at the final time,
+\[
+\E\big[W(T/2)\,W(T)\big]=\min\big(T/2,\,T\big)=0.5 .
+\]
+We make a hundred thousand paths at once, for a ruler with four stretches and for one with a thousand, both of which have marks at those two times. As in Section~\ref{sec:2.1.4}, an average is estimated by adding up the values and dividing by the number of paths. At the end we try the wrong recipe of Section~\ref{sec:2.2.2} on the same two times.
+\begin{lstlisting}
+import numpy as np
+
+rng = np.random.default_rng(11)
+n = 100000                                  # number of paths
+T = 1.0
+
+for L in [4, 1000]:
+    dt = T / L
+    W = np.zeros(n)                         # n paths at once, all at 0
+    for i in range(L):
+        W = W + np.sqrt(dt) * rng.standard_normal(n)     # one step for every path
+        if i + 1 == L // 2:
+            Whalf = W                       # the n values of W(T/2)
+    print(L, round(np.sum(W * W) / n, 3), round(np.sum(Whalf * W) / n, 3))
+
+A = np.sqrt(0.5) * rng.standard_normal(n)   # W(1/2) drawn on its own
+B = np.sqrt(1.0) * rng.standard_normal(n)   # W(1) drawn on its own
+print("separate draws", round(np.sum(A * B) / n, 3))
+\end{lstlisting}
+It prints
+\begin{lstlisting}[language={}]
+4 0.996 0.499
+1000 1.004 0.497
+separate draws 0.002
+\end{lstlisting}
+For both rulers the second moment is close to $1$ and the average of the product is close to $0.5$, with a miss of a few thousandths that another seed would change. Separate draws give about $0$. We must be clear about what this shows. Since we built the dots from the definition, the computer cannot test the definition. It tests our arithmetic, and it shows that the wrong recipe fails.
+
+What do we still lack? A ruler with ten marks gave us eleven dots, and Figure~\ref{fig:2.2.d} showed that a good deal of the path lies between them. Suppose we have the dots and then decide that we want more, with a mark in the middle of every stretch. Can we add the new dots without drawing the whole path again, and so that the old dots stay where they are? A new dot has to respect all three conditions at once, and how to arrange that is our next subject, in Section~\ref{sec:2.3}.
+
+\begin{mainconcept}
+\begin{itemize}
+  \item A computer cannot hold a whole path, so the interval from $0$ to $T$ is cut into $L$ pieces of length $\Delta t$, with the values at the times $t_i$ kept,
+  \[\Delta t=\frac TL,\qquad t_i=i\,\Delta t,\qquad W_i=W(t_i).\]
+  \item Drawing every $W_i$ on its own as a normal variable with variance $t_i$ gives each dot the right distribution, but not a path: the increments come out far too large and are not what the definition describes.
+  \item It is the increments that have to be drawn. We write
+  \[W_{i+1}=W_i+\Delta W_i,\]
+  and the second form of the second condition for a stretch of length $\Delta t$ gives
+  \[\Delta W_i\sim\sqrt{\Delta t}\,Y,\qquad Y\sim\mathcal N(0,1).\]
+  \item By the third condition the steps are independent, and by the first condition the path starts at zero,
+  \[W_0=0,\qquad W_{i+1}=W_i+\sqrt{\Delta t}\,\xi_i,\qquad 0\le i\le L-1,\]
+  with independent standard normal numbers $\xi_i$. This step is repeated $L$ times by the computer.
+  \item By property C every dot has the right distribution, with a final variance that is the same for every $L$,
+  \[\Var[W_L]=L\,\Delta t=T .\]
+  A step $\Delta t\,\xi_i$ would give $T\,\Delta t$, and a step $\xi_i$ would give $L$.
+  \item The result is not an exact path: it is sampled at the times $t_i$ only, with straight lines between the dots that are our own drawing. At the dots the distribution is exact for every $L$.
+  \item Still lacking is a way to add dots between the dots we have, which is the subject of Section~\ref{sec:2.3}.
+\end{itemize}
+\end{mainconcept}

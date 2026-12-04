@@ -1,0 +1,333 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{virtualbrain}
+\title{Filling In a Path}
+\begin{document}
+
+\section{Run the Loop Again?}
+\say{Last time the computer built a path with a loop, one small normal step after another. Now suppose the four dots look too coarse to us. A student has a quick remedy: run the loop again, with twice as many steps. Before you accept it, work out what the very first dot of that new run will be, with the same seed, and see whether it lands where our old first dot was.}
+In the last section the computer built a path from a loop. It starts at zero and adds one small normal step after another,
+\[W_{i+1}=W_i+\sqrt{\Delta t}\,\xi_i,\qquad W_0=0\]
+with independent standard normal samples \(\xi_i\). We took \(T\) equal to 1 and four steps, so that \(\Delta t\) was 0.25, and with the seed 3 the first sample was about 2.04, which made the first dot 1.02. Now we find four steps too coarse. ``Nothing easier,'' says a student. ``Run the loop again with twice as many steps.'' Then \(\Delta t\) is 0.125, and we start the generator at the seed 3 again, so the first sample is again 2.04.
+\begin{solve}
+\qid{tw23-rerun-first-dot}
+What is the first dot \(W_1\) of the new run? Give two decimals.
+\accept[0.005]{0.72}
+\accept{sqrt(0.125)*2.04}
+\mistake{1.02}{That is the old first dot, and it would be there if the new run kept the old path. But the step size sits inside the formula, so a new \(\Delta t\) changes the very first dot.}
+\mistake{2.04}{That is the sample \(\xi_0\) itself. The dot is the sample multiplied by the size of the step.}
+\mistake{0.255}{This multiplies the sample by \(\Delta t\) itself. The step is the square root of \(\Delta t\) times the sample, as in the recipe.}
+\mistake{0.51}{This multiplies the sample by 0.25, which was the old \(\Delta t\), which is not even a square root. The new step is 0.125, whose square root the recipe takes.}
+\hint{Put \(\Delta t\) equal to 0.125 and \(\xi_0\) equal to 2.04 into the recipe, starting from \(W_0\) equal to zero.}
+\explain{The first dot is
+\[W_1=\sqrt{0.125}\times 2.04=0.72\]
+and not the old 1.02. The finer run has left the old dot behind at once.}
+\end{solve}
+
+\section{Another Path Altogether}
+\say{Here is the old path, thick, with its four dots, and over it a new run with eight steps. Slide through four seeds. Watch what happens at the old dots, and then say to yourself what it would mean if we wanted to learn something about the finer steps by comparing the two pictures.}
+Here is the path we have, with its four filled dots, and over it a new run with eight steps, drawn first with the seed 3 and then with three other seeds.
+\begin{figslider}
+\vary{new run}
+\start{1}
+\frame{/img/lessons/tw-2-3/rerun-1.png}{seed 3}
+\frame{/img/lessons/tw-2-3/rerun-2.png}{seed 4}
+\frame{/img/lessons/tw-2-3/rerun-3.png}{seed 5}
+\frame{/img/lessons/tw-2-3/rerun-4.png}{seed 6}
+\caption{The path with four steps (thick line, filled dots) and a new run with eight steps (dashed line, open squares).}
+\end{figslider}
+The new run starts at zero, as it must, and after that it goes its own way. With the seed 6 it comes near the dot at \(t_1\), but that is only chance. It is another path altogether, which does not pass through the dots we have.
+\ask{Why not simply throw the old path away?}{Because we want to know what a finer step does to this path. If the new picture differs from the old one, we could not tell whether the finer step did it or whether we are only looking at a different path.}
+
+\section{What the Finer List Must Satisfy}
+\say{So we must keep the path and add to it. Take one stretch between two old dots and put a new dot in the middle of it. Whatever we choose, the whole list of old and new dots must still be a Brownian path, with a step of one half of delta t. So think about what that demands of the two halves of the stretch, and which things we are not entitled to demand.}
+Take one stretch of the path, from \(t_i\) to \(t_{i+1}\), and call its midpoint in time and the value of the path there
+\[\bar t_i=t_i+\frac{\Delta t}{2},\qquad \bar W_i=W(\bar t_i)\]
+The old dots \(W_i\) and \(W_{i+1}\) stay where they are. The old increment is
+\[\Delta W_i=W_{i+1}-W_i\sim\mathcal N(0,\Delta t)\]
+We must choose \(\bar W_i\). The finer list has to satisfy the three conditions of Section 2.1 just as well as the coarse one: it starts at zero, an increment is normal with mean zero and the length of the stretch as variance, and increments over stretches that do not overlap are independent. Each half of our stretch is only half as long as the whole one.
+\begin{mselect}
+\qid{tw23-conditions}
+Which statements must hold for a good choice of \(\bar W_i\)? Tick all that apply.
+\option*{Each half, \(\bar W_i-W_i\) and \(W_{i+1}-\bar W_i\), is normal with variance \(\Delta t/2\)}{Yes. The second condition gives a stretch the variance of its length, and each half has half the length.}
+\option*{The two halves are independent}{Yes, by the third condition, because the two stretches do not overlap.}
+\option*{The two halves add up to the old increment \(\Delta W_i\)}{Yes. The old dots do not move, so the left half and the right half together must take us from \(W_i\) to \(W_{i+1}\), exactly as before.}
+\option{Each half has variance \(\Delta t\), like the old increment}{That would make the whole stretch twice as wild as it should be. The variance is the length of the stretch, and each half is half as long.}
+\option{\(\bar W_i\) lies on the straight line between the two old dots}{It is tidy, and it is what anybody would try first. But the three conditions do not ask for it, and a grain of pollen has no reason to be exactly on the line at the middle time. We shall see in a moment what the line does to the variances.}
+\hint{Go through the three conditions one at a time, and ask what each says about a stretch of length one half of \(\Delta t\).}
+\end{mselect}
+
+\section{The Obvious Guess}
+\say{The first thing anyone would try is the point halfway between the two dots. These are the open circles in the picture. Now slide the picture to refine again by the same rule, and again. Look at where the new dots fall each time. A path which does that is a strange sort of path, and you will see what is strange about it.}
+The first thing to try is the point halfway between the two dots,
+\[\bar W_i=\frac{W_i+W_{i+1}}{2}\]
+These are the open circles of the first picture. Slide to refine the path again by this same rule, once, twice and three times.
+\begin{figslider}
+\vary{times refined by the average}
+\start{1}
+\frame{/img/lessons/tw-2-3/avg-0.png}{0}
+\frame{/img/lessons/tw-2-3/avg-1.png}{1}
+\frame{/img/lessons/tw-2-3/avg-2.png}{2}
+\frame{/img/lessons/tw-2-3/avg-3.png}{3}
+\caption{The path of four steps, refined by the average alone. The open circles are the averages.}
+\end{figslider}
+The open circles lie exactly on the straight lines. Each new refinement puts its dots on the same lines again, so that we draw the same four straight pieces over and over, with more and more dots on them.
+
+\section{How Big Is Each Half?}
+\say{Let us see why that cannot be right, by computing the two halves. With the average, each half comes out as the same simple piece of the old increment. Use the fact that stretching a bell by a number multiplies its variance by the square of that number, and tell me how much variance each half carries.}
+Write the halves out for the average. With \(\bar W_i\) halfway between the dots, the left half and the right half are both one half of the old increment,
+\[\bar W_i-W_i=\tfrac12\,\Delta W_i\]
+\[W_{i+1}-\bar W_i=\tfrac12\,\Delta W_i\]
+Here \(\Delta W_i\) is normal with mean zero and variance \(\Delta t\), which is 0.25. By property B of Chapter 1, if a normal variable is stretched by a positive number \(\sigma\), its variance is multiplied by the square of \(\sigma\), and here \(\sigma\) is one half.
+\begin{solve}
+\qid{tw23-average-variance}
+What is the variance of each half? Give a number.
+\accept{1/16}
+\accept[0.0005]{0.0625}
+\mistake{0.125}{That is one half of \(\Delta t\), the variance the second condition requires. The stretching by one half multiplies the variance by one quarter, and not by one half.}
+\mistake{0.25}{That is the variance of the old increment itself. The halves are the old increment stretched down by one half, so their variance is smaller.}
+\mistake{0.5}{The factor one half acts on the variable, but the variance gets the square of it.}
+\hint{The variance is multiplied by the square of the stretching factor.}
+\explain{The factor is one half, its square is one quarter, so
+\[\tfrac14\times 0.25=0.0625\]
+The second condition wants 0.125, so both halves are too small. Worse, they are one and the same number, \(\tfrac12\Delta W_i\), and a number is certainly not independent of itself. The guess breaks the second condition and the third together.}
+\end{solve}
+
+\section{A Fresh Step}
+\say{Perhaps we were too careful with the old dots. A student has another idea, and it is a natural one: do what the definition says. Start from the dot we have and take a fresh normal step with the right variance. The left half will be right. You are asked about the right half, which the student forgot to look at.}
+Perhaps the trouble is that we were too careful with the old dots. ``Why not do it the way the definition says? The path is at \(W_i\), so draw a fresh normal step with the right variance and call it the middle,
+\[\bar W_i=W_i+\sqrt{\frac{\Delta t}{2}}\,\eta\]
+with \(\eta\) a new standard normal sample.'' The left half is then correct, with variance 0.125. For the right half we find
+\[W_{i+1}-\bar W_i=\Delta W_i-\sqrt{\frac{\Delta t}{2}}\,\eta\]
+where \(\Delta W_i\) has variance 0.25, the second term has variance 0.125, and these two are independent.
+\begin{mcq}
+\qid{tw23-fresh-step}
+What is the variance of the right half?
+\option{0.125}{It is tempting: the left half is right, so the right half should be as well. Or the minus sign seems to take the 0.125 away from the 0.25. But for independent variables the variances add, whether we add the variables or subtract them.}
+\option{0.25}{That would be the answer if the fresh step did nothing to the right half. It does: it is subtracted from the old increment, and it brings its own variance with it.}
+\option*{0.375}{Yes. The variances add,
+\[0.25+0.125=0.375\]
+which is three times what it should be. The dot at \(t_{i+1}\) is already there, and a fresh step ignores it. The new value has to fit with both neighbours at once.}
+\option{0.0625}{That is the answer for each half of the average. Here the left half is a fresh step and the right half is the old increment with that step taken away from it.}
+\hint{For independent variables the variances add. Does it matter that one of them is subtracted?}
+\end{mcq}
+
+\section{The Average and a Shift}
+\say{The average was not so bad. Its trouble is that it is too tidy: the path sits exactly on the line. A grain of pollen has no reason to be on that line, and no reason to be more often above it than below. So keep the average as the centre, and let the value wander around it by a random shift. How large must the shift be? That is for you to find.}
+The first guess was not so bad. It is too tidy, a path that sits on the line, so let us keep the average as the centre and add a random number \(Y\), independent of everything drawn so far, with mean zero and a variance \(v\) that we do not know yet,
+\[\bar W_i=\frac{W_i+W_{i+1}}{2}+Y\]
+\[Y\sim\mathcal N(0,v)\]
+The two halves are now
+\[\bar W_i-W_i=\tfrac12\,\Delta W_i+Y\]
+\[W_{i+1}-\bar W_i=\tfrac12\,\Delta W_i-Y\]
+Because the bell is symmetric, \(-Y\) is normal with the same variance as \(Y\), so each half is a sum of two independent normal variables, and by property C the variances add. The first piece has the variance 0.0625, and each half must come out with 0.125.
+\begin{blanks}
+\qid{tw23-shift-variance}
+Fill in the variance of the shift and its standard deviation.
+The variance \(v\) is \blank{0.0625}, and the standard deviation of \(Y\) is \blank{0.25}.
+\chip{0.0625}
+\chip{0.125}
+\chip{0.25}
+\chip{0.5}
+\hint{Each half has the variance 0.0625 plus \(v\), and it has to be 0.125.}
+\hint{The standard deviation is the square root of the variance.}
+\explain{With \(\Delta t\) general, the condition is
+\[\frac{\Delta t}{4}+v=\frac{\Delta t}{2}\]
+so \(v\) is a quarter of \(\Delta t\), and
+\[Y=\tfrac12\sqrt{\Delta t}\;\eta,\qquad \eta\sim\mathcal N(0,1)\]
+With \(\Delta t\) equal to 0.25 this is 0.0625 for the variance and 0.25 for the standard deviation.}
+\end{blanks}
+
+\section{Where the New Dots Go}
+\say{Here is the rule at work on our path. Slide from the averages to the shifts, and then to the new dots. Each arrow has no favourite direction, and most are short. One of them is long. Think about how long an arrow should be, typically, and whether the long one is a surprise.}
+Here is the same path with the new dots. Slide from the averages to the shifts and then to the new dots.
+\begin{figslider}
+\vary{stage}
+\start{1}
+\frame{/img/lessons/tw-2-3/shift-1.png}{averages}
+\frame{/img/lessons/tw-2-3/shift-2.png}{shifts}
+\frame{/img/lessons/tw-2-3/shift-3.png}{new dots}
+\caption{The path after one refinement. Open circles are the averages, arrows the random shifts, filled squares the new dots. The old dots have not moved.}
+\end{figslider}
+Each new dot has been moved off the line, up or down. The typical length of an arrow is the standard deviation of \(Y\),
+\[\tfrac12\sqrt{\Delta t}=\tfrac12\sqrt{0.25}=0.25\]
+Three of the four shifts are short, \(-0.113\), \(-0.054\) and \(-0.058\), and one is long, \(-0.505\), which is twice the typical length. The line between the old dots was hiding a good deal.
+
+\section{Do the Halves Depend on One Another?}
+\say{Something is still missing. We have the variance of each half right, but the third condition wants the two halves to be independent, and both of them are built from the same two numbers. You might think that settles it. Look at how the shift enters each half, and then explain, in your own words, why the dependence does not survive.}
+By the third condition the two halves must be independent. ``Each half contains the same \(\Delta W_i\) and the same \(Y\), so how can they be independent?'' They contain the same pieces, but one has the shift added and the other has it subtracted. The halves are jointly normal, since they are made from two independent normal variables by sums and differences, so by property D they are independent exactly when the average of their product is the product of their averages, which is zero. Multiplying out, the cross terms cancel by themselves,
+\[\big(\tfrac12\Delta W_i-Y\big)\big(\tfrac12\Delta W_i+Y\big)=\tfrac14(\Delta W_i)^2-Y^2\]
+Here \(\Delta W_i\) has variance \(\Delta t\) and \(Y\) has variance a quarter of \(\Delta t\), both with mean zero.
+\begin{freeresponse}
+\qid{tw23-independent-halves}
+Why are the two halves independent although they are built from the same two numbers? Answer in two or three sentences.
+\keypoint{The shift enters one half with a plus sign and the other with a minus sign, so the cross terms cancel in the product.}
+\keypoint{The average of the product is a quarter of \(\Delta t\) minus a quarter of \(\Delta t\), which is zero, and this equals the product of the averages.}
+\keypoint{For jointly normal variables this is exactly property D, so the halves are independent.}
+\modelanswer{They share the same pieces, but in a clever way: the shift has the plus sign in one half and the minus sign in the other, so that in the product the cross terms cancel. What is left is
+\[\tfrac14\,\mathbb{E}\big[(\Delta W_i)^2\big]-\mathbb{E}\big[Y^2\big]=\tfrac14\,\Delta t-\tfrac14\,\Delta t=0\]
+which is the product of the two averages, since both halves have the average zero. The two halves are jointly normal, so by property D they are independent. It is one and the same number, a quarter of \(\Delta t\), that makes the variance of each half right and makes the two shifts cancel in the product.}
+\end{freeresponse}
+
+\section{How the Computer Does It}
+\say{Now we let the computer do it, and this is the one place in the lesson where you write the code. We have the recipe for the new dot. The old dots go to the even places of a new list that is twice as long, and the new dots go to the odd places in between. Draw a fresh sample for every stretch, and take care to keep the old dots.}
+The recipe for the new value, with a fresh standard normal sample \(\eta_i\) for every stretch, is
+\[\bar W_i=\tfrac12\,(W_i+W_{i+1})+\tfrac12\sqrt{\Delta t}\;\eta_i\]
+We keep the old dots at the even places of a new list that is twice as long, and put the new dots at the odd places between them. The coarse path is built for you, with the seed 3.
+\begin{codetask}[python]
+Fill in the loop that builds the finer list \texttt{Wfine} from \texttt{W}, and print its nine values rounded to three decimals.
+\begin{starter}
+import numpy as np
+
+rng = np.random.default_rng(3)
+T, L = 1.0, 4
+dt = T / L
+
+W = np.zeros(L + 1)                      # the coarse path
+for i in range(L):
+    W[i + 1] = W[i] + np.sqrt(dt) * rng.standard_normal()
+
+Wfine = np.zeros(2 * L + 1)              # the finer path has 2L steps
+# for each stretch: draw a fresh eta, keep the old dot at place 2*i,
+# and put the new dot at place 2*i + 1
+Wfine[2 * L] = W[L]                      # the last old dot
+
+for x in Wfine:
+    print(round(x, 3))
+\end{starter}
+\begin{expected}
+0.0
+0.397
+1.02
+0.328
+-0.257
+-0.658
+-0.048
+-0.248
+-0.332
+\end{expected}
+\begin{solution}
+import numpy as np
+
+rng = np.random.default_rng(3)
+T, L = 1.0, 4
+dt = T / L
+
+W = np.zeros(L + 1)                      # the coarse path
+for i in range(L):
+    W[i + 1] = W[i] + np.sqrt(dt) * rng.standard_normal()
+
+Wfine = np.zeros(2 * L + 1)              # the finer path has 2L steps
+for i in range(L):
+    eta = rng.standard_normal()          # a fresh sample, N(0,1)
+    Wfine[2 * i] = W[i]                  # the old dot stays where it is
+    Wfine[2 * i + 1] = 0.5 * (W[i] + W[i + 1]) + 0.5 * np.sqrt(dt) * eta
+Wfine[2 * L] = W[L]                      # the last old dot
+
+for x in Wfine:
+    print(round(x, 3))
+\end{solution}
+\hint{A loop over the four stretches. Inside it, draw \texttt{eta = rng.standard_normal()} first, then fill the places \texttt{2 * i} and \texttt{2 * i + 1}.}
+\hint{The new dot is \texttt{0.5 * (W[i] + W[i + 1]) + 0.5 * np.sqrt(dt) * eta}. The old dot is just \texttt{W[i]}.}
+\explain{The five old numbers are still there, at the places 0, 2, 4, 6 and 8. The four new ones sit between them. The third new one is \(-0.658\). Its neighbours are \(-0.257\) and \(-0.048\), whose average is \(-0.153\), so it lies 0.505 below the average, which is the long arrow of the picture.}
+\end{codetask}
+
+\section{Again and Again}
+\say{Nothing stops us from doing it again. The nine numbers are a path with a step of one eighth, and the same loop makes seventeen, and so on. Slide the picture through more and more steps. The four old dots lie on every curve. Watch what the curve does between them as the steps get finer, and whether the wandering dies away.}
+The list of nine numbers is a path on a grid with \(\Delta t\) equal to 0.125. The same loop, with this \(\Delta t\) and these nine numbers, gives seventeen, and so on. The typical shift gets smaller each time, 0.25, 0.177, 0.125, but we add one to every stretch every time. Slide to more steps.
+\begin{figslider}
+\vary{number of steps}
+\start{1}
+\frame{/img/lessons/tw-2-3/levels-4.png}{4}
+\frame{/img/lessons/tw-2-3/levels-8.png}{8}
+\frame{/img/lessons/tw-2-3/levels-16.png}{16}
+\frame{/img/lessons/tw-2-3/levels-32.png}{32}
+\frame{/img/lessons/tw-2-3/levels-128.png}{128}
+\frame{/img/lessons/tw-2-3/levels-512.png}{512}
+\caption{One path at several resolutions. The thick line with the four filled dots is the coarse path, and the thin line is the refined one.}
+\end{figslider}
+All the dots of the coarse path stay on every curve, because we never move an old dot. Between them the finer curves wander away from the straight lines, to one side or the other, which goes on however far we refine.
+\ask{Is the refined path really the same path?}{Yes, in the sense we need: the old dots are untouched, while the old and the new dots together have the distribution of a path drawn directly with the smaller step.}
+
+\section{Predict the Count}
+\say{How do we know the new dots have the right distribution? We can let the computer count. Two hundred thousand times we make the old increment, build the two halves, and average the product of the left half and the right half. First the average alone, with no shift. Before you see the count, work out what that average of the product should be.}
+Let the computer repeat the experiment two hundred thousand times with \(\Delta t\) equal to 0.25, and average products of the two halves. First without the shift, with the average alone, both halves equal to one half of the old increment, which has variance 0.25. The average of their product is
+\[\mathbb{E}\Big[\tfrac12\Delta W_i\cdot\tfrac12\Delta W_i\Big]\]
+\begin{solve}
+\qid{tw23-product-average}
+What should the average of the product of the two halves come out near? Give four decimals.
+\accept[0.0005]{0.0625}
+\accept{1/16}
+\mistake{0}{That would be so if the halves were independent, but without the shift they are the same number, so the product is the square of that number.}
+\mistake{0.125}{That is the variance each half should have. Without the shift each half has a quarter of \(\Delta t\), and multiplying the two gives the square of one.}
+\mistake{0.25}{That is the variance of the old increment. The halves are only one half of it, so their product is a quarter of its square.}
+\hint{The two halves are the same number, so the product is the square of one half of \(\Delta W_i\).}
+\explain{The product is the square of one half of \(\Delta W_i\), and
+\[\tfrac14\,\mathbb{E}\big[(\Delta W_i)^2\big]=\tfrac14\times 0.25=0.0625\]
+The average of the product is the same as the average of the square of each half.}
+\end{solve}
+
+\section{Counting the Halves}
+\say{Here is what the computer found. Each dot in the picture is one experiment, with the left half across and the right half up. Slide from the average alone to the average with the shift. See where the dots lie in the first picture, and what happens to them in the second, and read the three numbers at the top.}
+Each dot in the picture is one experiment, with the left half across and the right half up. The numbers at the top are the average of the square of each half and the average of the product, over all two hundred thousand experiments.
+\begin{figslider}
+\vary{what we add to the average}
+\start{1}
+\frame{/img/lessons/tw-2-3/count-1.png}{nothing}
+\frame{/img/lessons/tw-2-3/count-2.png}{the shift}
+\caption{The two halves of a stretch, 1500 experiments out of two hundred thousand.}
+\end{figslider}
+With the average alone every dot lies on one line, because the two halves are one and the same number, and the product averages to 0.0627. With the shift the dots make a round cloud, the squares average to 0.125, which is one half of \(\Delta t\), and the product to 0.0004, which is zero as far as the sampling can tell. The same count for two of the new dots, at the times three eighths and five eighths, gives for the average of the square of the first, of the square of the second and of their product
+\[0.376,\qquad 0.625,\qquad 0.376\]
+against 0.375, 0.625 and the smaller of the two times, 0.375. The computer follows a recipe we gave it, so what it checks is our algebra, and not the definition of Brownian motion.
+
+\section{Any Point Between Two Dots}
+\say{Why should we only fill in the middle? If we want a value at one third of the way, or nine tenths, the same idea ought to work. The straight line becomes a weighted average, and there is again a shift of unknown size. You will find that size yourself, for a point three tenths of the way along. The equation is the same one as before, only with different lengths.}
+Why only the middle? Take a number \(\alpha\) between 0 and 1, and the time which is the fraction \(\alpha\) of the way from \(t_i\) to \(t_{i+1}\). The two stretches have the lengths
+\[\alpha\,\Delta t\qquad\text{and}\qquad (1-\alpha)\,\Delta t\]
+and we want the first increment normal with mean zero and the first length as variance. The straight line becomes a weighted average, with a shift \(Y\) of variance \(v\) again,
+\[\tilde W=(1-\alpha)\,W_i+\alpha\,W_{i+1}+Y\]
+so that the first increment is
+\[\tilde W-W_i=\alpha\,\Delta W_i+Y\]
+By properties B and C its variance is
+\[\alpha^2\,\Delta t+v\]
+We take \(\alpha\) equal to 0.3 and \(\Delta t\) equal to 0.25, so that the stretch has the length 0.075.
+\begin{solve}
+\qid{tw23-alpha-shift}
+How large must \(v\) be? Give four decimals.
+\accept[0.00005]{0.0525}
+\accept{0.3*0.7*0.25}
+\mistake{0.075}{That is the variance the whole increment must have. The average already supplies some of it, so the shift only has to add the rest.}
+\mistake{0.0625}{That is the shift for the midpoint, a quarter of \(\Delta t\). Here \(\alpha\) is 0.3, not one half.}
+\mistake{0.0225}{That is the part the average supplies already. The shift makes up the difference between that and 0.075.}
+\hint{The first increment has the variance
+\[\alpha^2\,\Delta t+v\]
+and it has to be 0.075.}
+\explain{We need
+\[0.09\times 0.25+v=0.075\]
+so
+\[v=0.075-0.0225=0.0525\]
+which is
+\[\alpha(1-\alpha)\,\Delta t=0.3\times 0.7\times 0.25\]
+The other half works as well, since
+\[0.49\times 0.25+0.0525=0.175\]
+which is the length of that stretch, 0.7 times 0.25.}
+\end{solve}
+
+\section{Where We Stand}
+\say{So we can fill in a path. The old dots stay where they are, and any dot we add is the weighted average of its two neighbours plus a normal shift of the right size. Slide the picture and see the same count for a point three tenths of the way along. Then ask what is left, because when we look at the refined curve, it still wiggles inside every stretch.}
+The answer to our question is
+\[\tilde W=(1-\alpha)W_i+\alpha W_{i+1}+\sqrt{\alpha(1-\alpha)\Delta t}\;\eta\]
+with \(\eta\) a standard normal sample. For \(\alpha\) equal to one half the shift is the one we found. Near the ends it is small, because a point close to a known dot is nearly known. It is largest in the middle, where the product
+\[\alpha(1-\alpha)\]
+takes its largest value, one quarter. The same count for \(\alpha\) equal to 0.3 gives the variances 0.075 and 0.175, and the product average 0.0003.
+\begin{figslider}
+\vary{place along the stretch}
+\start{1}
+\frame{/img/lessons/tw-2-3/count-2.png}{the middle}
+\frame{/img/lessons/tw-2-3/count-3.png}{0.3 of the way}
+\caption{The two parts of a stretch with the shift, in the middle and 0.3 of the way along.}
+\end{figslider}
+So we know how to fill in a path: the dots we have stay, and any dot we add is a weighted average of its neighbours plus a normal shift of the right variance. What we still lack is a look at the refined path itself. The finer curves wiggle more and more inside every stretch, so what does a small piece of a Brownian path look like when we magnify it, and is the magnified piece again a Brownian path? That is the next section. The full argument is in Section 2.3 of the reader.
+
+\end{document}

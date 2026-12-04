@@ -1,0 +1,383 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{virtualbrain}
+\title{Variation}
+\begin{document}
+
+\section{A Quotient That Will Not Settle}
+\say{We are at the point where the grain's path has no tangent anywhere. Before we go on, let us see whether you can use what we found. The quotient of the movement by the time it took is a normal variable divided by a small number, and a small number in the denominator makes things large. How large, for one particular short time? Work it out, then we shall ask what else the path lacks.}
+In Section 2.5 we tried to put a ruler on the path at the time zero. The movement over a short time \(h\) is \(W(h)\), a normal variable with mean zero and variance \(h\), which means that the quotient of the movement by the time it took has the variance
+\[
+\mathrm{Var}\!\left[\frac{W(h)}{h}\right]=\frac{h}{h^2}=\frac1h .
+\]
+Take the short time
+\[
+h=0.0001 .
+\]
+\begin{solve}
+\qid{tw26-recall-quotient}
+What is the standard deviation of the quotient of \(W(h)\) by \(h\)?
+\accept{100}
+\mistake{0.01}{That is the square root of \(h\), the size of the movement itself. We still have to divide it by \(h\), and that is what blows it up.}
+\mistake{10000}{That is the variance, one over \(h\). The standard deviation is the square root of the variance, so one step is left.}
+\mistake{1}{It would be one if the movement were of the size of \(h\), as for a function with a slope. Here the movement is of the size of the square root of \(h\), and dividing by \(h\) leaves one over that root.}
+\hint{The variance of the quotient is one over \(h\). Put in the number and take the square root.}
+\explain{The variance is 10000, and its square root is
+\[
+\frac{1}{\sqrt{0.0001}}=100 .
+\]
+The shorter the time, the wilder the quotient, and it never settles. So there is no slope. But a path without a slope is still a path, and the grain has travelled some distance along it.}
+\end{solve}
+
+\section{Walking Along a Curve}
+\say{Here is a surveyor's plan. Walk along the curve in short stretches, add up the length of every stretch, and call the total the distance. First we try it on a curve we know, a sine. Move the slider to cut the interval into more and more steps, and watch the number in the title. Does it keep growing, or does it settle? Look at the dashed walk too.}
+You might say: ``Then let us measure the way a surveyor would. We walk along the path in short stretches, we add up the length of each, and we get the distance. Why should that not give a number?'' It is a sensible plan, and we shall carry it out, first for a function we know. Cut the interval from \(0\) to \(T\) into \(L\) pieces of the length
+\[
+\Delta t=\frac TL ,\qquad t_i=i\,\Delta t .
+\]
+In the step from \(t_i\) to \(t_{i+1}\) the function \(f\) moves by the difference of its two values, up or down, and a walker who goes down a hill has walked as far as one who goes up. So the distance covered in all the steps is
+\[
+\sum_{i=0}^{L-1}\big|f(t_{i+1})-f(t_i)\big| .
+\]
+Here it is for the sine, with the time \(T\) equal to one,
+\[
+f(t)=\sin(2\pi t) .
+\]
+\begin{figslider}
+\vary{steps L}
+\start{1}
+\frame{/img/lessons/tw-2-6/sine-4.png}{4}
+\frame{/img/lessons/tw-2-6/sine-10.png}{10}
+\frame{/img/lessons/tw-2-6/sine-50.png}{50}
+\frame{/img/lessons/tw-2-6/sine-250.png}{250}
+\caption{The sine on the interval from 0 to T, with the dashed walk on a grid of L steps.}
+\end{figslider}
+The sum creeps up and settles near 4, which is right, because the curve goes up one unit, down two and up one again. If the sums stay below some fixed number however small \(\Delta t\) is made, we say that \(f\) has finite variation, with the number they settle on as its variation. If no fixed number can hold them, the variation is infinite.
+
+\section{Why a Slope Holds the Sum Down}
+\say{Why should the sum settle? A finer ruler follows more of the little bends, so you might expect the total to keep growing. Here a fact from ordinary calculus comes in. Take the chord between two points of the curve and slide a ruler parallel to it until it just touches the curve. Then tell me what is wrong with the student's worry.}
+The fact is the mean value theorem. Slide a ruler parallel to the chord from \(t_i\) to \(t_{i+1}\) until it just touches the curve, and at that place the curve has the slope of the chord. So there is a time \(\theta_i\) between the two with
+\[
+f(t_{i+1})-f(t_i)=\Delta t\,f'(\theta_i) .
+\]
+Let \(M\) be the largest absolute value of the slope, which exists because the slope is continuous. Every one of the \(L\) terms is at most \(\Delta t\) times \(M\), so
+\[
+\sum_{i=0}^{L-1}\big|f(t_{i+1})-f(t_i)\big|\le L\,\Delta t\,M=T\,M .
+\]
+For the sine the bound is
+\[
+T\,M=2\pi=6.2832 ,
+\]
+and the sums stayed below it. A student says: ``A finer ruler follows more bends, so the sum must keep growing as the steps get shorter.''
+\begin{mcq}
+\qid{tw26-flaw-bends}
+What is wrong with the student's claim for a function with a continuous slope?
+\option*{Shorter steps mean smaller moves, and the total cannot pass \(T\,M\)}{Yes. More bends are seen, but each is tiny, because a move over a short time is that time multiplied by a slope, while the slope is bounded. The number of terms grows exactly as fast as their size falls.}
+\option{Nothing. The sum does grow, but too slowly to see}{Look at the sine: for 250 steps the sum is 3.9997 and for 1250 steps it is 4.0000. It is not growing slowly, it has stopped, and the bound says why.}
+\option{The dashed walk always lies below the curve, so it cannot be longer than the curve}{That would only compare the walk with the length of the curve, which is the very thing we want to know. The bound comes from the slope alone.}
+\option{At the top of the sine the slope is zero, so the walk adds nothing there}{That is true at the top, but the walk adds a good deal everywhere else. What stops the sum is that the slope never exceeds \(M\), anywhere.}
+\hint{Each move is a short time multiplied by a slope. How big can the slope be, and how many moves are there?}
+\hint{Every term is at most \(\Delta t\) times \(M\), and there are \(L\) terms.}
+\explain{The terms get smaller as fast as they get more numerous, because
+\[
+L\,\Delta t\,M=T\,M .
+\]
+That is why a function with a continuous slope has finite variation.}
+\end{mcq}
+
+\section{The Squares of the Moves}
+\say{While the computer added up the moves, it added up their squares as well, and I want you to look at what happens to them. They behave quite differently from the moves. Read the three lines of numbers, then decide which of the statements are true. Think about the size of one move, and about how many there are.}
+For the sine, on grids of 10, 50 and 250 steps, the sum of the moves and the sum of their squares come out as
+\[
+10:\quad 3.8042,\quad 1.9098
+\]
+\[
+50:\quad 3.9921,\quad 0.3943
+\]
+\[
+250:\quad 3.9997,\quad 0.0790
+\]
+By the same theorem a squared move is at most \(\Delta t\) squared times \(M\) squared, so adding over the \(L\) steps gives
+\[
+\sum_{i=0}^{L-1}\big(f(t_{i+1})-f(t_i)\big)^2\le T\,M^2\,\Delta t .
+\]
+\begin{mselect}
+\qid{tw26-squares-smooth}
+Which statements are true for a function with a continuous slope?
+\option*{When the number of steps is multiplied by five, the sum of squares becomes about five times smaller}{Yes: 1.9098 over 0.3943 is 4.84, and 0.3943 over 0.0790 is 4.99. The sum of squares is at most a constant times \(\Delta t\).}
+\option*{Each move is of the size \(\Delta t\), so each square is of the size \(\Delta t\) squared, which makes the \(L\) squares add up to something of the size \(\Delta t\)}{Yes. The number of steps is \(T\) divided by \(\Delta t\), which cancels one of the two factors, and one factor is left to go to zero.}
+\option{The sum of squares settles near a fixed positive number, as the sum of the moves does}{It does not. The numbers 1.9098, 0.3943 and 0.0790 are going to zero, and the bound says they must.}
+\option{A bound twice as large as the truth tells us nothing}{For 250 steps the bound is 0.1579 and the truth is 0.0790. It is crude, but what matters is that it goes to zero as fast as \(\Delta t\), and so does the sum.}
+\hint{Compare the size of one move with the size of its square, when the move is small.}
+\explain{A move of the size \(\Delta t\) has a square of the size \(\Delta t\) squared. There are \(T\) divided by \(\Delta t\) of them, so that the squares add up to something of the size \(\Delta t\). Keep this in mind: for the grain, a move over the time \(\Delta t\) will be of the size of the square root of \(\Delta t\), and not of \(\Delta t\).}
+\end{mselect}
+
+\section{The Grain's Path, Walked}
+\say{Now the same walk for the grain. We use the path of this section, drawn with random number generator eleven on a very fine grid, and we keep only some of its points. Slide the number of steps up and watch the dashed walk follow the path more and more closely. Before the numbers tell you, guess: does the distance walked settle down, as it did for the sine?}
+We cut the time into \(L\) pieces as before and write the movement of the grain in the step from \(t_i\) to \(t_{i+1}\) as
+\[
+\Delta W_i=W(t_{i+1})-W(t_i) .
+\]
+By the second condition of Section 2.1 each one is normal with mean zero and variance \(\Delta t\), and by the third condition increments of different steps are independent. A coarse grid is made from the fine path by forgetting points, which is legitimate, because an increment over a long stretch is the sum of the increments inside it. The dots are the path on a coarse grid.
+\begin{figslider}
+\vary{steps L}
+\start{1}
+\frame{/img/lessons/tw-2-6/path-4.png}{4}
+\frame{/img/lessons/tw-2-6/path-16.png}{16}
+\frame{/img/lessons/tw-2-6/path-64.png}{64}
+\frame{/img/lessons/tw-2-6/path-256.png}{256}
+\frame{/img/lessons/tw-2-6/path-1024.png}{1024}
+\caption{The sampled path on the interval from 0 to T, thin, and its walk on a grid of L steps, dashed.}
+\end{figslider}
+With few steps the dashed line knows nothing of the wiggling between its dots, and with many steps it climbs into every one of them. Now guess what the sum of the absolute moves does as the steps get shorter.
+\begin{mcq}
+\qid{tw26-predict-variation}
+What will the sum of the absolute increments of the grain's path do as \(L\) grows?
+\option*{It grows without any limit}{Yes, and you will see it a few screens from now. Each move is of the size of the square root of \(\Delta t\), which is much more than \(\Delta t\), so the wiggling between the dots does not shrink fast enough to be ignored.}
+\option{It settles near a fixed number, as for the sine}{That is the natural guess, since the path is continuous and the dashed walk seems to follow it. But the sine moves by \(\Delta t\) times a slope in a step, whereas the grain has no slope. We shall count the wiggling honestly.}
+\option{It goes to zero, because every move gets smaller}{Every move does get smaller, but there are more of them. For the sine the two effects balanced at the bound. For the grain the moves shrink too slowly to balance the number of them.}
+\hint{For the sine, the moves were of the size \(\Delta t\). How big are the moves of the grain over the same time?}
+\explain{We shall see this in the numbers soon: for the grain the sum grows like the square root of \(L\), without limit.}
+\end{mcq}
+
+\section{Squares Against Absolute Values}
+\say{The sum of absolute values is hard to get at, but the sum of squares is not, because we know the average of the square of an increment. And the two are connected by a simple inequality. Follow it line by line. After it we have three questions, one for each piece, and we take them in turn.}
+Every term of the sum of squares is a product,
+\[
+(\Delta W_i)^2=|\Delta W_i|\cdot|\Delta W_i| ,
+\]
+and one of the two factors is at most the largest increment of all, so that
+\[
+(\Delta W_i)^2\le\Big(\max_{0\le j\le L-1}|\Delta W_j|\Big)\,|\Delta W_i| .
+\]
+If we add this over all the steps, the largest increment comes out of the sum,
+\[
+\sum_{i=0}^{L-1}(\Delta W_i)^2\le\Big(\max_{j}|\Delta W_j|\Big)\sum_{i=0}^{L-1}|\Delta W_i| .
+\]
+What does the sum on the left do when \(\Delta t\) becomes small? What does the largest increment do? And what is left for the sum of the absolute values, on the right, if we know the answers to the other two?
+
+\section{The Sum of Squares on Average}
+\say{Begin with the average of the sum on the left. It is a sum of averages, and each of those we know. The result is a surprise if you remember what happened to the sine. Somebody always objects at this point that small things cannot add up to something big. So try it on a case with a different total time.}
+The increment has mean zero, so its second moment is its variance, which is the length of the step,
+\[
+\mathbb{E}\big[(\Delta W_i)^2\big]=\Delta t .
+\]
+The expectation of a sum is the sum of the expectations, so
+\[
+\mathbb{E}\Big[\sum_{i=0}^{L-1}(\Delta W_i)^2\Big]=L\,\Delta t=T .
+\]
+Perhaps you will object: ``Each increment is small, so its square is smaller still, and a sum of small things cannot stay as big as \(T\).'' But we are adding a great many of them. For the sine the squares were of the size \(\Delta t\) squared, and their sum was
+\[
+L\,\Delta t^2=T\,\Delta t ,
+\]
+which is small. The grain moves by about the square root of \(\Delta t\), much more than \(\Delta t\), so its squares are of the size \(\Delta t\) and they add up to \(T\). Now take
+\[
+T=2,\qquad L=400,\qquad \Delta t=0.005 .
+\]
+\begin{solve}
+\qid{tw26-mean-squares}
+What is the average of the sum of the squared increments of the grain's path?
+\accept{2}
+\mistake{0.01}{That is \(T\) times \(\Delta t\), what a function with a slope would give. For the grain each square averages \(\Delta t\), and not \(\Delta t\) squared.}
+\mistake{0.005}{That is the average of one squared increment. There are 400 of them, and their averages add.}
+\mistake{1}{It would be one if the total time were one, as in our pictures. Here the total time is 2, and the average follows the total time.}
+\mistake{400}{That is the number of steps. Each square averages only 0.005, so 400 of them add up to something much smaller.}
+\hint{Each squared increment has the average \(\Delta t\). How many of them are added?}
+\explain{
+\[
+400\cdot 0.005=2=T .
+\]
+Whatever the number of steps, the average is the total time. This is the surprise: for the sine the sum of the squares went to zero, and for the grain its average stays at \(T\).}
+\end{solve}
+
+\section{The Fourth Moment}
+\say{An average is only an average. To say how closely the sum sticks to its average, we need its variance, and that brings in the average of the fourth power of an increment. So we had better find out what that is. It takes one integration by parts, the same kind that gave the variance of the bell in Chapter one. Put the steps of the calculation in their right order.}
+The increment is a stretched standard normal variable \(Y\),
+\[
+\Delta W_i=\sqrt{\Delta t}\;Y ,
+\]
+so that its fourth power has the average
+\[
+\mathbb{E}\big[(\Delta W_i)^4\big]=\Delta t^2\,\mathbb{E}\big[Y^4\big] .
+\]
+The average of the fourth power of \(Y\) is the integral of the fourth power of \(z\) against the bell,
+\[
+\mathbb{E}\big[Y^4\big]=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}z^4\,e^{-z^2/2}\,dz .
+\]
+\begin{order}
+\qid{tw26-order-fourth}
+Put the computation of the fourth moment in order.
+\step{Write the integrand as \(z^3\) times the derivative of \(-e^{-z^2/2}\).}
+\step{Integrate by parts, which gives a boundary term and a new integral with \(3z^2\).}
+\step{The boundary term is zero, because the exponential kills every power of \(z\).}
+\step{The new integral is the one that gave the variance, equal to \(\sqrt{2\pi}\) times 1.}
+\step{Divide by \(\sqrt{2\pi}\): the fourth moment of \(Y\) is 3.}
+\hint{Integration by parts needs a product to start from. Then something has to be shown to vanish before the rest can be recognised.}
+\explain{The result is
+\[
+\mathbb{E}\big[Y^4\big]=3,\qquad \mathbb{E}\big[(\Delta W_i)^4\big]=3\,\Delta t^2 .
+\]
+The second moment of an increment is \(\Delta t\), and the square of that is \(\Delta t\) squared, but the fourth moment is three times as large. It could not have been smaller, by Jensen's inequality for the convex function that squares. For a million increments of length 0.01 the computer finds 2.98 for the fourth power of \(Y\) and 0.000298 for the increment, against the value 0.0003. It wobbles in the second decimal, because a fourth power gives great weight to the rare large values.}
+\end{order}
+
+\section{How Much the Sum of Squares Spreads}
+\say{Now we can find the variance of the sum of squares. It is the average of a double sum, and we split it into two kinds of terms: those where the two steps are different, which are independent, and those where they are the same, which are the fourth moment we have just found. Follow the counting, and then say how big the scatter is.}
+Call the sum of squares \(S\), so that its average is \(T\). The average of its square is a double sum,
+\[
+\mathbb{E}[S^2]=\sum_{i=0}^{L-1}\sum_{j=0}^{L-1}\mathbb{E}\Big[(\Delta W_i)^2(\Delta W_j)^2\Big] .
+\]
+If \(i\) is different from \(j\) the steps do not overlap, so the two increments are independent and each term is
+\[
+\Delta t\cdot\Delta t=\Delta t^2 ,
+\]
+and the number of such terms is
+\[
+L(L-1) .
+\]
+If \(i\) is equal to \(j\) the term is the fourth moment, three times \(\Delta t\) squared, and there are \(L\) of those. So
+\[
+\mathbb{E}[S^2]=L(L-1)\,\Delta t^2+3L\,\Delta t^2=T^2+2\,T\,\Delta t ,
+\]
+and the variance is
+\[
+\mathrm{Var}[S]=\mathbb{E}[S^2]-T^2=2\,T\,\Delta t .
+\]
+It goes to zero with \(\Delta t\), at the speed of \(\Delta t\) itself. Take
+\[
+T=1,\qquad L=100,\qquad \Delta t=0.01 .
+\]
+\begin{solve}
+\qid{tw26-sd-squares}
+What is the standard deviation of the sum of squares? Give two decimals.
+\accept{0.14}
+\accept{0.1414}
+\accept{sqrt(0.02)}
+\mistake{0.02}{That is the variance. The standard deviation is its square root, which is much larger, as the next picture shows.}
+\mistake{0.01}{That is \(\Delta t\) alone. The variance is twice \(T\) times \(\Delta t\), and then the square root is still to be taken.}
+\mistake{2}{That is the factor in front. The variance is that factor times \(T\) times \(\Delta t\), and then comes the square root.}
+\hint{What is the variance, twice \(T\) times \(\Delta t\), for these numbers?}
+\explain{The variance is
+\[
+2\,T\,\Delta t=2\cdot 1\cdot 0.01=0.02 ,
+\]
+and the standard deviation is
+\[
+\sqrt{0.02}=0.1414 .
+\]
+So for a hundred steps the sum of squares typically misses its average, which is 1, by about 0.14.}
+\end{solve}
+
+\section{A Hundred Paths on Many Grids}
+\say{The average of the sum is T and its variance goes to zero, so Chebyshev's inequality should tell us that the sum is practically T for short steps. Let us see how well this works. Each circle is the sum of squares of one sampled path. Slide the number of steps up and watch what happens to the crowd. Then judge the statements about it.}
+Chebyshev's inequality of Section 1.7 needs only the average and the variance. For any positive number \(a\),
+\[
+\mathbb{P}\big(|S-T|\ge a\big)\le\frac{2\,T\,\Delta t}{a^2} .
+\]
+\begin{figslider}
+\vary{steps L}
+\start{1}
+\frame{/img/lessons/tw-2-6/squares-10.png}{10}
+\frame{/img/lessons/tw-2-6/squares-30.png}{30}
+\frame{/img/lessons/tw-2-6/squares-100.png}{100}
+\frame{/img/lessons/tw-2-6/squares-300.png}{300}
+\frame{/img/lessons/tw-2-6/squares-1000.png}{1000}
+\caption{The sum of the squared increments of 100 sampled paths on a grid of L steps. The horizontal line is at the height T, which is one.}
+\end{figslider}
+For ten steps the circles lie anywhere between 0.2 and 2.7, for a hundred between 0.7 and 1.3, and for a thousand they have crowded round the line at \(T\). The computer also drew twenty thousand paths on each of two grids and counted how often the sum is at least 0.1 away from \(T\). With \(a\) equal to 0.1 the bound is 2.0 for 100 steps and 0.2 for 1000 steps, while the counts are 0.4771 and 0.025.
+\begin{mselect}
+\qid{tw26-chebyshev}
+Which statements are true?
+\option*{Every path gives another value of the sum, yet for short steps the sum is practically \(T\)}{Yes. That is how a random quantity can become practically a number.}
+\option*{With 100 steps Chebyshev allows probability 2.0, which is no information, though nearly half of the paths miss \(T\) by 0.1 or more}{Yes, a probability is never above one. The bound only starts to say something when the steps are shorter, and it is crude, as it was in the coin game.}
+\option{With 1000 steps every path has a sum exactly equal to \(T\)}{The circles are crowded, not on the line. The variance is 0.002, small but not zero, so the sums still differ in the third decimal.}
+\option{Chebyshev is wrong for 1000 steps, because the truth 0.025 is far below the bound 0.2}{An upper bound may lie far above the truth and still be right. It is crude, but it goes the right way, while the actual scatter closes up faster than the bound requires.}
+\hint{Chebyshev gives an upper bound. Can the truth lie below an upper bound?}
+\explain{The variance goes to zero with \(\Delta t\), so the sum is close to \(T\) with a probability as large as we like. We did not prove it for each path: we know the average and the variance, which is all that Chebyshev needs.}
+\end{mselect}
+
+\section{The Largest Step}
+\say{One piece of the inequality is left, the largest of the increments. Each one is small, but there are very many of them, so you might think that the largest of so many small numbers could stay large. Slide the number of steps and watch the tallest bar. What does it do? Then fill the three gaps, one for each piece of the inequality.}
+Each increment has variance \(\Delta t\), which is small, but there are \(L\) of them. The largest does not stay large, because the path is continuous: we said in Section 2.1 that Wiener showed it can be taken so, and a continuous path on a closed interval cannot move by more than any given amount in a short enough time, anywhere in the interval at once. We take this from calculus without proving it. Here are the increments of our path on five grids, with the largest one marked by a dashed line.
+\begin{figslider}
+\vary{steps L}
+\start{1}
+\frame{/img/lessons/tw-2-6/incr-16.png}{16}
+\frame{/img/lessons/tw-2-6/incr-64.png}{64}
+\frame{/img/lessons/tw-2-6/incr-256.png}{256}
+\frame{/img/lessons/tw-2-6/incr-1024.png}{1024}
+\frame{/img/lessons/tw-2-6/incr-4096.png}{4096}
+\caption{The absolute increments of the sampled path on a grid of L steps. The dashed line marks the largest.}
+\end{figslider}
+The largest increment falls from 0.57 to 0.062, roughly by half each time the number of steps is multiplied by four, which is how the square root of \(\Delta t\) behaves, while the sum of squares stays near \(T\). Dividing the inequality by the largest increment gives
+\[
+\sum_{i=0}^{L-1}|\Delta W_i|\ge\frac{\sum_{i=0}^{L-1}(\Delta W_i)^2}{\max_{j}|\Delta W_j|} .
+\]
+For the blanks, the time \(T\) is one.
+\begin{blanks}
+\qid{tw26-blanks-quotient}
+The sum of squares stays near \blank{1}, the largest increment goes to \blank{0}, so the right side goes to \blank{infinity}, and the sum of the absolute increments goes there too.
+\chip{0}
+\chip{1}
+\chip{infinity}
+\chip{4}
+\chip{0.5}
+\hint{The top of the quotient stays at \(T\), the bottom shrinks. What happens to a fixed number divided by a smaller and smaller one?}
+\explain{For 1024 steps the quotient is already 8.3, for 16384 steps it is 33.4, and it keeps growing, because the numerator stays near \(T\) while the denominator goes to zero.}
+\end{blanks}
+
+\section{The Variation of the Path}
+\say{Here is the sum of the absolute moves for the same path, on grids from four steps to sixteen thousand. The dashed line is the sine, which stays at four. Slide the number of steps and watch the solid line. On this scale, with a logarithm on both axes, a nearly straight line means a power. Which power? We work it out from the bell. Then you tell me what a hundred times as many steps does.}
+The average of the absolute value of a standard normal \(Y\) needs only the bell and an antiderivative which we know,
+\[
+\mathbb{E}\big[|Y|\big]=\frac{2}{\sqrt{2\pi}}\int_0^{\infty}z\,e^{-z^2/2}\,dz=\sqrt{\frac{2}{\pi}} .
+\]
+Since \(\Delta W_i\) is the square root of \(\Delta t\) times such a variable, and
+\[
+L\sqrt{\Delta t}=\sqrt{L\,T},
+\]
+the average of the sum of the absolute increments is
+\[
+\mathbb{E}\Big[\sum_{i=0}^{L-1}|\Delta W_i|\Big]=\sqrt{\frac{2\,L\,T}{\pi}} .
+\]
+\begin{figslider}
+\vary{steps L}
+\start{1}
+\frame{/img/lessons/tw-2-6/abs-4.png}{4}
+\frame{/img/lessons/tw-2-6/abs-16.png}{16}
+\frame{/img/lessons/tw-2-6/abs-64.png}{64}
+\frame{/img/lessons/tw-2-6/abs-256.png}{256}
+\frame{/img/lessons/tw-2-6/abs-1024.png}{1024}
+\frame{/img/lessons/tw-2-6/abs-4096.png}{4096}
+\frame{/img/lessons/tw-2-6/abs-16384.png}{16384}
+\caption{The sum of the absolute increments on a grid of L steps, on a logarithmic scale on both axes. The solid line is the sampled path, the dashed line the sine.}
+\end{figslider}
+For the finest grid the sum is 102.21 and the formula gives 102.13. The sine stays flat at 4 while the path climbs steadily.
+\begin{mcq}
+\qid{tw26-hundredfold}
+By what factor is the average sum of the absolute increments multiplied when the number of steps is multiplied by a hundred?
+\option*{10}{Yes. The average grows like the square root of \(L\), and the square root of 100 is 10. From 256 steps to 16384 steps the number of steps is multiplied by 64 and the sum goes from 13.19 to 102.21, close to the factor 8 which the square root predicts.}
+\option{100}{That would be so if each move kept its size and there were a hundred times as many of them. But the moves get shorter, each of the size of the square root of \(\Delta t\), and only part of the gain is kept.}
+\option{It stays the same, as for the sine}{For the sine the moves shrink like \(\Delta t\), which cancels the number of them. For the grain they shrink only like the square root of \(\Delta t\), and the cancelling is not complete.}
+\hint{Read the formula: how does the average sum depend on \(L\)?}
+\explain{The sum is proportional to the square root of \(L\). Multiplying \(L\) by 100 multiplies the root by 10.}
+\end{mcq}
+
+\section{What the Surveyor Finds}
+\say{So the surveyor's plan has failed, in a way that deserves a moment's thought. The finer the ruler, the longer the path, without end, while the squares of the moves add up to a steady number. For every function with a continuous slope it was the other way round. What does that tell us about the slope of the grain's path? Say it in your own words, and compare with the model answer.}
+The sum of the absolute moves has no fixed number to settle on: between the times \(0\) and \(T\) the path of the grain has infinite variation. In the surveyor's language, the finer the ruler with which we walk along the path, the longer the path turns out to be. The sum of the squares goes to \(T\), where for a function with a continuous slope the same two sums do the opposite.
+\begin{freeresponse}
+\qid{tw26-no-slope}
+Why can the path of the grain not have a continuous slope?
+\keypoint{A continuous slope would give a finite variation, but the sum of the absolute increments of the path grows without limit.}
+\keypoint{A continuous slope would make the sum of the squared moves go to zero, but for the path it goes to \(T\).}
+\keypoint{This fits the missing tangent found in Section 2.5.}
+\modelanswer{For a function with a continuous slope, every move over the time \(\Delta t\) is \(\Delta t\) times a slope which is at most \(M\). Then the sum of the absolute moves stays below \(T\) times \(M\), while the sum of the squares goes to zero with \(\Delta t\). The grain's path does the opposite on both counts: its sum of absolute moves grows like the square root of \(L\), and its squares add up to \(T\). So no continuous slope can be there, which fits the tangent we could not draw.}
+\end{freeresponse}
+
+\section{Where We Stand}
+\say{Let us see where we are. The grain has travelled, but there is no number for how far, because the path has infinite variation. The only steady thing about its moves is that their squares add up to T. How much have we shown? Not each path, only its average and variance. But that does not change the conclusion. What is left is the noise of Chapter one, which we hoped was a slope.}
+We know now that over a time \(\Delta t\) the path moves by the square root of \(\Delta t\), where a function with a slope moves by \(\Delta t\) itself. The sum of squares has the average \(T\) and the variance \(2\,T\,\Delta t\), so it is close to \(T\) for short steps, but we did not prove it for each path. The largest increment went to zero by the continuity of the path, which we took from Wiener, and all the grids were made of equal steps.
+
+What is still missing is the equation we began with. In Section 1.2 the right side had a noise term \(\xi(t)\), which we should like to think of as the slope of Brownian motion, and we now know that this slope does not exist. What can be done with such a thing is the question for the next section. The full argument is in Section 2.6 of the reader.
+
+\end{document}

@@ -1,0 +1,248 @@
+\section{Defining Brownian Motion}\label{sec:2.1}
+
+At the end of Chapter~1 we were left with an equation that gets a small random push at every step, and with two questions about the push that we could not yet answer: how big should it be, and what kind of random object is it? To find out, we shall go to something that can be watched under a microscope. A botanist, Robert Brown, looked at pollen grains floating in water and saw that no grain ever keeps still. Each one moves about in an erratic way, and nobody could predict in which direction it would go next. Albert Einstein explained that the water is made of molecules, which collide with the grain from all sides, and Norbert Wiener, much later, gave the motion a solid mathematical basis. It is called \emph{Brownian motion} after the botanist, or a \emph{Wiener process} after the mathematician, and it is what the push in our equation will turn out to be built from.
+
+\subsection{A grain in water and a sum of many kicks}\label{sec:2.1.1}
+
+Let us follow the grain along one line only, and measure its position from the place where we started to watch. We call the position $W(t)$, where $t$ is the time, which runs from $0$ to some final time $T$. Look at Figure~\ref{fig:2.1.a}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/s21_a.pdf}
+\caption{One possible path of the grain, with four times $s$, $t$, $u$ and $v$ marked. The two arrows show how far the grain has moved between $s$ and $t$, and between $u$ and $v$.}
+\label{fig:2.1.a}
+\end{figure}
+
+Look at the path: it wanders. It goes away from zero and comes back, and it has no favourite direction. The arrow between $s$ and $t$ measures the distance the grain has moved in that stretch of time, which is the difference of two positions,
+\[
+W(t)-W(s),
+\]
+and the second arrow measures
+\[
+W(v)-W(u).
+\]
+A difference like this is called an \emph{increment} of $W$. Now, we cannot say beforehand what the path will be: another grain, or the same one watched again, would wander in another way. So for any fixed time $t$ the position $W(t)$ is a random variable. The whole family of these variables, one for every $t$ from $0$ to $T$, is called a \emph{stochastic process}. We can also think of it the other way round, as a random function, where every outcome of the experiment gives one whole path.
+
+What can we say about such a thing? Let us think about what is happening to the grain. Molecules of the water hit it all the time, a tremendous number of times in every second, and each hit is a push far too small to be seen. So the movement of the grain during a stretch of time is the sum of a very great number of small pushes, which do not depend on one another. This is just the situation of the central limit theorem of Section~\ref{sec:1.10}. You will remember that if $X_1,\dots,X_M$ are independent variables with the same distribution, with mean $a$ and standard deviation $b$, then the standardized sum
+\[
+Z_M=\frac{\sum_{i=1}^{M}X_i-Ma}{\sqrt{M}\,b}
+\]
+has mean $0$ and variance $1$ for every $M$, and for any two numbers $\alpha$ and $\beta$, with $\alpha$ the smaller, the probability that it lies between them approaches the area under the standard bell,
+\[
+\lim_{M\to\infty}\P(\alpha\le Z_M\le\beta)=\frac{1}{\sqrt{2\pi}}\int_\alpha^\beta e^{-x^2/2}\,dx .
+\]
+It does not matter what the small pieces looked like. So the first thing to expect is that the movement of the grain in a stretch of time is a normal random variable. And the second is that its mean is zero, because the water is at rest, and a push to the left is as likely as a push to the right.
+
+What about the variance? It must grow with the length of the stretch, because a longer stretch holds more pushes. But how? You might say: ``The grain has a speed, and distance is speed times time, so a stretch twice as long should give a distance twice as big. The variance is the square of a distance, which means that it should grow like the time squared.'' That would be right if the grain went straight ahead. It does not go straight ahead, because the pushes come from all directions and partly cancel each other. We can find out how the variance really grows with a short argument. You will remember that for two independent variables the variances add,
+\[
+\Var[X+Y]=\Var[X]+\Var[Y].
+\]
+Call $v(h)$ the variance of the movement during a stretch of length $h$, and suppose that two stretches of the same length are alike and that two stretches which do not overlap give independent movements. Cut a stretch of length $h$ in two halves. The movement during the whole stretch is the movement during the first half plus the movement during the second half, and so
+\[
+v(h)=v\Big(\frac h2\Big)+v\Big(\frac h2\Big)=2\,v\Big(\frac h2\Big).
+\]
+First we try the guess that came from the speed, a variance equal to the square of the length,
+\[
+v(h)=h^2 .
+\]
+Then the left side of our relation is the square of $h$, and the right side is
+\[
+2\Big(\frac h2\Big)^2=\frac{h^2}{2},
+\]
+which is not the same. No! Now we try a constant $c$ times the length,
+\[
+v(h)=c\,h .
+\]
+The right side is
+\[
+2\,c\,\frac h2=c\,h,
+\]
+which is exactly the left side. The same cut into $M$ equal pieces gives the same answer, so a variance which grows with the length of the stretch in this way is proportional to it. How big $c$ is depends on the grain, on the water and on its temperature, and it was Einstein who worked out how. For us it will be $1$. Any other value we can get afterwards by stretching, as we know from property B of Section~\ref{sec:1.9.4}.
+
+\subsection{The three conditions}\label{sec:2.1.2}
+
+Now we have everything we want from the grain, and we can write it down as a definition. A stochastic process $W(t)$, with $t$ from $0$ to $T$, is called \emph{Brownian motion}, or a \emph{standard Wiener process} over the interval from $0$ to $T$, if it satisfies three conditions.
+
+The first one tells where the grain starts. With probability $1$ the grain is at the origin at time $0$,
+\[
+\P\big(W(0)=0\big)=1 .
+\]
+
+The second tells how big a movement is. For any two times $s$ and $t$ with
+\[
+0\le s<t\le T,
+\]
+the increment is a normal random variable with mean zero and with the length of the stretch as variance,
+\[
+W(t)-W(s)\sim\mathcal N(0,\,t-s).
+\]
+We know from property B of Section~\ref{sec:1.9.4} that if $Y$ is a standard normal variable and $\sigma$ is a positive number, then the stretched variable has the distribution
+\[
+\sigma Y\sim\mathcal N(0,\sigma^2).
+\]
+If we take for $\sigma$ the square root of the length of the stretch, we can say the same thing in a second way,
+\[
+W(t)-W(s)\sim\sqrt{t-s}\;Y,\qquad Y\sim\mathcal N(0,1),
+\]
+where the sign $\sim$ means that the two sides have the same distribution. This distribution depends on the length of the stretch and on nothing else. It does not matter whether the stretch begins at $s$ or at some later time: if we shift both ends by a number $h$ so that they stay in the interval, the increment still has the same distribution,
+\[
+W(t+h)-W(s+h)\sim\mathcal N(0,\,t-s).
+\]
+This property is called \emph{stationary increments}. It means that the water does not change while we watch.
+
+The third tells us that movements in different stretches of time have nothing to do with each other. If four times satisfy
+\[
+0\le s\le t\le u\le v\le T,
+\]
+then the two increments
+\[
+W(t)-W(s)\qquad\text{and}\qquad W(v)-W(u)
+\]
+are independent random variables, which is called the property of \emph{independent increments}. Notice that the stretches may touch, since $t$ may be equal to $u$, but they may not overlap.
+
+Does there exist a process with all three properties? We cannot assume it just because we want it. It does, and this is what Wiener showed. He also showed that the path can be taken continuous, so that the grain does not jump from one place to another. We shall not prove this here. How irregular the continuous path is, and what that means, will be found in Sections~\ref{sec:2.5} and~\ref{sec:2.6}.
+
+\subsection{What the definition says about one moment}\label{sec:2.1.3}
+
+Suppose we ask only where the grain is at one time $t$. By the first condition $W(0)$ is zero, so that $W(t)$ is the same thing as the increment from $0$ to $t$, and then the second condition gives
+\[
+W(t)=W(t)-W(0)\sim\mathcal N(0,\,t).
+\]
+So $W(t)$ is normal, with mean zero and variance $t$. For the mean this means
+\[
+\E[W(t)]=0.
+\]
+For the second moment we use what we learned in Chapter~1 about the variance of any random variable $X$,
+\[
+\Var[X]=\E[X^2]-\big(\E[X]\big)^2 .
+\]
+Since the mean of $W(t)$ is zero we get
+\[
+t=\Var[W(t)]=\E[W(t)^2]-0,
+\]
+that is,
+\[
+\E[W(t)^2]=t.
+\]
+Look at Figure~\ref{fig:2.1.b}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/s21_b.pdf}
+\caption{The density of $W(t)$ at the three times $0.25$, $1$ and $4$.}
+\label{fig:2.1.b}
+\end{figure}
+
+All three bells are centred at zero, and the bell for the larger time is the wider one. How wide a bell is, is given by the standard deviation, the square root of $t$,
+\[
+\sqrt{0.25}=0.5,\qquad \sqrt{1}=1,\qquad \sqrt{4}=2 .
+\]
+This means that if we want the grain to wander twice as far, we must wait four times as long. It is the same thing that happened in the coin game, where the spread of the total gain grew only like the square root of the number of tosses.
+
+\subsection{What the definition says about two moments}\label{sec:2.1.4}
+
+Next we ask how the position at one time is connected with the position at another. Take two times $s$ and $t$, with $t$ larger than $s$, and look at the product $W(t)W(s)$. If the grain is on the positive side at time $s$, is it likely to be on the positive side at time $t$ as well? We can find the answer from the average of the product,
+\[
+\E[W(t)W(s)].
+\]
+
+You might say: ``The third condition makes the movements independent, so $W(t)$ and $W(s)$ should be independent as well, which would make the average of the product the product of the averages, and that is zero.'' But the third condition speaks of increments over stretches that do not overlap, and $W(t)$ is not such an increment. It contains $W(s)$ as its first part,
+\[
+W(t)=W(s)+\big(W(t)-W(s)\big),
+\]
+and so the two cannot be independent. Let us put this into the product and multiply out,
+\[
+\E[W(t)W(s)]=\E\Big[\big(W(s)+W(t)-W(s)\big)W(s)\Big]
+=\E[W(s)^2]+\E\Big[\big(W(t)-W(s)\big)W(s)\Big].
+\]
+The first term is the second moment of $W(s)$, which we found to be the time itself,
+\[
+\E[W(s)^2]=s .
+\]
+For the second term, remember that $W(s)$ is itself an increment, the one from $0$ to $s$,
+\[
+W(s)=W(s)-W(0),
+\]
+and that the stretches from $0$ to $s$ and from $s$ to $t$ touch but do not overlap. By the third condition the two increments
+\[
+W(t)-W(s)\qquad\text{and}\qquad W(s)
+\]
+are independent. For independent variables the average of the product is the product of the averages, as we learned in Section~\ref{sec:1.8}, and both averages are zero,
+\[
+\E\Big[\big(W(t)-W(s)\big)W(s)\Big]=\E\big[W(t)-W(s)\big]\,\E\big[W(s)\big]=0\cdot 0=0 .
+\]
+Therefore, for $t$ larger than $s$,
+\[
+\E[W(t)W(s)]=s.
+\]
+If $t$ is smaller than $s$ we only have to exchange the two names, which gives the answer $t$. So for any two times at all
+\[
+\E[W(t)W(s)]=\min(s,t),
+\]
+where the minimum of $s$ and $t$ is the smaller of the two numbers. Look at Figure~\ref{fig:2.1.c}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{figs/s21_c.pdf}
+\caption{The average of $W(t)W(s)$ for a fixed $s$, as a function of the later time $t$.}
+\label{fig:2.1.c}
+\end{figure}
+
+For $t$ smaller than $s$ the curve climbs along a straight line, and after $s$ it goes flat. Whatever the grain does after the time $s$ is independent of $W(s)$ and has mean zero, so it adds nothing to the average of the product, and the curve stays where it is.
+
+Since both means are zero, this number is also the covariance, which you will remember from Section~\ref{sec:1.8} as
+\[
+\operatorname{Cov}[W(t),W(s)]=\E[W(t)W(s)]-\E[W(t)]\,\E[W(s)]=\min(s,t).
+\]
+It is positive, and that answers our question: a grain which is on the positive side at time $s$ tends to be on the positive side at a later time too.
+
+Can we see this number come out of a computer? We can make the computer draw $W(s)$ as a normal variable with variance $s$, add to it an independent normal variable with variance equal to the length of the stretch from $s$ to $t$, which gives $W(t)$, and average the product over two hundred thousand pairs. We choose two pairs of times.
+\begin{lstlisting}
+import numpy as np
+
+rng = np.random.default_rng(7)
+n = 200000                    # how many pairs we draw
+
+for s, t in [(0.5, 1.0), (0.25, 0.75)]:
+    Ws = np.sqrt(s) * rng.standard_normal(n)        # W(s), variance s
+    jump = np.sqrt(t - s) * rng.standard_normal(n)  # W(t) - W(s), independent
+    Wt = Ws + jump                                  # W(t)
+    print(s, t, f"{np.sum(Ws * Wt) / n:.2f}", min(s, t))
+\end{lstlisting}
+It prints
+\begin{lstlisting}
+0.5 1.0 0.50 0.5
+0.25 0.75 0.25 0.25
+\end{lstlisting}
+and the third and the fourth column agree. We must be clear about what this does, though. We built the pairs from the definition, so the computer cannot test the definition. It only tests our arithmetic.
+
+\subsection{Do the three conditions fit together?}\label{sec:2.1.5}
+
+There is one more doubt. We have asked for a lot at once: that every increment is normal, that the variance is the length, and that increments do not depend on one another. Could it be that the conditions quarrel? Take a time $s$ between $0$ and $t$ and cut the stretch from $0$ to $t$ there. The movement from $0$ to $t$ is made up of the movement from $0$ to $s$ and the movement from $s$ to $t$,
+\[
+W(t)=W(s)+\big(W(t)-W(s)\big).
+\]
+By the second condition the first piece is normal with mean zero and variance $s$. The second piece is normal with mean zero and has the length of the stretch from $s$ to $t$ as its variance. By the third condition they are independent. You will remember property C of Section~\ref{sec:1.9.5}: the sum of two independent normal variables is normal again, with the means added and the variances added. Here this gives
+\[
+\mathcal N(0,s)+\mathcal N(0,t-s)=\mathcal N\big(0,\,s+(t-s)\big)=\mathcal N(0,t),
+\]
+which is the same as what the second condition gives for $W(t)$ directly. We can see it from the moments as well. The increment must have the second moment equal to the length of the stretch, and from what we found above
+\[
+\E\Big[\big(W(t)-W(s)\big)^2\Big]=\E[W(t)^2]-2\,\E[W(t)W(s)]+\E[W(s)^2]=t-2s+s=t-s .
+\]
+The conditions agree, wherever we cut. This is why the variance had to be proportional to the length, and not to its square, as we found in Section~\ref{sec:2.1.1}.
+
+But notice what the definition does \emph{not} give us. It never says ``$W(t)$ is this function of $t$''. It only tells us how the increments behave, and a path is not written down by a formula. How can the computer then draw one? If we cut the time from $0$ to $T$ into many short stretches of the same length, the definition tells us what the movement over each of them is like, and we may add these movements one after another. How this is done, and what it gives, is the subject of Section~\ref{sec:2.2}.
+
+\begin{mainconcept}
+\begin{itemize}
+  \item Brownian motion is a stochastic process $W(t)$ on the interval from $0$ to $T$, a random variable for every time, or a random function with one path for each outcome. It models the grain of pollen kicked by the molecules of the water.
+  \item The first condition: the process starts at the origin, \[\P\big(W(0)=0\big)=1 .\]
+  \item The second condition: for two times $s$ and $t$ in the interval, with $s$ the smaller, the increment is normal with mean zero and variance equal to the length of the stretch, \[W(t)-W(s)\sim\mathcal N(0,\,t-s)\sim\sqrt{t-s}\,Y,\qquad Y\sim\mathcal N(0,1),\] and its distribution depends only on the length of the stretch (stationary increments).
+  \item The third condition: increments over stretches that do not overlap are independent.
+  \item At one time, $W(t)$ is normal with \[\E[W(t)]=0,\qquad \E[W(t)^2]=t .\]
+  \item At two times, \[\E[W(t)W(s)]=\min(s,t),\] which is the covariance, since the means are zero.
+  \item The variance must be proportional to the length of the stretch, because variances of independent pieces add. This also makes the three conditions agree with one another, by property C.
+  \item The definition tells us how increments behave but gives no formula for a path; how to draw one is the subject of Section~\ref{sec:2.2}.
+\end{itemize}
+\end{mainconcept}

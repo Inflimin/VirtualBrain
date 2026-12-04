@@ -1,0 +1,24 @@
+\input{/mnt/project-files/reader/preamble2.tex}
+\usepackage{tocloft}\setlength{\cftsecnumwidth}{2.6em}\setlength{\cftsubsecindent}{2.6em}\setlength{\cftsubsecnumwidth}{3.6em}
+\hypersetup{hidelinks}
+\graphicspath{{sec2_1/}{sec2_2/}{sec2_3/}{sec2_4/}{sec2_5/}{sec2_6/}{sec2_7/}}
+\makeatletter
+\def\futurelabel#1#2{\expandafter\gdef\csname r@#1\endcsname{{#2}{}{}{}{}}}
+\input{ch1labels.tex}
+\futurelabel{sec:3.4}{3.4}
+\makeatother
+\title{TW3750TU Numerical Methods for Stochastic Differential Equations\\[4pt] \large Chapter 2: Brownian Motion}
+\date{}
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+\setcounter{section}{0}
+\input{sec2_1/section.tex}
+\input{sec2_2/section.tex}
+\input{sec2_3/section.tex}
+\input{sec2_4/section.tex}
+\input{sec2_5/section.tex}
+\input{sec2_6/section.tex}
+\input{sec2_7/section.tex}
+\end{document}

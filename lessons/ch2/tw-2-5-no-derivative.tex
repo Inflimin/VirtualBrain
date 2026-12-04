@@ -1,0 +1,338 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{virtualbrain}
+\title{Brownian Motion Has No Derivative}
+\begin{document}
+
+\section{Squeezing a Brownian Path}
+\say{We start with the scaling property from the last lesson, because we shall lean on it all the way. If you squeeze a Brownian path in time and in height by the right amounts, you get a Brownian path again. Here is a case with a number in it. Think about what happens to the spread when you divide by four, and then try it.}
+If \(W(t)\) is Brownian motion and \(c\) is any positive number, then
+\[
+V(t)=\frac{1}{c}\,W(c^2 t)
+\]
+is again Brownian motion. Take \(c\) equal to 4 and look at the time 1,
+\[
+V(1)=\frac{W(16)}{4}.
+\]
+By the second condition, \(W(16)\) is normal with mean 0 and variance 16.
+\begin{solve}
+\qid{tw25-squeeze}
+What is the variance of \(V(1)\)?
+\accept{1}
+\mistake{4}{It is tempting to divide the variance 16 by the 4 in front. But a factor in front of a variable comes out of the variance squared, so the 4 divides it by 16.}
+\mistake{16}{That is the variance of \(W(16)\) before it is divided by 4.}
+\mistake{0.25}{That is one over the 4 itself. The variance gets one over 4 squared, and 16 divided by 16 is a good deal bigger than 0.25.}
+\hint{Divide \(W(16)\) by 4. What does dividing by 4 do to the variance?}
+\hint{A factor \(a\) in front of a variable changes its variance like this:
+\[
+\operatorname{Var}[aX]=a^2\operatorname{Var}[X].
+\]}
+\explain{The factor one quarter is squared when it goes into the variance,
+\[
+\operatorname{Var}[V(1)]=\frac{16}{4^2}=1,
+\]
+which is exactly the variance of \(W(1)\). That is what we expect of Brownian motion at the time 1.}
+\end{solve}
+
+\section{The Chord and the Slope}
+\say{Now the question of this lesson. Every curve we ever drew has a slope. Here is a sine, and a straight line from the origin to the point of the curve above h. Drag h towards zero and watch what the line does. This is how a slope is defined. Then we shall try the same on our Brownian path.}
+Take the point at the time zero and a point a distance \(h\) later. The slope of the straight line between them, the chord, is
+\[
+\frac{f(h)-f(0)}{h}.
+\]
+Here \(f\) is the sine, so the chord slope is the sine of \(h\) divided by \(h\).
+\begin{iplot}
+\curve{sin(x)}{the sine}
+\curve{sin(h)/h*x}{the chord from the origin to the point above h}
+\xrange{0}{3.2}
+\yrange{-0.2}{1.2}
+\slider{h}{0.1}{3}{2.5}
+\end{iplot}
+As \(h\) shrinks, the chord lies down along the curve and its slope settles at 1. If the chord slope settles down to a finite number \(d\), the function is called differentiable and \(d\) is the derivative. Then, from some \(h\) on, the chord slope is within 1 of \(d\), so it stays bounded:
+\[
+\left|\frac{f(h)-f(0)}{h}\right|\le |d|+1 .
+\]
+
+\section{A Corner Is Not Enough}
+\say{A function with a corner is the standard example of something that has no derivative. The distance from zero, drawn as a V, has a corner right at the bottom. A student looks at the chord slopes there and makes a claim. Find what is wrong with it, because the Brownian path will turn out to be much worse than a corner.}
+Take the distance of \(t\) from zero, written
+\[
+f(t)=|t| .
+\]
+It has a corner at zero, so no derivative there. Its chord slope from the origin is
+\[
+\frac{|h|}{h},
+\]
+which is 1 for \(h\) positive and minus 1 for \(h\) negative. A student says: ``No derivative at zero means that the chord slopes have to blow up as \(h\) goes to zero.''
+\begin{mcq}
+\qid{tw25-corner}
+What is wrong with the student's claim?
+\option*{The chord slopes of \(|t|\) stay between minus 1 and 1, and still there is no derivative.}{Yes. Bounded slopes are what a derivative forces, but they do not give one back. At a corner the slopes stay small and simply refuse to settle on one number.}
+\option{Nothing. A function with no derivative always has chord slopes that blow up.}{It is a natural thing to think. But the V has slopes of size 1 on both sides of its corner, and it has no derivative at zero. Blowing up is a stronger failure than a corner.}
+\option{The function \(|t|\) does have a derivative at zero, namely 0.}{Look at the chord slopes: 1 on one side and minus 1 on the other. A derivative needs one number that the slopes approach from both sides, and 0 is approached from neither.}
+\option{The chord slopes of \(|t|\) settle down to 1.}{They do from the right, where \(h\) is positive. From the left they are minus 1, so they do not settle on any one number.}
+\hint{Write the chord slope for a small \(h\) of each sign, and see whether it is bounded.}
+\explain{On both sides of zero the chord slope has size 1, so
+\[
+\left|\frac{|h|}{h}\right|=1 .
+\]
+Bounded slopes are a consequence of a derivative, so slopes that are not bounded would show that there is none. For Brownian motion that is what we shall find.}
+\end{mcq}
+
+\section{The Height of a Magnified Piece}
+\say{Here is the sample path we have followed all through this chapter, from the seed twenty five, on the time from zero to one, with about a million steps. Its height goes up to about two. Now we take only the first two hundred and fifty sixth part of the time and blow it up to fill the picture. How tall will the picture need to be? Make a guess first.}
+Suppose the vertical axis of the whole picture reaches up to about 2. We magnify the first 256th part of the time. By the scaling property, squeezing the time by a factor 256 goes together with squeezing the height by a factor
+\[
+c,\qquad c^2=256 .
+\]
+\begin{solve}
+\qid{tw25-height}
+By what factor is the vertical axis of the magnified piece smaller than that of the whole picture?
+\accept{16}
+\mistake{256}{That is what a smooth curve would do: with a slope \(d\), a stretch 256 times shorter climbs only \(d\) divided by 256. If Brownian motion did the same, the magnified piece would look flat.}
+\mistake{1}{Then the piece would be as tall as the whole path, which would need the time to run as far as before. A shorter stretch of time cannot wander as far.}
+\mistake{128}{Half of 256 has no reason behind it. The scaling property fixes the factor exactly, and 128 is not what it gives.}
+\hint{In the formula the time and the height are squeezed by different factors,
+\[
+V(t)=\frac{1}{c}\,W(c^2 t).
+\]
+Which \(c\) goes with the time factor 256?}
+\explain{We need \(c\) with
+\[
+c^2=256,\qquad c=16 .
+\]
+So the piece is only a sixteenth as tall, and a sixteenth of 2 is about 0.12. A smooth curve would have shrunk 256 times and gone flat.}
+\end{solve}
+
+\section{Under the Magnifying Glass}
+\say{Now look at it. Slide the magnification up and watch the vertical axis. At two hundred and fifty six the axis goes up only to about zero point one two, so you were right to expect a sixteenth. But look at the shape itself. If it were smooth, it would be turning into a straight line. Is it?}
+Here is the same path, cut off at a shorter and shorter time. At the largest magnification only the first 256th part is left.
+\begin{figslider}
+\vary{magnification}
+\start{1}
+\frame{/img/lessons/tw-2-5/zoom-1.png}{1}
+\frame{/img/lessons/tw-2-5/zoom-4.png}{4}
+\frame{/img/lessons/tw-2-5/zoom-16.png}{16}
+\frame{/img/lessons/tw-2-5/zoom-64.png}{64}
+\frame{/img/lessons/tw-2-5/zoom-256.png}{256}
+\caption{The sample path (seed 25) on the first 1 over the magnification part of the time, drawn with its own vertical scale.}
+\end{figslider}
+It is not a straight line. It is as ragged as the whole path, with bumps on top of bumps, however far you slide. A smooth curve flattens at every point under such a glass, into the line whose slope we call the derivative.
+\ask{Is it ragged only because the picture has too few points?}{No. The path is made of 1048576 steps, so small that the pencil never seems to leave the paper. Magnify it and the ragged look stays, because it belongs to the path.}
+
+\section{Why Nothing Flattens}
+\say{So the magnified piece does not flatten. We should have expected it from the scaling property. Let me state it in the form that matters here, with the sixteen and the two hundred and fifty six from before. Then you tell me which statements hold.}
+Take \(c\) equal to 16. Then
+\[
+c^2=256,\qquad V(t)=\frac{1}{16}\,W(256\,t),
+\]
+and the process \(V\) is Brownian motion again, on a time 256 times shorter than the one of \(W\).
+\begin{mselect}
+\qid{tw25-scaling-true}
+Which statements are true?
+\option*{\(W\) squeezed 256 times in time and 16 times in height is again a Brownian path.}{Yes. That is \(V\). It starts at zero, its increments are normal with the right variance, and those over stretches that do not overlap are independent.}
+\option*{The magnified piece and the whole path are two different paths with the same distribution.}{Yes. The scaling property is about distributions. No magnification gives the whole path back, but what you see through the glass is, in this sense, the same thing as without it.}
+\option{Squeezing 256 times in time and 256 times in height gives a Brownian path again.}{That is the guess that the same factor goes both ways. The increment of such a process has a variance 256 times too small for Brownian motion.}
+\option{The magnified piece is exactly the whole path, drawn again.}{It is only the same sort of path. Look at the two pictures: the bumps are in different places, and the vertical scales differ.}
+\hint{Check the variance of an increment of \(V\). It must equal the length of the stretch.}
+\explain{An increment of \(V\) is
+\[
+V(t)-V(s)=\frac{1}{16}\big(W(256\,t)-W(256\,s)\big),
+\]
+which has the variance
+\[
+\frac{256\,(t-s)}{16^2}=t-s .
+\]
+So \(V\) passes the second condition, which a height squeezed by 256 would not.}
+\end{mselect}
+
+\section{One Path, Smaller and Smaller h}
+\say{We want a number, not just a picture. The computer takes the same path and divides W of h by h, for smaller and smaller h, from one half down to one over a million. For the sine the answer will be one. Slide the number of halvings up and watch what the chord slope of our path does.}
+At the time zero the path has the value \(W(0)\), which is 0, so the chord slope is
+\[
+\frac{W(h)}{h}.
+\]
+We take \(h\) equal to one half, one quarter, and so on, halving \(k\) times. We will pick out the values where \(h\) is one over the fourth power of a number \(n\),
+\[
+h=\frac{1}{n^4},
+\]
+for \(n\) equal to 2, 4, 8, 16 and 32. There the path gives the chord slopes 4.32, 26.94, 43.57, 315.69 and 362.54. The sine gives 1 every time.
+\begin{figslider}
+\vary{halvings k}
+\start{5}
+\frame{/img/lessons/tw-2-5/chord-4.png}{4}
+\frame{/img/lessons/tw-2-5/chord-8.png}{8}
+\frame{/img/lessons/tw-2-5/chord-12.png}{12}
+\frame{/img/lessons/tw-2-5/chord-16.png}{16}
+\frame{/img/lessons/tw-2-5/chord-20.png}{20}
+\caption{The chord slope W(h)/h of the sample path from the origin, with the chord slope of the sine (dashed), for h equal to 1 over 2 to the power k.}
+\end{figslider}
+The dashed line sits at 1 from the start, which is what a derivative settling down looks like. The path does nothing of the kind: its chord slopes climb into the hundreds, and they do not keep one sign. In every one of the five rows the slope is larger than \(n\), and in the last one, 362.54 is far more than 32.
+
+\section{Only One Path}
+\say{Here a sensible student speaks up, and we must answer. You might say, perhaps you drew an unusually wild path, so that the next one would be tame. We cannot rule that out by looking at this one. So what can we learn from it, and what must we do instead?}
+A student says: ``Perhaps you drew an unusually wild path, and the next one would be tame.''
+\begin{mcq}
+\qid{tw25-onepath}
+What should we do about this objection?
+\option*{Ask how likely it is that the chord slope at such an \(h\) is large, which is a question about a distribution.}{Yes. One path cannot answer it. The distribution of \(W(h)\) can, and for that the scaling property is just the tool.}
+\option{Nothing: the slopes grew, so this proves that no path has a derivative.}{The slopes of one path at five values of \(h\) prove nothing about the others, and not even about the path itself as \(h\) keeps going to zero. We need the chance of such slopes, not one case.}
+\option{Take the sine instead, since it settles down, so a Brownian path must too.}{The sine is one function with no chance in it. A Brownian path is drawn at random, and what we want to know is how its slopes are distributed.}
+\option{Nothing can be done: one sample is all that we have.}{We have more than a sample, because we know the distribution of \(W(h)\) exactly, from the second condition.}
+\hint{Whether this path is wild or tame is a matter of chance. What measures chance?}
+\explain{What we ask is a probability,
+\[
+\mathbb{P}\left(\frac{|W(h)|}{h}>n\right),\qquad h=\frac{1}{n^4},
+\]
+and the next two steps find it from the scaling property.}
+\end{mcq}
+
+\section{Scaling Turns a Tiny Time Into the Time One}
+\say{We want the chance that the chord slope at the tiny time one over n to the fourth is bigger than n. We know how W behaves at the time one, because W of one is a standard normal number. So the plan is to move from the tiny time to the time one, which the scaling property does, with a c that we choose. Fill in the chain for n equal to ten.}
+We choose \(c\) so that the tiny time is carried to the time 1,
+\[
+c^2\cdot\frac{1}{n^4}=1,\qquad c=n^2 .
+\]
+Then \(V\) at the tiny time is
+\[
+V\Big(\frac{1}{n^4}\Big)=\frac{1}{n^2}\,W(1),
+\]
+and since \(V\) and \(W\) are both Brownian motion, they have the same probabilities at the same time. So the chord slope has the distribution of
+\[
+\frac{|W(1)|/n^2}{1/n^4}=n^2\,|W(1)| .
+\]
+\begin{blanks}
+\qid{tw25-chain}
+Take \(n\) equal to 10, so that \(h\) is 0.0001. The chord slope has the distribution of \blank{100} times the size of \(W(1)\), so it is larger than 10 exactly when the size of \(W(1)\) is larger than \blank{0.1}.
+\chip{10}
+\chip{1000}
+\chip{0.01}
+\chip{1}
+\end{blanks}
+
+\section{Why the Fourth Power?}
+\say{There is a faster road to the same place, and it shows why we chose the fourth power. By the second condition W of h is the square root of h times a standard normal number. So the chord slope is that number divided by the square root of h. Now suppose we had been more obvious and taken h equal to one over n squared. What would happen?}
+By the second condition, with \(Y\) a standard normal variable,
+\[
+W(h)\sim\sqrt{h}\,Y,\qquad \frac{W(h)}{h}\sim\frac{Y}{\sqrt{h}} .
+\]
+For the fourth power the square root of \(h\) is
+\[
+\sqrt{h}=\frac{1}{n^2},\qquad \frac{W(h)}{h}\sim n^2\,Y,
+\]
+the same thing as before. Now take the more obvious choice
+\[
+h=\frac{1}{n^2},\qquad \frac{W(h)}{h}\sim n\,Y .
+\]
+\begin{mcq}
+\qid{tw25-square}
+As \(n\) grows, what happens to the probability that the slope \(n\,Y\) is larger than \(n\) in size?
+\option*{It stays the same for every \(n\): it is the probability that \(Y\) is larger than 1 in size, about 0.32.}{Yes. Divide both sides by \(n\) and the \(n\) is gone. The slope beats \(n\) only when \(Y\) is large, which has a fixed chance. With the fourth power the slope has a second factor \(n\) in it, which beats \(n\) with room to spare.}
+\option{It goes to 1.}{That is what happens with the fourth power, where the slope has an extra factor \(n\). Here it beats \(n\) only if the size of \(Y\) is more than 1, however big \(n\) is.}
+\option{It goes to 0.}{The chord slope does get larger with \(n\), but so does the number it has to beat. Divide by \(n\) and the question is whether the size of \(Y\) is more than 1, which does not depend on \(n\).}
+\option{It equals \(n\).}{A probability cannot grow past 1. After dividing by \(n\), no \(n\) is left in the question.}
+\hint{Divide both sides of the inequality by \(n\).}
+\explain{Dividing by the positive number \(n\),
+\[
+\mathbb{P}\big(n|Y|>n\big)=\mathbb{P}\big(|Y|>1\big)\approx 0.3173 .
+\]
+A fixed number cannot be driven to 1, and so we took \(h\) smaller, the fourth power.}
+\end{mcq}
+
+\section{The Bell Out of the Band}
+\say{So what is the chance that W of one is bigger than one over n in size, for n large? A standard normal number is most likely near zero, but the band around zero is narrow. Slide n up and watch how little of the bell the band can hold. Then we shall put a number on it.}
+The event is
+\[
+|W(1)|>\frac{1}{n},
+\]
+and its probability is the area under the bell outside the band
+\[
+-\frac{1}{n}<x<\frac{1}{n}.
+\]
+\begin{figslider}
+\vary{n}
+\start{1}
+\frame{/img/lessons/tw-2-5/bell-2.png}{2}
+\frame{/img/lessons/tw-2-5/bell-4.png}{4}
+\frame{/img/lessons/tw-2-5/bell-10.png}{10}
+\frame{/img/lessons/tw-2-5/bell-50.png}{50}
+\caption{The density of W(1), with the band of half width 1 over n shaded, and the area outside it.}
+\end{figslider}
+See how little of the bell the shaded band holds already at 10. The bell is never higher than its value at zero, which is 0.3989, and the band is a narrow strip. The area inside is therefore at most its height times its width:
+\[
+\mathbb{P}\Big(|W(1)|\le\frac{1}{n}\Big)\le 0.3989\cdot\frac{2}{n}=\frac{0.7979}{n}.
+\]
+Adding up thin strips under the bell, as in Section 1.3, gives 0.9203 outside the band for \(n\) equal to 10, and 0.9992 for 1000.
+
+\section{How Likely Is a Large Slope?}
+\say{From the bound we can already say something sharp. The area outside the band is one minus the area inside, which is at most zero point seven nine seven nine over n. Try it for n equal to a hundred. The chord slope at one over a hundred to the fourth, a tiny time, is the thing we ask about.}
+Putting the bound in, for every \(n\),
+\[
+\mathbb{P}\Big(\frac{|W(1/n^4)|}{1/n^4}>n\Big)\ge 1-\frac{0.7979}{n}.
+\]
+\begin{solve}
+\qid{tw25-bound}
+For \(n\) equal to 100, what does the right hand side equal? Give three decimals.
+\accept{0.992}
+\mistake{0.008}{That is the bound on the area inside the band, 0.7979 over 100. The question asks for the probability outside it, which is one minus that.}
+\mistake{0.9202}{That is the value for \(n\) equal to 10. Here \(n\) is 100, which makes the band ten times narrower.}
+\hint{Divide 0.7979 by 100, then subtract from 1.}
+\explain{
+\[
+1-\frac{0.7979}{100}=0.9920,
+\]
+so at the time one over 100 to the fourth the chord slope of the path is larger than 100 with probability at least 0.992. For \(n\) equal to 1000 it is 0.9992. As \(n\) grows it goes to 1.}
+\end{solve}
+
+\section{A Slope Bounded by B Has Probability Zero}
+\say{Now we put it together, and this is the heart of the matter. Suppose the path did have a derivative at zero. Then the chord slopes would stay below some bound B for small h. But we have just seen that the slopes at our special times are bigger than n with probability close to one. Explain why that cannot happen with any probability at all.}
+Suppose the path had a derivative at zero. Then, for some \(B\), the chord slope stays below \(B\) at all small \(h\), in particular at the times
+\[
+h=\frac{1}{n^4}
+\]
+for every \(n\) larger than \(B\). For such an \(n\), staying below \(B\) is part of staying below \(n\), which has the chance
+\[
+\mathbb{P}\Big(\frac{|W(1/n^4)|}{1/n^4}\le n\Big)\le\frac{0.7979}{n}.
+\]
+\begin{freeresponse}
+\qid{tw25-zero}
+Explain in two or three sentences why the probability that all these slopes stay below \(B\) is zero, and what that says about a derivative at zero.
+\keypoint{The bound holds for every \(n\) larger than \(B\), and 0.7979 over \(n\) goes to zero as \(n\) grows.}
+\keypoint{So the probability that the slopes stay below \(B\) is smaller than any positive number, that is, zero.}
+\keypoint{This is true for every whole number \(B\), and adding zeros over the whole numbers still gives zero, so with probability one there is no derivative at zero.}
+\modelanswer{For every \(n\) larger than \(B\), the chance that the slope stays below \(B\) is at most 0.7979 over \(n\), and that gets smaller than any positive number as \(n\) grows. So the probability is zero. This holds for each whole number \(B\), and adding up zero for every whole number still gives zero. Hence, with probability one, \(W(t)\) is not differentiable at the time zero.}
+\end{freeresponse}
+
+\section{The Other Times, and What We Have Not Shown}
+\say{What about the other times? The same argument goes through, because the stretch of path starting at any time t looks like a stretch starting at zero. But look at exactly what that gives, because this is where a careless student claims too much. We must say plainly how much we have shown.}
+Take a time \(t\) fixed beforehand and the chord slope
+\[
+\frac{W(t+h)-W(t)}{h}.
+\]
+By the second condition, the increment over a stretch of length \(h\) has the distribution of \(W(h)\), so this has the distribution of the chord slope at zero, so the whole argument goes through. A student says: ``Then this holds at \(t\) equal to 0.3, 0.7 and every other time, so no path has a derivative anywhere.''
+\begin{mcq}
+\qid{tw25-fixed-t}
+What is missing in the student's conclusion?
+\option*{Each time was fixed beforehand, but a path might have a derivative at a time that depends on the path.}{Yes. A time picked after the fact is not covered by the argument. The stronger statement is true, with probability one the path has a derivative at no time at all, and was proved by Paley, Wiener and Zygmund in 1933. We do not prove it here.}
+\option{Nothing: probability zero at each \(t\) means no path has a derivative anywhere.}{The argument gives zero for each time fixed in advance. A path can pick its own time after the dice are thrown, and that case is not covered.}
+\option{The statement is false: some paths do have a derivative somewhere.}{It would be wise to doubt a claim that goes beyond the proof, but this one is true, by a stronger argument of Paley, Wiener and Zygmund. It is simply not what we have shown.}
+\option{The increment at a later time has a different distribution from \(W(h)\).}{By the second condition the increment from the time \(t\) to a time \(h\) later is normal with mean 0 and variance \(h\), exactly as \(W(h)\) is. So the argument for the time zero goes through at any \(t\).}
+\hint{Think about whether \(t\) was chosen before or after the path was drawn.}
+\explain{A function that is continuous and has no derivative anywhere was not new to mathematicians then, because Weierstrass had written one in 1872. It was thought a strange animal in the zoo, and here it turns out to be the typical path of the process that describes the pollen grain.}
+\end{mcq}
+
+\section{Where We Stand}
+\say{So the grain has no velocity. We can say how far it went between two times, but divided by the time the distance does not settle down. It is as large as one over the square root of h. That is hard to picture, but it comes straight from what we put in. And now there is a problem with Chapter one, which I shall leave hanging.}
+Between two times a distance \(h\) apart the path moves by an amount of the size
+\[
+\sqrt{h},
+\]
+which is far more than \(h\) itself when \(h\) is small. So the chord slope is of the size
+\[
+\frac{1}{\sqrt{h}},
+\]
+and it does not settle down. In Chapter 1 we wrote the random push as the rate of change of \(W\), and it seems that \(W\) has no such rate. What kind of thing the push is, and how it can still be used, is the subject of Section 2.7. Before that we need one more fact about the roughness of the path. A function with a derivative has a length we can measure, in that the sizes of its small changes add up to a finite total however fine the grid. Whether Brownian motion has that property is the question of Section 2.6.
+
+The full argument is in Section 2.5 of the reader.
+
+\end{document}

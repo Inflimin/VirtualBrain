@@ -1,0 +1,448 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{virtualbrain}
+\title{What This Has to Do with SDEs}
+\begin{document}
+
+\section{Squares That Add Up}
+\say{Last time we added up the squares of the little moves of a Brownian path, which gave a surprise. Our running path has ten thousand steps, each one a normal sample stretched by the square root of delta t. For a smooth curve with a slope, the same sum would shrink to nothing as the steps get shorter. Does the path do that? Make your guess before you pick.}
+Our running path runs to the final time \(T\), cut into steps of length \(\Delta t\), which is 0.0001, so there are 10000 increments
+\[
+\Delta W_i = \sqrt{\Delta t}\,Z_i ,
+\]
+where \(Z_i\) is a standard normal sample. We add up their squares,
+\[
+\sum_{i=0}^{L-1}(\Delta W_i)^2 .
+\]
+\begin{mcq}
+\qid{tw27-recall-squares}
+If the final time is 1, what does this sum come out near?
+\option*{1}{Yes. Each square has the average \(\Delta t\), and 10000 of them make \(T\). For a function with a slope the same sum would go to zero.}
+\option{0.0001}{That is the size of one square on average, which is \(\Delta t\). There are 10000 of them to add.}
+\option{79.8}{That is the sum of the sizes of the increments, without squaring them, which grows without bound as the steps get shorter. Squaring changes the answer completely.}
+\option{0}{It is what a smooth curve would give, because its squared moves add up to something that goes to zero. The path is not smooth, and its squares add up to the length of the time interval.}
+\hint{What is the average of one square, and how many of them are there?}
+\hint{The average of one square is \(\Delta t\), which is 0.0001. Multiply it by the number of steps, 10000.}
+\explain{The average of the sum is
+\[
+10000\cdot 0.0001 = 1 = T ,
+\]
+and the sum itself stays close to it. We shall use this fact at the end of the lesson.}
+\end{mcq}
+
+\section{The Push and the Grain}
+\say{In Chapter One we gave a small random push to x at every step, and we never said how big the push should be. Now we have something that behaves like a push, the increments of the Brownian path. Look at the chord of the path on your screen. Slide the length of the stretch from long to short, and watch what the slope of the chord does. Does it settle down, or not?}
+In Chapter 1 we followed the equation
+\[
+\frac{dx}{dt}=-x+\sigma\,\xi(t),\qquad x(0)=1,\qquad \sigma=0.3 ,
+\]
+and we never said what \(\xi(t)\) is. The source pushes \(x\) at every moment, and pushes at different moments have nothing to do with each other. We know something that behaves like that. The increments of \(W\) over stretches that do not overlap are independent, and over a stretch of length \(\Delta t\) the increment has mean zero and variance \(\Delta t\). So the push during a short stretch from \(t\) is the kind of thing \(W\) does,
+\[
+\xi(t)\,\Delta t \approx W(t+\Delta t)-W(t).
+\]
+Here is the running path, with the chord over a stretch that begins at the time 0.4.
+\begin{figslider}
+\vary{length of the stretch, Delta t}
+\start{1}
+\frame{/img/lessons/tw-2-7/chord-0.2.png}{0.2}
+\frame{/img/lessons/tw-2-7/chord-0.05.png}{0.05}
+\frame{/img/lessons/tw-2-7/chord-0.01.png}{0.01}
+\caption{The running path (seed 27, steps of 0.0001), with the chord over a stretch of length Delta t from t = 0.4.}
+\end{figslider}
+Dividing the increment by \(\Delta t\) gives the slope of the chord. Watch the number in the title as you slide: it is \(-0.40\) for the long stretch, \(6.79\) for 0.05 and \(6.11\) for 0.01, which does not look like slopes settling on one value.
+
+\section{Pretend}
+\say{So the push looks like the slope of a chord of W, which is what a derivative is made of. The lecture says it in one word: pretend. Write dW over dt equals xi. Now, you ought to object, because in Section two point five we found that W has no derivative anywhere. Before I answer, see which reply of the four you think is honest.}
+Dividing by \(\Delta t\), the push looks like the slope of a chord of the path. The lecture says: pretend that
+\[
+\frac{dW}{dt}=:\xi(t),
+\]
+and call this \(\xi(t)\) \emph{white noise}, a source in which nothing at one time is correlated with anything at another. The equations to be studied are then
+\[
+\frac{dx}{dt}=f(x,t)+\xi(t)\,g(x,t),
+\]
+with \(f\) and \(g\) given functions. A student objects: ``We found that \(W\) has no derivative at any time. How can you write a derivative of \(W\) at all?''
+\begin{mcq}
+\qid{tw27-pretend-objection}
+How should the objection be answered?
+\option*{It is right: \(\xi\) cannot be a function with a value at every time. We write down what we would like it to be, find which properties it would need, and see what is left of it when we are careful.}{Yes. That is why the lecture says pretend. The rest of the lesson does exactly this.}
+\option{It is wrong: the derivative of \(W\) exists, it is only hard to compute.}{In the picture the slopes were \(-0.40\), \(6.79\) and \(6.11\) for shorter and shorter stretches, which is nothing like a number they are heading for. Section 2.5 shows that no derivative exists.}
+\option{It is right, so a noise term can never be put into an equation.}{It is a natural conclusion. But the computer has been giving the push to \(x\) at every step since Chapter 1, so something sensible must stand behind it. The task is to say what.}
+\option{It is half right: \(W\) has no derivative at a few special times, and elsewhere \(\xi\) is an ordinary function.}{Section 2.5 shows the failure at every time, not a few.}
+\hint{Look at the three slopes you saw when the stretch got shorter.}
+\hint{Which reply admits that the derivative does not exist, and still does something useful?}
+\explain{The derivative does not exist, so \(\xi\) cannot be an ordinary function. What we can still do is to see what the slopes of the chords do, which is the next step.}
+\end{mcq}
+
+\section{How Big Is the Quotient?}
+\say{What can we do with a derivative that is not there? We can look at the quotient that was supposed to have a limit, and see what it does instead. The increment over a stretch h is a normal variable with variance h, and we divide it by h. Work out the variance of the quotient for h equal to one hundredth before the picture tells you.}
+Fix a time \(t\) and a small number \(h\), and call the quotient
+\[
+D_h(t)=\frac{W(t+h)-W(t)}{h}.
+\]
+By the second condition of Section 2.1 the increment in the numerator is normal, with mean zero and variance \(h\). Dividing a variable by \(h\) divides its variance by the square of \(h\).
+\ask{Why does the variance get divided by the square of h?}{Because a factor comes out of a variance squared, as in Chapter 1. Dividing by \(h\) is multiplying by one over \(h\), so the variance is multiplied by
+\[
+\frac{1}{h^2}.
+\]}
+\begin{solve}
+\qid{tw27-quotient-variance}
+What is the variance of \(D_h(t)\) when \(h\) is 0.01?
+\accept{100}
+\mistake{0.01}{That is the variance of the increment itself, before dividing by \(h\).}
+\mistake{10}{Ten is the standard deviation, the square root of the variance. We want the variance.}
+\mistake{1}{It would be one if we divided by the square root of \(h\). We divide by \(h\) itself, which puts the square of \(h\) under the variance.}
+\hint{The numerator has the variance \(h\). What happens to a variance when we divide by \(h\)?}
+\hint{Divide by \(h\) and the variance is divided by
+\[
+h^2 = 0.0001 .
+\]}
+\ifcorrect{Yes. In general the variance is
+\[
+\frac1h ,
+\]
+which here is 100, so the standard deviation is 10.}
+\explain{The variance is
+\[
+\frac{h}{h^2}=\frac1h = 100 .
+\]}
+\end{solve}
+
+\section{Shrinking h}
+\say{Here is the quotient along our running path, at every time, with the same vertical scale for all three pictures. At the first setting it wobbles quietly about zero. Slide h to a hundred times smaller and watch what happens to the picture. Then ask yourself what number this thing could possibly be settling on.}
+Slide \(h\) and watch the quotient \(D_h(t)\) along the whole path.
+\begin{figslider}
+\vary{h}
+\start{1}
+\frame{/img/lessons/tw-2-7/quotient-0.1.png}{0.1}
+\frame{/img/lessons/tw-2-7/quotient-0.01.png}{0.01}
+\frame{/img/lessons/tw-2-7/quotient-0.001.png}{0.001}
+\caption{The quotient for the running path at every time t, for three values of h, on the same vertical scale.}
+\end{figslider}
+For \(h\) equal to 0.1 the quotient stays within a few units of zero, with the standard deviation
+\[
+\frac{1}{\sqrt{0.1}}\approx 3.2 .
+\]
+At \(h\) equal to 0.001 it fills the whole picture, and
+\[
+\frac{1}{\sqrt{0.001}}\approx 31.6 .
+\]
+If the variance grows without bound as \(h\) goes to zero, there is no number, and no random variable, for the quotient to settle on. This is the lack of a derivative seen in the one place where we can measure it.
+
+\section{Two Times at Once}
+\say{The lecture does not give up here. It asks a different question. We cannot say what the quotient does at one time, but perhaps we can say how it is connected with itself at another time. That is a question we know how to answer, because we know the average of W at one time times W at another. Work out one value of this connection by hand, with the numbers on the screen.}
+Fix \(t\) and let \(s\) be a second time. Both quotients have mean zero, which makes their covariance the average of their product,
+\[
+d_h(s)=\mathbb{E}\big[D_h(t)\,D_h(s)\big].
+\]
+Multiplying out the two brackets gives four terms, and each is the average of \(W\) at one time times \(W\) at another, which by Section 2.1 is the smaller of the two times,
+\[
+\mathbb{E}[W(a)W(b)]=\min(a,b).
+\]
+So, with the factor one over the square of \(h\) in front,
+\[
+d_h(s)=\tfrac{1}{h^2}\big(\min(t+h,s+h)-\min(t+h,s)
+\]
+\[
+\qquad-\min(t,s+h)+\min(t,s)\big).
+\]
+Take \(h\) equal to 0.1, \(t\) equal to 0.5 and \(s\) equal to 0.45.
+\begin{solve}
+\qid{tw27-cov-by-min}
+What is \(d_h(s)\) for these three numbers?
+\accept{5}
+\mistake{0.05}{That is the sum of the four minima, before dividing by the square of \(h\).}
+\mistake{10}{Ten is the variance of the quotient, which is what we get at the time \(s\) equal to \(t\). At a different time the covariance is smaller.}
+\mistake{0}{It would be zero if the two stretches were independent. But the stretch from 0.45 to 0.55 overlaps the stretch from 0.5 to 0.6.}
+\hint{Write down the four minima one after another, for instance the smaller of 0.6 and 0.55, and add them with the signs.}
+\hint{The four minima are 0.55, 0.45, 0.5 and 0.45. The signs give
+\[
+0.55-0.45-0.5+0.45 .
+\]}
+\ifcorrect{Yes. Half of the 10 we have when \(s\) is equal to \(t\). A computer drawing two hundred thousand paths and averaging the product gives 4.98.}
+\explain{The sum is
+\[
+0.55-0.45-0.5+0.45=0.05 ,
+\]
+and dividing by the square of \(h\), which is 0.01, gives 5.}
+\end{solve}
+
+\section{A Tent}
+\say{Now repeat that for every s and you get a shape. Drag h and watch it. It is zero far from t, and it climbs to a peak at t. Why zero far away? Because two stretches that do not overlap are independent, and independent means no covariance. And the peak? We computed it already, it is the variance of the quotient. Then tell me what happens to the area underneath.}
+If \(s\) is a distance \(h\) or more from \(t\), the stretch of length \(h\) that begins at \(s\) does not overlap the one that begins at \(t\), and independent increments have covariance zero. In between, the two stretches overlap over the length
+\[
+h-|s-t| ,
+\]
+and the covariance is this length divided by the square of \(h\),
+\[
+d_h(s)=\frac{h-|s-t|}{h^2}\quad\text{if }|s-t|\le h,
+\]
+and zero otherwise. At the time \(t\) itself it is the variance we found,
+\[
+d_h(t)=\frac1h .
+\]
+Drag \(h\), with \(t\) at one.
+\begin{iplot}
+\curve{(abs(x-1)<h)*(h-abs(x-1))/h^2}{d_h(s), the covariance, h as chosen}
+\xrange{0.4}{1.6}
+\yrange{0}{10.5}
+\slider{h}{0.1}{0.5}{0.2}
+\end{iplot}
+It is a tent standing at \(t\), with a base of width \(2h\). A smaller \(h\) makes it narrower and, at the same moment, taller.
+\begin{mcq}
+\qid{tw27-tent-area}
+As \(h\) gets smaller, what happens to the area under the tent?
+\option*{It stays equal to one.}{Yes. The triangle has half the base times the height, and the \(h\) drops out.}
+\option{It grows, because the tent gets taller.}{The tent is also narrower, which cancels the gain exactly. Compute it for \(h\) equal to 0.1 and for \(h\) equal to 0.2.}
+\option{It goes to zero, because the tent gets narrower.}{The height is the variance of the quotient, which grows as fast as the base shrinks.}
+\option{It is \(1/h\), the height of the tent.}{That is the height. The area is the height times half the base.}
+\hint{A triangle has the area half the base times the height. What are the base and the height here?}
+\hint{The base is \(2h\), and the height is the variance of the quotient.}
+\explain{
+\[
+\int_{-\infty}^{\infty}d_h(s)\,ds=\frac12\cdot 2h\cdot\frac1h=1 .
+\]
+Every tent has the area one.}
+\end{mcq}
+
+\section{What a Tent Does Inside an Integral}
+\say{Let h go to zero. Away from t the tent is zero once h is smaller than the distance, and at t it grows beyond all bounds. The lecture gives this thing a name, delta nought of s minus t, and so far the name is all that we have. What we can ask is what a very narrow tent does inside an integral, together with a smooth function phi. Slide h down on the screen and see where the numbers go.}
+Let \(h\) go to zero. At any \(s\) different from \(t\) the tent is zero as soon as \(h\) is smaller than the distance, and at \(t\) itself the height grows beyond all bounds. The lecture calls what is left
+\[
+\delta_0(s-t),
+\]
+and the name is all we have so far. So we ask what a tent does when it is multiplied by a smooth function \(\varphi\) and the product is added up in thin strips. Take \(\varphi(s)\) to be the cosine of \(s\), with \(t\) equal to 0.5.
+\begin{figslider}
+\vary{h}
+\start{1}
+\frame{/img/lessons/tw-2-7/sift-0.5.png}{0.5}
+\frame{/img/lessons/tw-2-7/sift-0.1.png}{0.1}
+\frame{/img/lessons/tw-2-7/sift-0.01.png}{0.01}
+\caption{Above, the smooth function cos s, with the stretch of width 2h around t = 0.5 shaded. Below, the tent d_h(s). The title gives the area of the tent and the integral of the tent times cos s.}
+\end{figslider}
+The area of the tent is 1.0000 every time, while the integral with \(\varphi\) creeps towards \(0.8776\), which is
+\[
+\varphi(t)=\cos 0.5 = 0.8776 .
+\]
+The tent lives only near \(t\), where \(\varphi\) hardly changes, as the shaded band shows. This is what the symbol stands for,
+\[
+\int_{-\infty}^{\infty}\delta_0(s-t)\,\varphi(s)\,ds=\varphi(t),
+\]
+and we say that \(\delta_0\) picks out the value of \(\varphi\) at \(t\). It is called the Dirac delta, after Dirac, who needed such a thing in quantum mechanics before the mathematicians had a place for it.
+
+\section{Zero Everywhere but One Point}
+\say{Here is an objection you may well have. A thing that is zero everywhere except at one point cannot have an area, and yet we have just seen that every tent has the area one. Somebody has made a mistake, and I would like you to find out who. Write your answer in your own words, then compare it with mine.}
+A student says: ``A function which is zero everywhere except at one point has no area under it, and you have just shown that the tents all have area one.''
+\begin{freeresponse}
+\qid{tw27-flaw-no-area}
+What is wrong with the student's argument?
+\keypoint{Each tent has area one, but the limit of the tents is not a function, so we must not ask for the area under it.}
+\keypoint{What we can ask is what a tent does inside an integral together with a smooth function, where the limit is the value of the function at \(t\).}
+\keypoint{The delta is a short way of saying this, and not a spike with a height.}
+\modelanswer{The student is right about functions. The tents are not the trouble. The limit of the tents is not a function, which leaves no area of the limit to ask for. What has a meaning is the limit of the integrals,
+\[
+\lim_{h\to0}\int_{-\infty}^{\infty}d_h(s)\,\varphi(s)\,ds=\varphi(t),
+\]
+for every smooth \(\varphi\). That is all the delta says. We saw it in the picture: the area stayed at one while the integral with the cosine went to 0.8776.}
+\end{freeresponse}
+
+\section{White Noise}
+\say{Now we can say what we ask of the noise. Each quotient has mean zero and the covariance of two of them is the tent, which in the limit makes the covariance of the noise at two times is the delta. On the computer there is no infinity, because the grid has a step. Look at what the quotient does at two different grid times, and fill in the two numbers.}
+In the limit the quotients give the properties of white noise,
+\[
+\mathbb{E}[\xi(t)]=0,\qquad \mathbb{E}[\xi(t)\,\xi(s)]=\delta_0(s-t).
+\]
+For \(s\) different from \(t\) the right side is zero: the noise at one time is not correlated with the noise at any other time, however close. At the same time it is infinite, so \(\xi(t)\) is not an ordinary random variable with a variance. On the computer the grid has the step \(\Delta t\), the grid times are
+\[
+t_i=i\,\Delta t ,
+\]
+and we take the quotients with \(h\) equal to \(\Delta t\),
+\[
+D_i=\frac{W(t_{i+1})-W(t_i)}{\Delta t}=\frac{\Delta W_i}{\Delta t}.
+\]
+Two different grid times are at least \(\Delta t\) apart, and we want the averages
+\[
+\mathbb{E}[D_iD_j]\ \text{for}\ i\ne j,\qquad \mathbb{E}[D_i^2].
+\]
+\begin{blanks}
+\qid{tw27-grid-covariances}
+Fill in the two averages.
+
+The average for two different grid times: \blank{\(0\)}
+
+The average for the same grid time: \blank{\(\frac{1}{\Delta t}\)}
+\chip{\(1\)}
+\chip{\(\Delta t\)}
+\chip{\(\frac{1}{\Delta t^2}\)}
+\hint{For two different grid times the stretches do not overlap. For the same time, it is the variance of the quotient with \(h\) equal to \(\Delta t\).}
+\explain{The first average is zero because independent increments have covariance zero. The second is the height of the tent,
+\[
+\mathbb{E}[D_i^2]=\frac{1}{\Delta t},
+\]
+a tent seen only at the grid points, with the width \(\Delta t\), and so the area one once more.}
+\end{blanks}
+
+\section{Why the Square Root}
+\say{Now we can answer the first of the two questions from Chapter One: how big is the push in one step? The source gives x the push xi of t i times delta t, which is the increment delta W i, and which the computer draws as the square root of delta t times a normal sample. You might say, why the square root, why not simply delta t? Try it with ten thousand steps and see what the noise does.}
+The push in one step is
+\[
+\xi(t_i)\,\Delta t \approx D_i\,\Delta t=\Delta W_i=\sqrt{\Delta t}\,Z_i ,
+\]
+and Euler's method for the equation with \(f\) and \(g\) reads
+\[
+x_{i+1}=x_i+f(x_i,t_i)\,\Delta t+g(x_i,t_i)\,\Delta W_i .
+\]
+For our equation
+\[
+f(x,t)=-x,\qquad g(x,t)=\sigma ,
+\]
+so it is
+\[
+x_{i+1}=x_i-x_i\,\Delta t+\sigma\sqrt{\Delta t}\,Z_i ,
+\]
+which is just what the computer did in Section 1.1. A student says: ``Why the square root? A source of ordinary size would give each step a push of the size of the step, \(\Delta t\,Z_i\).'' Let us try it with the final time 1 and \(\Delta t\) equal to 0.0001. The number of steps is
+\[
+N=\frac{T}{\Delta t}=10000 ,
+\]
+and the pushes are independent, so their variances add.
+\begin{solve}
+\qid{tw27-no-sqrt}
+What is the variance of the sum of the \(N\) pushes \(\Delta t\,Z_i\)?
+\accept{0.0001}
+\accept{1/10000}
+\accept{1e-4}
+\mistake{1}{That is the answer for pushes of the size of the increment, where each push has the variance \(\Delta t\) and the 10000 of them add up to the final time. Here each push is much smaller.}
+\mistake{0.01}{That is the square root of the answer. A variance adds up, so we add the variances of the 10000 pushes, and each of them is the square of \(\Delta t\).}
+\mistake{10000}{That is the number of pushes, not the variance of their sum.}
+\hint{One push has the variance equal to the square of \(\Delta t\). How many are there to add?}
+\hint{The sum has
+\[
+N\,\Delta t^2
+\]
+as its variance.}
+\ifcorrect{Yes. The variance is
+\[
+T\,\Delta t ,
+\]
+so it goes to zero together with \(\Delta t\), which means that the noise would die away as we make the steps smaller. With the push \(\Delta W_i\) the variance is
+\[
+N\,\Delta t=T
+\]
+for every step size, and it is the only size that does this.}
+\explain{
+\[
+N\,\Delta t^2=\frac{T}{\Delta t}\,\Delta t^2=T\,\Delta t = 0.0001 .
+\]}
+\end{solve}
+
+\section{The Noisy Equation Run}
+\say{Here is the equation of Chapter One, run with the pushes of our own running path, in steps of one ten thousandth. The dashed line is what happens with no noise at all. Watch the solid line follow it down at first and then wander off. Now slide sigma, which is the strength of the push, and see how far the wandering goes.}
+This is the equation
+\[
+\frac{dx}{dt}=-x+\sigma\,\xi(t),\qquad x(0)=1,
+\]
+driven by the increments of the running path. The solid line is \(x\), the dashed line is the solution without noise. Slide \(\sigma\).
+\begin{figslider}
+\vary{sigma}
+\start{2}
+\frame{/img/lessons/tw-2-7/noisy-0.1.png}{0.1}
+\frame{/img/lessons/tw-2-7/noisy-0.3.png}{0.3}
+\frame{/img/lessons/tw-2-7/noisy-0.6.png}{0.6}
+\caption{The noisy equation started at 1, driven by the pushes of the running path (solid), and the solution without noise (dashed).}
+\end{figslider}
+With \(\sigma\) equal to 0.3 the solid line follows the dashed one down at first, then wanders away from it, mostly above, because that path climbs in its first half. Bigger \(\sigma\) lets the same pushes carry it further.
+
+\section{Where the Double Sum Goes}
+\say{The second question from Chapter One was the formula for the thin lines, which was only as good as the integral of xi in it. Cut the time into steps and put the increment for each push, which turns the integral into a sum. Every term is normal and they are independent, which makes the sum normal and its mean easy. The variance has cross terms. Ask yourself what becomes of them, and why.}
+In Section 1.2.5 the thin lines were given by an integral of \(\xi\). Cut the time into steps and put the increment \(\Delta W_i\) for each push, which turns the integral into a sum,
+\[
+x(t)\approx e^{-t}+\sigma\sum_i e^{-(t-t_i)}\,\Delta W_i .
+\]
+Every \(\Delta W_i\) has mean zero, so the mean is
+\[
+\mathbb{E}[x(t)]=e^{-t}.
+\]
+Writing the weights as
+\[
+a_i=e^{-(t-t_i)} ,
+\]
+the variance has a double sum,
+\[
+\mathrm{Var}[x(t)]=\sigma^2\sum_i\sum_j a_i\,a_j\,\mathbb{E}[\Delta W_i\,\Delta W_j].
+\]
+\begin{mcq}
+\qid{tw27-double-sum}
+Why does the double sum collapse onto its diagonal?
+\option*{For \(i\ne j\) the stretches do not overlap, so the increments are independent and the average of their product is zero. Only the average of the square, which is \(\Delta t\), is left.}{Yes. This is the delta at work: the noise at different times is not correlated.}
+\option{Because the weights \(a_i\) are small for most of the terms.}{The weights are not small. The cross terms vanish whatever the weights are.}
+\option{Because each \(\Delta W_i\) has mean zero.}{Mean zero is needed, but it is not enough: a variable multiplied by its own copy has mean zero and yet the average of the product is not zero. Independence is what removes the cross terms.}
+\option{Because \(\Delta t\) is small, and a product of two small things can be left out.}{The cross terms are not small, they are zero for another reason. And there are a great many of them, more than 10000 times 10000.}
+\hint{Which averages did we find a moment ago for the quotients, at two different grid times and at the same grid time?}
+\hint{Independent increments have zero covariance, and the mean is zero.}
+\explain{Only the diagonal is left,
+\[
+\mathrm{Var}[x(t)]=\sigma^2\sum_i e^{-2(t-t_i)}\,\Delta t ,
+\]
+a sum of thin strips. When \(\Delta t\) goes to zero it becomes an integral that we can do,
+\[
+\sigma^2\int_0^t e^{-2(t-u)}\,du=\sigma^2\,\frac{1-e^{-2t}}{2}.
+\]}
+\end{mcq}
+
+\section{How Wide Does the Crowd Get?}
+\say{So the solution at time t is normal, with mean e to the minus t and a variance we can write down. Let t grow and the exponential in it dies. What is left is the spread of the thin lines of Figure one point one, which kept wandering to both sides long after the noiseless curve had gone to zero. Work out how wide they stay.}
+The solution at the time \(t\) is normal, with the mean and the variance
+\[
+\mathbb{E}[x(t)]=e^{-t},\qquad \mathrm{Var}[x(t)]=\sigma^2\,\frac{1-e^{-2t}}{2}.
+\]
+Take \(\sigma\) equal to 0.3 and let \(t\) grow, so that the exponential in it dies away.
+\begin{solve}
+\qid{tw27-long-time-sd}
+What standard deviation does \(x(t)\) settle at? Give three decimals.
+\accept[0.001]{0.212}
+\accept[0.001]{0.2121}
+\mistake{0.045}{That is the variance, which settles at 0.045. We want its square root.}
+\mistake{0.3}{That is \(\sigma\) itself. The half in the variance makes the spread smaller than that.}
+\mistake{0.15}{That is half of \(\sigma\). The half sits in the variance, and the standard deviation is the square root of the variance, so the factor is more than a half.}
+\hint{When \(t\) is large the exponential is practically zero. What is the variance then?}
+\hint{The variance settles at
+\[
+\frac{\sigma^2}{2}=0.045 .
+\]
+Take its square root.}
+\ifcorrect{Yes. A spread of about a fifth of a unit, which is why the thin lines of Chapter 1 kept wandering to both sides after the noiseless curve had gone to zero. A computer that runs the equation to time 1 for twenty thousand paths finds the variance 0.0385, against the formula 0.0389.}
+\explain{
+\[
+\sqrt{\frac{0.3^2}{2}}=\frac{0.3}{\sqrt2}=0.2121 .
+\]}
+\end{solve}
+
+\section{What Have We Shown?}
+\say{Let me be honest about what we have and have not done. We looked for the limit of the quotients, and we never found one. We found the limit of something else. Read the five statements and decide which of them hold, because there is a real difference between what we showed and what we only hoped.}
+We began with the quotient \(D_h(t)\), found the tent for its covariance, built the delta from it, and used it in the sum for the noisy equation of Chapter 1.
+\begin{mselect}
+\qid{tw27-what-shown}
+Which statements are true?
+\option*{As \(h\) goes to zero, the covariances of the quotients approach the delta.}{Yes. That is what the tent computation shows.}
+\option*{A sum like the one in the lesson, which is all the computer ever does, has a variance that approaches an integral.}{Yes. The double sum collapsed onto its diagonal and became a sum of thin strips.}
+\option{The quotients \(D_h(t)\) themselves settle down to a random variable \(\xi(t)\) as \(h\) goes to zero.}{They do not. Their variance grows without bound: the standard deviation was already 31.6 in the picture for the smallest \(h\).}
+\option{Nothing more has to be done if \(g\) depends on \(x\): the double sum collapses in the same way.}{In that case the weights that multiply the increments are random as well, so it is far from obvious that the sums settle down at all.}
+\option{The noise \(\xi(t)\) is an ordinary function whose variance is very large.}{At the same time the covariance is infinite, which leaves no ordinary variance at all and no function that we could draw.}
+\hint{Ask for each statement whether it is about the limit of the quotients, or about the limit of their covariances.}
+\hint{A sum with random weights is another matter.}
+\explain{We have shown that the covariances approach the delta, and that the sums the computer uses have a variance that approaches an integral. We have not shown that the quotients have a limit, and they do not.}
+\end{mselect}
+
+\section{Where We Stand}
+\say{So we know what the noise of Chapter One was. It is no function. It is the increment of a Brownian path divided by the length of the step, which is exactly how the computer has been using it. What we have not done is the case where g depends on x, because then the weights that multiply the increments are random too. That integral against dW has to be built with care, and it is the subject of Chapter Three.}
+The noise of Chapter 1 is no function: it is the increment of a Brownian path divided by the length of the step, which is exactly how the computer uses it. The push of one step is
+\[
+\Delta W_i=\sqrt{\Delta t}\,Z_i ,
+\]
+and the mean and variance of the solution of our noisy equation are
+\[
+\mathbb{E}[x(t)]=e^{-t},\qquad \mathrm{Var}[x(t)]=\sigma^2\,\frac{1-e^{-2t}}{2}.
+\]
+What is still open is the case where \(g\) depends on \(x\): the weights that multiply the increments are then random as well, and it takes care to build the integral against \(dW\) so that the sums settle down. This is done in Chapter 3. The full argument is in Section 2.7 of the reader.
+
+\end{document}

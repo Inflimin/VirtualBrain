@@ -1,0 +1,264 @@
+\section{Brownian Motion Has No Derivative}\label{sec:2.5}
+
+Look at Figure~\ref{fig:2.5.a}. It is the path we have been following through this chapter, one sample of Brownian motion on the interval from $0$ to the final time $T$, which is one here, drawn from a random number generator started with the seed $25$, with $1048576$ steps of equal length, which is so many that the pencil never seems to leave the paper.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/s25_a.pdf}
+\caption{The sampled path of Brownian motion on the interval from $0$ to $1$.}
+\label{fig:2.5.a}
+\end{figure}
+
+It is certainly a curve, and a continuous one. Now, you may say: ``Every curve I have ever drawn has a slope at each of its points, the slope of the tangent. Why should this one be different?'' It is a fair thing to ask, because the equations we want to solve in this course are built on slopes. In Chapter~1 the unknown $x$ changed with time at a rate, which is its derivative, and to that rate we added a random push. If the push is to be the rate of change of Brownian motion, then Brownian motion must have a slope. Does it? We shall find out in this section, and the answer is no.
+
+\subsection{What a slope would have to be}\label{sec:2.5.1}
+
+Let us first say what we mean by a slope. For a function $f$ and a time $t$, we take a second time a distance $h$ later, and form the slope of the chord between the two points of the graph,
+\[
+\frac{f(t+h)-f(t)}{h}.
+\]
+If, as $h$ goes to zero, this number settles down to a definite finite value $d$, then $f$ is called \emph{differentiable} at $t$, and $d$ is the derivative. Take the sine at the time zero as an example. The quotient is the sine of $h$ divided by $h$, and for smaller and smaller $h$ it comes closer and closer to $1$.
+
+Something follows from this that we shall use. If the quotient settles down to $d$, then from some $h$ on it is within a distance $1$ of $d$, and so it stays bounded,
+\[
+\left|\frac{f(t+h)-f(t)}{h}\right|\le |d|+1 .
+\]
+A function with a corner, such as the distance of $t$ from zero, has no derivative at zero, but even this one has quotients that stay bounded, since they are $1$ on one side and $-1$ on the other. For Brownian motion we shall find something much worse than a corner.
+
+We take the time zero. By the first condition of Section~\ref{sec:2.1} the path starts at $W(0)$ equal to zero, so the quotient is
+\[
+\frac{W(h)-W(0)}{h}=\frac{W(h)}{h},
+\]
+and the question is what this number does when $h$ goes to zero.
+
+\subsection{Under the magnifying glass}\label{sec:2.5.2}
+
+Before we compute, let us look closer, as we would with a smooth curve. If you magnify a smooth curve around a point, it flattens into a straight line, which has the slope that we call the derivative. Look at Figure~\ref{fig:2.5.b}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/s25_b.pdf}
+\caption{The same path, but only for the first 256th part of the time, from $0$ to $0.0039$.}
+\label{fig:2.5.b}
+\end{figure}
+
+This is the very same sample, cut off at a time $256$ times smaller than before, and drawn with a vertical axis that goes up only to $0.12$ instead of $2$. It is not a straight line. It is as ragged as the whole path, with bumps on top of bumps. We had reason to expect this from Section~\ref{sec:2.4}. You will remember the scaling property: if $W(t)$ is Brownian motion on the interval from $0$ to $T$ and $c$ is a positive number, then
+\[
+V(t)=\frac1c\,W(c^2t),\qquad 0\le t\le \frac{T}{c^2},
+\]
+is again Brownian motion, now on an interval shorter than before by the factor $c$ squared. We saw that it satisfies the three conditions. The start is
+\[
+V(0)=\frac{W(0)}{c}=0 .
+\]
+An increment is a stretched increment of $W$, and by property B of Section~\ref{sec:1.9.4} the stretch by one over $c$ divides the variance by $c$ squared, so that
+\[
+V(t)-V(s)=\frac1c\big(W(c^2t)-W(c^2s)\big)\sim\frac1c\,\mathcal N\big(0,\,c^2(t-s)\big)=\mathcal N(0,\,t-s).
+\]
+And two such increments over stretches that do not overlap come from two stretches of $W$ that do not overlap either, so they are independent. In other words, a stretch of Brownian motion, squeezed in time by the factor $c$ squared and in height by the factor $c$, is a Brownian motion again. This is why no magnification ever straightens it out: what we see through the glass is, in the sense of its distribution, the same thing that we saw without it.
+
+\subsection{One path and smaller and smaller $h$}\label{sec:2.5.3}
+
+So much for the picture. We want a number. Let us make the computer find the chord slope of our sampled path at a series of smaller and smaller $h$, and beside it the same thing for the sine, where we know what will happen. We make the path out of its $1048576$ steps, each of length $\Delta t$ and equal to a standard normal number times the square root of $\Delta t$, as in Section~\ref{sec:2.2}, and we keep the value of the path at every step. We take the $h$ from a list that will look strange, a fourth power, namely $h$ equal to one over the fourth power of $n$, for $n$ equal to two, four, eight, sixteen and thirty two. These are all multiples of $\Delta t$, which is why we can read $W(h)$ off the path. The reason for the fourth power will come out in a moment.
+\begin{lstlisting}
+import numpy as np
+
+rng = np.random.default_rng(25)
+L = 2**20                       # 1048576 steps on [0, 1]
+dt = 1.0 / L
+xi = rng.standard_normal(L)     # one standard normal per step
+
+W = 0.0
+at = {}                         # position of the path at the times we need
+for i in range(L):
+    W = W + np.sqrt(dt) * xi[i]
+    at[i + 1] = W
+
+print(" n        h        W(h)    W(h)/h   sin(h)/h")
+for n in [2, 4, 8, 16, 32]:
+    h = 1.0 / n**4
+    w = at[round(h / dt)]
+    print(f"{n:2d} {h:11.7f} {w:9.5f} {w / h:9.2f} {np.sin(h) / h:9.6f}")
+\end{lstlisting}
+It prints
+\begin{lstlisting}
+ n        h        W(h)    W(h)/h   sin(h)/h
+ 2   0.0625000   0.27009      4.32  0.999349
+ 4   0.0039062   0.10522     26.94  0.999997
+ 8   0.0002441   0.01064     43.57  1.000000
+16   0.0000153   0.00482    315.69  1.000000
+32   0.0000010   0.00035    362.54  1.000000
+\end{lstlisting}
+and Table~\ref{tab:2.5.chord} shows the same numbers in the order we want to read them.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & $h$ & $W(h)$ & chord slope of $W$ & chord slope of sine \\
+\midrule
+2 & 0.0625000 & 0.27009 & 4.32 & 0.999349 \\
+4 & 0.0039062 & 0.10522 & 26.94 & 0.999997 \\
+8 & 0.0002441 & 0.01064 & 43.57 & 1.000000 \\
+16 & 0.0000153 & 0.00482 & 315.69 & 1.000000 \\
+32 & 0.0000010 & 0.00035 & 362.54 & 1.000000 \\
+\bottomrule
+\end{tabular}
+\caption{The chord slope from the origin for the sampled path and for the sine, at the chosen $h$.}
+\label{tab:2.5.chord}
+\end{table}
+
+Look at Figure~\ref{fig:2.5.c}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/s25_c.pdf}
+\caption{The chord slope of the sampled path for $h$ equal to one half, one quarter, and so on down to one over $1048576$, with the number $k$ of halvings on the axis. The dashed line is the chord slope of the sine.}
+\label{fig:2.5.c}
+\end{figure}
+
+The dashed line sits near $1$ from the beginning, which is what a derivative settling down looks like. Our path does nothing of the kind. Its chord slopes grow into the hundreds as $h$ becomes smaller, and they do not even keep one sign. Notice what the table says as well: the chord slope in the last row is $362.54$, which is far more than $32$, and the same is true in every other row. A derivative would keep the slopes below some bound like the one of the last subsection, and here there is none in sight.
+
+But one path is only one path. You might say: ``Perhaps you drew an unusually wild one, and the next would be tame.'' We cannot rule that out by looking at this one. What we have to ask is how likely it is that the chord slope at such an $h$ is large, which is a question about a distribution, and for that the scaling property is just the tool.
+
+\subsection{Scaling turns a tiny time into the time one}\label{sec:2.5.4}
+
+We want the probability that the chord slope at the time $h$ is larger than $n$ in size, when $h$ is one over the fourth power of $n$. Written out, it is
+\[
+\P\left(\frac{|W(1/n^4)|}{1/n^4}>n\right).
+\]
+We know how the path behaves at the time $1$, because $W(1)$ is a standard normal variable by Section~\ref{sec:2.1}. Can we move from the tiny time to the time $1$? That is what the scaling property does, if we choose $c$ so that the square of $c$ times the tiny time is exactly $1$,
+\[
+c^2\cdot\frac1{n^4}=1,\qquad\text{which gives}\qquad c=n^2 .
+\]
+With this $c$ the process $V$ of Section~\ref{sec:2.5.2} has at the tiny time the value
+\[
+V\Big(\frac1{n^4}\Big)=\frac1{n^2}\,W\Big(n^4\cdot\frac1{n^4}\Big)=\frac{1}{n^2}\,W(1).
+\]
+Now $V$ and $W$ are both Brownian motion. At the same time they have the same distribution, which means that any probability that involves one of them at that time is the same for the other,
+\[
+\P\left(\frac{|W(1/n^4)|}{1/n^4}>n\right)=\P\left(\frac{|V(1/n^4)|}{1/n^4}>n\right).
+\]
+In the right hand side we put in what we found for $V$,
+\[
+\frac{|V(1/n^4)|}{1/n^4}=\frac{|W(1)|/n^2}{1/n^4}=n^2\,|W(1)|,
+\]
+so that the event on the right is the event that the square of $n$ times the size of $W(1)$ is larger than $n$. We divide both sides of the inequality by the same positive number, and the chain of equalities reads
+\[
+\P\left(\frac{|W(1/n^4)|}{1/n^4}>n\right)=\P\Big(n^2\,|W(1)|>n\Big)=\P\Big(|W(1)|>\frac1n\Big).
+\]
+So the chord slope at the tiny time is large with exactly the probability with which a standard normal variable is larger in size than the small number one over $n$.
+
+We could have reached the same place faster. By the second condition, $W(h)$ is the square root of $h$ times a standard normal variable $Y$, so the chord slope is
+\[
+\frac{W(h)}{h}\sim\frac{\sqrt h\,Y}{h}=\frac{Y}{\sqrt h},
+\]
+and for $h$ equal to one over the fourth power of $n$ the square root of $h$ is one over the square of $n$, which turns it into
+\[
+\frac{W(h)}{h}\sim n^2\,Y,
+\]
+the very same thing. It says that the chord slope at the time $h$ is typically of the size one over the square root of $h$, and that is what Table~\ref{tab:2.5.chord} showed: the smaller the $h$, the bigger the slope.
+
+Why the fourth power, then? Let us see what the more obvious choice would give. If we took $h$ equal to one over the square of $n$, the chord slope would be $n\,Y$, and asking for it to be larger than $n$ in size gives
+\[
+\P\big(n\,|Y|>n\big)=\P\big(|Y|>1\big),
+\]
+which is a fixed number and does not grow with $n$. With the fourth power the chord slope is the square of $n$ times a standard normal variable, and this beats the number $n$ with room to spare.
+
+\subsection{The probability goes to one}\label{sec:2.5.5}
+
+So what is the probability that the size of $W(1)$ is larger than one over $n$, when $n$ is large? That number is small, and $W(1)$ is a standard normal variable, whose bell is highest at zero. Look at Figure~\ref{fig:2.5.d}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/s25_d.pdf}
+\caption{The density of $W(1)$. The two dashed lines bound the band of half width one over $n$ for $n$ equal to two, and the two dotted lines the same band for $n$ equal to ten.}
+\label{fig:2.5.d}
+\end{figure}
+
+The probability that the size of $W(1)$ is larger than one over $n$ is the area under the bell outside the band, as we learned in Section~\ref{sec:1.5}. The probability that it is smaller is the area inside the band. See how narrow the dotted band is, and how little of the bell it holds. The bell is never higher than its value at zero, which is one over the square root of $2\pi$, and the band has the width two over $n$, so the area inside is at most height times width,
+\[
+\P\Big(|W(1)|\le\frac1n\Big)\le\frac{1}{\sqrt{2\pi}}\cdot\frac2n\approx\frac{0.7979}{n}.
+\]
+For the probability that we want this gives
+\[
+\P\Big(|W(1)|>\frac1n\Big)=1-\P\Big(|W(1)|\le\frac1n\Big)\ge 1-\frac{0.7979}{n},
+\]
+and the right hand side goes to $1$ as $n$ goes to infinity. That is the claim of the lecture,
+\[
+\lim_{n\to\infty}\P\left(\frac{|W(1/n^4)|}{1/n^4}>n\right)=\lim_{n\to\infty}\P\Big(|W(1)|>\frac1n\Big)=1 .
+\]
+Let us see how fast this happens. We find the area of the band by adding up thin strips under the bell, a thousand of them, as we did in Section~\ref{sec:1.3} for any area, and take it away from $1$.
+\begin{lstlisting}
+import numpy as np
+
+def inside(a):
+    # area under the standard bell between -a and a, in 1000 thin strips
+    ds = 2 * a / 1000                # width of one strip
+    s = -a + ds / 2                  # middle of the first strip
+    total = 0.0
+    for k in range(1000):
+        total = total + np.exp(-s**2 / 2) / np.sqrt(2 * np.pi) * ds
+        s = s + ds
+    return total
+
+print("band of half width 1:", f"{1 - inside(1.0):.4f}")
+for n in [2, 10, 100, 1000]:
+    print(n, f"{1 - inside(1 / n):.4f}", f"{1 - 0.7979 / n:.4f}")
+\end{lstlisting}
+It prints
+\begin{lstlisting}
+band of half width 1: 0.3173
+2 0.6171 0.6010
+10 0.9203 0.9202
+100 0.9920 0.9920
+1000 0.9992 0.9992
+\end{lstlisting}
+The first line is the fixed probability we met a moment ago, the one we would have got with the square instead of the fourth power. The other lines give the probability for the fourth power, in the second column, and our lower bound, in the third. They are written in Table~\ref{tab:2.5.prob}. The bound is a little low for the smallest $n$, and from ten on it is almost exact, which is no surprise, because a very narrow band has an almost flat bell over it.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{rrr}
+\toprule
+$n$ & probability that the chord slope exceeds $n$ & lower bound \\
+\midrule
+2 & 0.6171 & 0.6010 \\
+10 & 0.9203 & 0.9202 \\
+100 & 0.9920 & 0.9920 \\
+1000 & 0.9992 & 0.9992 \\
+\bottomrule
+\end{tabular}
+\caption{The probability that the chord slope of Brownian motion at the time one over the fourth power of $n$ exceeds $n$ in size, and the lower bound found in the text.}
+\label{tab:2.5.prob}
+\end{table}
+
+What does it mean? Take any number $B$, as large as you like, and suppose that our path had a derivative at zero. Then, as we saw in Section~\ref{sec:2.5.1}, the chord slope would stay below some such $B$ for every small $h$, and in particular at our chosen times for every large $n$. But for $n$ larger than $B$, the chord slope staying below $B$ is an event inside the event that it stays below $n$, which has the chance
+\[
+\P\left(\frac{|W(1/n^4)|}{1/n^4}\le n\right)=\P\Big(|W(1)|\le\frac1n\Big)\le\frac{0.7979}{n}.
+\]
+This holds for every $n$ larger than $B$, so the probability that the chord slopes stay below $B$ at all the chosen times is smaller than any positive number, which means that it is zero. We have to do this for every whole number $B$, but adding up zero for every whole number still gives zero. Hence, with probability one, $W(t)$ is not differentiable at the time zero.
+
+\subsection{The other times, and what we have not shown}\label{sec:2.5.6}
+
+The lecture says that the same is true at all the other times, and we can see why. Take a time $t$ and look at the chord slope of the path there,
+\[
+\frac{W(t+h)-W(t)}{h}.
+\]
+By the second condition, the increment from the time $t$ to a time $h$ later is normal with mean zero and variance $h$, which is also the distribution of $W(h)$. So the chord slope at the time $t$ has the same distribution as the chord slope at zero, and everything of the last subsections goes through word for word. At every single time $t$ that we fix beforehand, the probability that the path has a derivative at $t$ is zero.
+
+We should say plainly how much this is. A statement for each fixed $t$ is not yet the statement that no path has a derivative anywhere, because each path might have a derivative at some time that depends on the path, and a time chosen after the fact is not a time fixed beforehand. In fact the stronger statement is true as well: with probability one the path has a derivative at no time at all. It was proved by Paley, Wiener and Zygmund in 1933, and we shall not prove it here. Note, too, that the idea of a continuous function with no derivative anywhere was not new to the mathematicians then, since Weierstrass had written one down in 1872. It was thought of as a strange animal, with no use outside the zoo, and here it turns out to be the typical path of the very process that describes the pollen grain.
+
+So the grain has no velocity. We can find how far it has gone between two times, but however short the stretch, the distance divided by the time is not a number that settles down, and it is of the size one over the square root of $h$, which is large when $h$ is small. This is a hard thing to picture, but it comes straight from what we have put in: the increments over a time $h$ are as big as the square root of $h$, and that is much more than $h$ itself when $h$ is small.
+
+What this means for our equations is a question we leave open. In Chapter~1 we wrote the push as a rate of change of $W$, and now it seems that $W$ has no such rate. What kind of thing the push is, and how it can still be used, is the subject of Section~\ref{sec:2.7}. Before that we need one more fact about the roughness of the path. A function with a derivative has a length that we can measure: if we add up the sizes of its small changes, the total stays finite however fine the grid. Whether Brownian motion has this property is what we ask in Section~\ref{sec:2.6}.
+
+\begin{mainconcept}
+\begin{itemize}
+  \item A function is differentiable at a time $t$ if the chord slope \[\frac{f(t+h)-f(t)}{h}\] settles down to a finite number as $h$ goes to zero. Then the chord slope stays bounded for small $h$.
+  \item For Brownian motion at the time zero the chord slope is \[\frac{W(h)}{h}\sim\frac{Y}{\sqrt h},\qquad Y\sim\mathcal N(0,1),\] which is of the size one over the square root of $h$.
+  \item By the scaling property, with $c$ equal to the square of $n$, \[\P\left(\frac{|W(1/n^4)|}{1/n^4}>n\right)=\P\Big(|W(1)|>\frac1n\Big)\ge1-\frac{0.7979}{n},\] which goes to $1$.
+  \item Hence a path with a finite derivative at $0$ has probability zero, and the same holds at every fixed time $t$, because the increment from the time $t$ to a time $h$ later has the distribution of $W(h)$.
+  \item That the path has a derivative at no time at all is also true (Paley, Wiener and Zygmund, 1933); it is not proved here.
+  \item Magnifying a Brownian path never straightens it, because the scaling property makes the magnified path a Brownian path again.
+  \item The push of Chapter~1 cannot be the ordinary derivative of $W$; what it is, is the subject of Section~\ref{sec:2.7}, after the variation of the path in Section~\ref{sec:2.6}.
+\end{itemize}
+\end{mainconcept}
