@@ -1,0 +1,20 @@
+\input{preamble.tex}
+\usepackage{tocloft}\setlength{\cftsecnumwidth}{2.6em}\setlength{\cftsubsecindent}{2.6em}\setlength{\cftsubsecnumwidth}{3.6em}
+\hypersetup{hidelinks}
+\graphicspath{{sec1_1/}{sec1_2/}{sec1_3/}}
+% Labels of sections not yet written in this preview, so forward references print their numbers.
+\makeatletter
+\def\futurelabel#1#2{\expandafter\gdef\csname r@#1\endcsname{{#2}{}{}{}{}}}
+\futurelabel{sec:1.4}{1.4}\futurelabel{sec:1.11}{1.11}\futurelabel{sec:2.7}{2.7}\futurelabel{sec:3.4}{3.4}
+\makeatother
+\title{TW3750TU Numerical Methods for Stochastic Differential Equations\\[4pt] \large Chapter 1: Why SDEs, and a Recap of Probability\\[2pt] \normalsize Plain textbook voice, sections 1.1 to 1.3}
+\date{}
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+\setcounter{section}{0}
+\input{sec1_1/section.tex}
+\input{sec1_2/section.tex}
+\input{sec1_3/section.tex}
+\end{document}

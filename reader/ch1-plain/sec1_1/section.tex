@@ -1,0 +1,217 @@
+\section{Why Stochastic Differential Equations}\label{sec:1.1}
+
+In a first course on differential equations, we learned that an equation together with a starting value determines one curve. If we know where a quantity starts and how fast it changes, we can say where it will be at every later time, and two runs of the same experiment give the same result.
+
+Many systems in science and engineering do not behave this way. Something from outside keeps pushing on them in a way that nobody can predict, and two runs of the same experiment give different curves. The equations we know do not describe such systems, and the tools we know cannot solve them.
+
+In this section, we add a fluctuating term to a simple equation and watch what happens to its solutions. We then see why one curve is replaced by a family of curves, where such equations occur, and in what sense they describe a system.
+
+\subsection{A Differential Equation With and Without a Source}\label{sec:1.1.1}
+
+Consider the following equation. A quantity $x$ changes in time at a rate equal to minus itself, it starts at 1, and we follow it for five units of time:
+\[
+\frac{dx}{dt} = -x, \qquad x(0) = 1, \qquad 0 \le t \le 5 .
+\]
+We may think of $x$ as the amount of a chemical that is used up at a rate proportional to the amount still present. The less there is, the more slowly it disappears.
+
+We solve the equation by guessing a solution and checking it. Take
+\[
+x(t) = e^{-t}.
+\]
+Then
+\[
+\frac{dx}{dt} = -e^{-t} = -x(t), \qquad x(0) = e^{0} = 1,
+\]
+so the guess satisfies the equation and starts in the right place.
+
+Figure~\ref{fig:1.1.a} shows this solution.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/s11_a.pdf}
+\caption{The solution of the equation without a source.}
+\label{fig:1.1.a}
+\end{figure}
+
+Time runs along the horizontal axis and $x$ is plotted upward. The curve falls steeply at first and then more gently, because the rate of fall is proportional to what is left. After one unit of time it has come down to
+\[
+x(1) = e^{-1} \approx 0.368,
+\]
+and at $t = 5$ there is hardly anything left:
+\[
+x(5) = e^{-5} \approx 0.0067 .
+\]
+If we start the same experiment again from the same value, we get exactly the same curve. \textbf{Once the starting value is known, everything that follows is determined.}
+
+Now suppose that something from outside keeps pushing on $x$. The pushes are a little up and a little down, and they are so irregular that nobody can say in advance which way the next one will go. A term of this kind is called a \textbf{source term that fluctuates in time}. We write it as $s(t)$, put its strength in a number $\sigma$, and add it to the right-hand side:
+\[
+\frac{dx}{dt} = -x + \sigma\,s(t), \qquad x(0) = 1 .
+\]
+What kind of function $s(t)$ is turns out to be a subtle question. We answer it properly in Section~\ref{sec:1.2}. For now, we only need that it changes so fast and so irregularly that no two runs of the experiment see the same $s(t)$. For the strength we take
+\[
+\sigma = 0.3 .
+\]
+
+Figure~\ref{fig:1.1.b} shows five runs of this equation.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/s11_b.pdf}
+\caption{Five runs of the equation with a fluctuating source of strength 0.3 (thin lines), with the solution without the source dashed.}
+\label{fig:1.1.b}
+\end{figure}
+
+The axes are the same as before, and the solution without the source is dashed. The five thin lines are five runs of the equation with the source. All of them start from 1, and all use the same equation and the same $\sigma$. They differ only because the source pushed differently each time.
+
+For the first unit of time or so, the runs stay near the dashed curve and come down with it, with some wobbling. Later, when the dashed curve has settled to almost zero, the runs keep wandering. At $t = 5$ the five runs lie in the range
+\[
+-0.20 \le x(5) \le 0.18,
+\]
+which is large compared with the value $0.0067$ we found without the source. Notice also that every one of the five runs goes below zero at some time, the first of them at about
+\[
+t \approx 1.7 .
+\]
+This could never happen without the source.
+
+The curves were drawn by a computer, which follows the equation in small steps of time of length
+\[
+dt = 0.001 .
+\]
+At every step it gives $x$ a small random push, a little up or a little down, as the source would. How large each push must be is a subtle point, which we take up in Chapter~2. If we ask the computer for five more runs, it draws other random pushes, and we get five other curves that end in other places and cross zero at other times.
+
+If $x$ is an amount of chemical, a negative value has no meaning. This shows that a source of this kind is the wrong choice for such a quantity. We see which kind of source is right in Section~\ref{sec:1.1.4}.
+
+\subsection{Solutions as Families of Curves}\label{sec:1.1.2}
+
+Look again at the five runs in Figure~\ref{fig:1.1.b}. Which of them is the solution? Each is as good as any other. A sixth run would give a sixth curve, different from all five, and a seventh run a seventh. \textbf{The equation with the source does not determine one curve.} We cannot say where $x$ will be at $t = 3$.
+
+What can we say? We must ask a different kind of question, one about many runs at once. If we take a great many runs, where is $x$ at a given time on the average? This average is called the \textbf{expectation}, and it is written
+\[
+\E[x(3)] .
+\]
+We can also ask how far the runs typically stray from this average, and what the chance is that $x$ is below zero at $t = 3$. These questions have definite answers, although a single run has none.
+
+If we drew a great many runs in Figure~\ref{fig:1.1.b} instead of five, we would see a band of curves. The middle of the band and its width change with time in a regular way, and anything regular is something we can hope to calculate. The solution of such an equation is therefore a whole family of possible curves, each with a certain probability.
+
+To describe a family of this kind, we need the language of probability: random variables, their distributions, their averages and their variances. For this reason, the rest of this chapter reviews random variables before we return to the equations.
+
+\subsection{Where Stochastic Differential Equations Occur}\label{sec:1.1.3}
+
+An equation for a quantity $x$ in which some term fluctuates irregularly in time, so that no two runs see the same fluctuations, is called a \textbf{stochastic differential equation}, or \textbf{SDE}. Our example is
+\[
+\frac{dx}{dt} = -x + \sigma\,s(t), \qquad x(0) = 1 ,
+\]
+with a source $s(t)$ that fluctuates in time.
+
+Such equations occur in many applications. We consider three.
+
+The first is weather forecasting. The equations for the motion of air are known quite well. However, we do not know the state of the air everywhere today, and no computer can follow every gust and every small eddy. These gusts and eddies act on the large-scale weather like a source that we cannot predict. Forecast models are therefore run many times with small random disturbances, and the result reported is how the runs spread out. This is why a forecast gives a chance of rain and not a plain yes or no.
+
+The second is chemical reactions. Molecules react when they meet, and when they meet is a matter of chance. If there are enormous numbers of molecules, the chances average out, and an equation without a source describes the amount well. If there are only a few molecules, as in a small volume such as a living cell, the amount fluctuates visibly. An equation with a fluctuating term is then needed.
+
+The third is predicting the trajectories of vessels in aerospace, such as a rocket, a satellite or a capsule returning through the atmosphere. Newton's laws are not in doubt, but the forces are never known exactly. There are gusts, the density of the upper air varies from day to day, and an engine never delivers exactly the thrust written on it. If we ask where the vessel will be in an hour, the honest answer is a region of space together with the probability of finding the vessel in each part of it.
+
+\subsection{Uncertainty in Parameters and in the Equation}\label{sec:1.1.4}
+
+In all three examples there is \textbf{uncertainty}. It can enter in two ways, through the parameters of the equation or through the equation itself.
+
+We consider the parameters first. In our equation the rate was 1. A rate has to be measured, and nothing that is measured is known exactly. We should therefore write
+\[
+\frac{dx}{dt} = -a\,x, \qquad x(0) = 1,
+\]
+with a parameter $a$ that we know only roughly, say somewhere between 0.8 and 1.2. For a fixed $a$ the solution is
+\[
+x(t) = e^{-at},
+\]
+because
+\[
+\frac{dx}{dt} = -a\,e^{-at} = -a\,x(t), \qquad x(0) = e^{0} = 1 .
+\]
+
+Figure~\ref{fig:1.1.c} shows the solution for three values of $a$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/s11_c.pdf}
+\caption{Solutions of the equation with rate $a$, for three values of $a$.}
+\label{fig:1.1.c}
+\end{figure}
+
+There is one curve for each value of $a$, and every curve is smooth. At $t = 1$ the three curves are at
+\[
+e^{-0.8} \approx 0.449, \qquad e^{-1} \approx 0.368, \qquad e^{-1.2} \approx 0.301 .
+\]
+If the parameter is unknown but stays fixed, we are unsure only of which smooth curve we are on. If we also know how likely the different values of $a$ are, the question of where $x$ will be becomes a question about one random number.
+
+This equation is not yet a stochastic differential equation. It is an ordinary differential equation with a random number in it, and a random number that stays the same at all times is not a fluctuation. \textbf{An equation becomes a stochastic differential equation only when something in it fluctuates in time.}
+
+A rate can fluctuate in time. A chemical reaction goes faster or slower with the temperature, and if the temperature flickers, so does the rate. Then $a$ becomes $1$ plus a part $r(t)$ that fluctuates, and the equation turns into
+\[
+\frac{dx}{dt} = -\bigl(1 + r(t)\bigr)\,x = -x - r(t)\,x .
+\]
+The fluctuating part is now multiplied by $x$, so the push it gives is
+\[
+-\,r(t)\,x ,
+\]
+which is large when there is a lot of $x$ and small when there is little. This is the behavior the chemical of Section~\ref{sec:1.1.1} needed, because when almost nothing is left there is almost nothing to push.
+
+Figure~\ref{fig:1.1.d} shows five runs of this equation.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/s11_d.pdf}
+\caption{Five runs of the equation with a fluctuating rate, made with the same random pushes as the five runs of Figure~\ref{fig:1.1.b}, with the curve without fluctuations dashed.}
+\label{fig:1.1.d}
+\end{figure}
+
+The axes are the same as in Figure~\ref{fig:1.1.b}, and the dashed curve is again
+\[
+x(t) = e^{-t} .
+\]
+At first the runs wander about the dashed curve much as the runs with the source did. Then the wandering dies away as $x$ goes down, and no run goes below zero. As $x$ approaches zero, so does the push, so nothing is left to push $x$ through zero.
+
+The difference in size is large. At $t = 3$, the five runs with the source of Figure~\ref{fig:1.1.b} are spread by about 0.19, while the five runs here, made with the same pushes, are spread by only about 0.012. By the spread we mean the typical distance of the runs from their average. We get it by squaring the distance of each run from the average, averaging the squares, and taking the square root. It receives a proper name later in this chapter. At $t = 5$ all five runs here lie between
+\[
+0.0032 \quad\text{and}\quad 0.0068 ,
+\]
+close to
+\[
+e^{-5} \approx 0.0067 ,
+\]
+while the runs with the source ended anywhere from $-0.20$ to $0.18$.
+
+To produce these numbers, the computer made both sets of runs at once, in the same small steps as before. At every step the run with the source and the run with the flickering rate received the same random number, so they differ only in the push, which for the flickering rate is multiplied by $x$. Over the whole time from 0 to 5, the lowest value reached by any run with the flickering rate is 0.0032, which is above zero.
+
+The second way for uncertainty to enter is through the equation itself. Our example is the source that fluctuates in time:
+\[
+\frac{dx}{dt} = -x + \sigma\,s(t).
+\]
+There is no single number that we fail to know. Instead, there is a new push at every instant. These pushes make the curves of Figure~\ref{fig:1.1.b} rough, while the curves of Figure~\ref{fig:1.1.c} are smooth.
+
+\subsection{Effective Descriptions}\label{sec:1.1.5}
+
+When there is uncertainty in the parameters or in the equations, a stochastic differential equation gives an \textbf{effective description} of the system. We should be careful about what this means.
+
+One might object that the air does not roll dice to decide which way the next gust blows. That is correct. Every gust has causes, such as a difference of pressure, a warm field or a hill, and every collision of two molecules follows the laws of mechanics. Nothing in our examples is random in itself. The difficulty is that the causes are far too many and far too fast to follow one by one, and even if we could follow them, we would not know where they all start.
+
+We therefore give up following them. We describe only their combined effect on the quantity we care about, by its statistics: how strong the pushing is on the average, and how quickly it changes.
+
+A description of a system is an \textbf{effective description} if it replaces a great many causes that we cannot follow by the statistics of their combined effect. It then works for the quantity we are interested in, on the time scale we are interested in, and it makes no claim about what happens underneath.
+
+The idea is an old one. A small particle suspended in water jiggles irregularly, because it is hit from all sides by molecules that nobody can follow. This motion was explained by Einstein in 1905, and independently by Smoluchowski. In 1908 Langevin wrote down Newton's law for such a particle, with the molecular pushes entered as a force that fluctuates in time. This is an equation of the kind we have been discussing.
+
+Whether an effective description is good in a given case is decided by comparing it with measurement. It works well if the pushes are many, rapid and nearly unrelated to one another, compared with the time over which $x$ changes. If the source changes slowly, or remembers what it did a moment ago, it has to be described differently.
+
+\subsection*{What's Next?}
+
+In this section, we learned that:
+\begin{itemize}
+\item an ordinary differential equation with a starting value determines one curve;
+\item with a source term that fluctuates in time, every run of the same equation gives a different curve, so there is no single solution;
+\item what can be predicted are averages, spreads and probabilities over many runs, and these require the language of random variables;
+\item stochastic differential equations occur in weather forecasting, chemical reactions and the trajectories of vessels in aerospace;
+\item the uncertainty can be in the parameters or in the equation itself, for example in a source term that fluctuates in time;
+\item a random source is an effective description that replaces a great many causes by their statistics.
+\end{itemize}
+
+We now have equations of a new kind and reasons to study them, but we have not yet said how to handle them. In Section~\ref{sec:1.2}, we ask whether such equations can be solved with pencil and paper or only on a computer, and we meet the question of what the source $s(t)$ really is.

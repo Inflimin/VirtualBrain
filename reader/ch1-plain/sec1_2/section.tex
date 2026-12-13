@@ -1,0 +1,383 @@
+\section{How We Study SDEs}\label{sec:1.2}
+
+In Section~\ref{sec:1.1}, we saw that a differential equation with a fluctuating source gives a different curve in every run. We drew those curves with a computer, but we did not say how they can be studied. Can we write a formula for them, as we can for an ordinary differential equation?
+
+In this section, we recall which ordinary differential equations can be solved by a formula and which cannot, and we see that the same division holds for stochastic differential equations. We then introduce Euler's method for the equations that have no formula, and we state the general form of an SDE that we use throughout the course.
+
+\subsection{The Equation We Have Already Seen}\label{sec:1.2.1}
+
+In Section~\ref{sec:1.1} we used the equation
+\[
+\frac{dx}{dt} = -x, \qquad x(0) = 1,
+\]
+which describes any quantity that runs down at a rate proportional to the amount present. We then added a source term that fluctuates in time, with a strength
+\[
+\sigma = 0.3,
+\]
+and ran the equation five times.
+
+Figure~\ref{fig:1.2.a} shows the plain equation together with these five runs.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/s12_a.pdf}
+\caption{The plain equation (thick line) and the five runs of Figure~\ref{fig:1.1.b} with a fluctuating source of size 0.3 (thin lines). Every one of them starts at one.}
+\label{fig:1.2.a}
+\end{figure}
+
+Time $t$ runs along the bottom and $x$ goes up the side. The thick line is the plain equation, which slides smoothly down towards zero. The thin lines are the five noisy runs of Figure~\ref{fig:1.1.b}. They start where the thick line starts and follow it on the whole, but no two of them wander about it in the same way. Long after the thick line has practically reached zero, the thin lines keep wandering above and below it.
+
+The thick line has a formula, which is printed on the figure. Is there a formula for the thin lines as well? The answer is the same as for ordinary differential equations without noise. \textbf{Only in a few cases can a stochastic differential equation be solved analytically, and these are the cases in which the equation is linear.} In most cases we have to use numerical methods. To see where this comes from, we begin with the plain equation and ask what lets us solve it.
+
+\subsection{Solving the Plain Equation}\label{sec:1.2.2}
+
+We want a function $x(t)$ whose derivative is minus itself. We divide both sides of the equation by $x$, which is allowed as long as $x$ is not zero, and we see below that it never is:
+\[
+\frac{1}{x}\,\frac{dx}{dt} = -1 .
+\]
+By the chain rule, the left-hand side is the derivative of the logarithm of $x$:
+\[
+\frac{d}{dt}\ln x(t) = \frac{1}{x(t)}\,\frac{dx}{dt} = -1 .
+\]
+A quantity whose derivative is $-1$ at all times goes down by exactly $t$ in a time $t$, so
+\[
+\ln x(t) - \ln x(0) = -t .
+\]
+Taking the exponential of both sides and putting in the starting value gives
+\[
+x(t) = x(0)\,e^{-t} = e^{-t}.
+\]
+
+We check this by putting it back into the equation. The derivative is
+\[
+\frac{d}{dt}\,e^{-t} = -e^{-t} = -x(t),
+\]
+which is the equation, and at the start
+\[
+x(0) = e^{0} = 1,
+\]
+which is the starting value.
+
+In every unit of time the quantity is multiplied by the same factor, whatever it was before:
+\[
+x(1) = e^{-1} = 0.3679, \qquad x(2) = e^{-2} = 0.1353, \qquad x(3) = e^{-3} = 0.0498 .
+\]
+It never reaches zero in any finite time, although after three units of time only about five percent of it is left. This is the thick line of Figure~\ref{fig:1.2.a}.
+
+\subsection{Why Linear Equations Can Be Solved}\label{sec:1.2.3}
+
+One solved equation does not tell us much. We want to know what made it work. The noisy runs have an extra ingredient, a source term that is pushed in from outside, so we put such a source in without saying what it is. Let $s(t)$ be some function of time that is given to us, smooth or very irregular, and put its strength $\sigma$ in front of it:
+\[
+\frac{dx}{dt} = -x + \sigma\,s(t).
+\]
+An equation of this kind is called \textbf{linear}, because the unknown $x$ and its derivative appear only to the first power. There is no square of $x$, no sine of $x$, and no $x$ multiplied by its own derivative. The coefficients may depend on time as much as they like, as long as $x$ itself appears plainly.
+
+Dividing by $x$ no longer helps, because of the term $s(t)$. A different trick works for every linear equation of the first order. We bring the $x$ to the left and multiply the whole equation by $e^{t}$:
+\[
+e^{t}\,\frac{dx}{dt} + e^{t}\,x = \sigma\,e^{t}\,s(t).
+\]
+The left-hand side is exactly what the product rule gives for the derivative of a product:
+\[
+\frac{d}{dt}\bigl(e^{t}x(t)\bigr) = e^{t}\,\frac{dx}{dt} + e^{t}\,x(t).
+\]
+The equation has therefore become
+\[
+\frac{d}{dt}\bigl(e^{t}x(t)\bigr) = \sigma\,e^{t}\,s(t).
+\]
+We integrate from $0$ to $t$. We write $u$ for the time inside the integral, so that it is not confused with the upper limit $t$:
+\[
+e^{t}x(t) - x(0) = \sigma\int_0^t e^{u}\,s(u)\,du .
+\]
+Multiplying through by $e^{-t}$ gives the solution of the linear equation for any given source $s(t)$.
+
+\label{prop:1.2.linear}\textbf{Solution of the linear equation.} The equation
+\[
+\frac{dx}{dt} = -x + \sigma\,s(t)
+\]
+has the solution
+\[
+x(t) = e^{-t}\,x(0) + \sigma\int_0^t e^{-(t-u)}\,s(u)\,du .
+\]
+
+We check this by putting it back into the equation. At time zero the integral runs over an interval of length zero, so the formula gives $x(0)$. For the derivative we need the rule for differentiating an integral whose upper limit and integrand both depend on $t$:
+\[
+\frac{d}{dt}\int_0^t F(t,u)\,du = F(t,t) + \int_0^t \frac{\partial F}{\partial t}(t,u)\,du .
+\]
+Here
+\[
+F(t,u) = \sigma\,e^{-(t-u)}\,s(u), \qquad F(t,t) = \sigma\,s(t), \qquad \frac{\partial F}{\partial t}(t,u) = -\sigma\,e^{-(t-u)}\,s(u),
+\]
+so that
+\begin{align*}
+\frac{dx}{dt} &= -e^{-t}\,x(0) + \sigma\,s(t) - \sigma\int_0^t e^{-(t-u)}\,s(u)\,du \\
+&= -\Bigl(e^{-t}\,x(0) + \sigma\int_0^t e^{-(t-u)}\,s(u)\,du\Bigr) + \sigma\,s(t) \\
+&= -x(t) + \sigma\,s(t),
+\end{align*}
+which is the equation.
+
+Notice that we never needed to know what $s$ was. Smooth or jagged, the source goes into the same formula. The first term of the formula is the starting value running down as before. The integral adds up all the pushes that came in at earlier times $u$, and each push has been running down since it came in, by the factor
+\[
+e^{-(t-u)} .
+\]
+
+The trick worked because $x$ appears to the first power, so the product rule can gather two terms into one derivative. There is a more general reason. Suppose we have two sources and know what each does by itself. What happens if we put both in at once? For a linear equation the answer is the \textbf{principle of superposition}.
+
+\label{thm:1.2.superposition}\textbf{Superposition.} Let $x_1$ be the solution of the linear equation with source $s_1$, and $x_2$ the solution with source $s_2$, so that
+\[
+\frac{dx_1}{dt} = -x_1 + \sigma\,s_1(t), \qquad \frac{dx_2}{dt} = -x_2 + \sigma\,s_2(t).
+\]
+Then the sum $x_1 + x_2$ is the solution with the sum of the two sources:
+\[
+\frac{d}{dt}(x_1 + x_2) = -(x_1 + x_2) + \sigma\bigl(s_1(t) + s_2(t)\bigr).
+\]
+
+To see this, we add the two equations, left side to left side and right side to right side:
+\[
+\frac{dx_1}{dt} + \frac{dx_2}{dt} = -x_1 - x_2 + \sigma\,s_1(t) + \sigma\,s_2(t) = -(x_1 + x_2) + \sigma\bigl(s_1(t) + s_2(t)\bigr).
+\]
+
+The effects of separate pushes therefore add. This is what allows us to cut the source into little pieces and add up their effects in an integral, each piece acting as if the others were absent.
+
+Superposition holds for linear equations and for no others. If the equation contained a square of $x$, it would fail, because
+\[
+(x_1 + x_2)^2 = x_1^2 + 2x_1x_2 + x_2^2,
+\]
+which has a cross term in the middle. The cross term ties the two solutions together, so that what one push does depends on what the other pushes have already done.
+
+\subsection{An Equation With No Formula}\label{sec:1.2.4}
+
+We now try an equation that is not linear. The following looks hardly more difficult than the plain equation:
+\[
+\frac{dx}{dt} = t - x^2, \qquad x(0) = 0 .
+\]
+On the right there is a drive that grows steadily with time and a loss that grows faster as $x$ gets bigger. Neither of our tricks works. Dividing by something does not separate the variables, because $t$ and $x$ are added. No factor makes the left side a derivative of a product, because $x$ appears squared.
+
+One might think that we have only not been clever enough. In this case that is wrong. Equations of the form
+\[
+\frac{dx}{dt} = a\,x^2 + b\,t^{n},
+\]
+with constants $a$ and $b$, were studied by Riccati and the Bernoullis in the eighteenth century. They found some powers of $t$ for which the equation can be solved. Liouville settled in 1841 exactly which powers these are.
+
+\label{thm:1.2.liouville}\textbf{Liouville's result.} The equation
+\[
+\frac{dx}{dt} = a\,x^2 + b\,t^{n},
+\]
+with nonzero constants $a$ and $b$, can be solved in a finite formula, built from elementary functions and integrals of them, only for the powers
+\[
+n = -2 \qquad\text{and}\qquad n = \frac{-4k}{2k \pm 1}, \quad k = 0, 1, 2, \ldots .
+\]
+
+We do not prove this, because the proof belongs to a different subject. We only check whether our equation is on the list. It has
+\[
+a = -1, \qquad b = 1, \qquad n = 1,
+\]
+and $n = 1$ is not on the list, since
+\[
+\frac{-4k}{2k+1} = 1 \;\Rightarrow\; k = -\tfrac{1}{6}, \qquad \frac{-4k}{2k-1} = 1 \;\Rightarrow\; k = \tfrac{1}{6},
+\]
+and neither value is a whole number. No amount of cleverness helps, because no such formula exists.
+
+We can at least give the solution a name. We write
+\[
+x = \frac{1}{v}\,\frac{dv}{dt}
+\]
+for a new unknown $v$. Then
+\[
+\frac{dx}{dt} = \frac{1}{v}\,\frac{d^2v}{dt^2} - \Bigl(\frac{1}{v}\,\frac{dv}{dt}\Bigr)^2 = \frac{1}{v}\,\frac{d^2v}{dt^2} - x^2,
+\]
+so the equation becomes
+\[
+\frac{d^2v}{dt^2} = t\,v .
+\]
+The solutions of this equation are called \textbf{Airy functions}, after the astronomer George Airy, who met them in his theory of the rainbow. This does not remove the difficulty. Airy functions are defined as the solutions of this equation, and to get their values we still have to compute them.
+
+The alternative is to follow the equation a little at a time. Suppose we know $x$ at some time $t_n$. Over a short step $h$, the slope is very nearly
+\[
+t_n - x_n^2,
+\]
+and we step forward along it:
+\[
+x_{n+1} = x_n + h\,\bigl(t_n - x_n^2\bigr), \qquad t_{n+1} = t_n + h .
+\]
+This is the simplest numerical method. It is due to Euler and is called \textbf{Euler's method}. The idea does not depend on our particular right-hand side, so it works for any equation of the first order.
+
+\label{def:1.2.euler}\textbf{Euler's method.} For the equation
+\[
+\frac{dx}{dt} = f(x,t), \qquad x(t_0) = x_0,
+\]
+Euler's method with step $h$ computes
+\[
+x_{n+1} = x_n + h\,f(x_n, t_n), \qquad t_{n+1} = t_n + h, \qquad n = 0, 1, 2, \ldots .
+\]
+
+Our equation has
+\[
+f(x,t) = t - x^2 .
+\]
+Figure~\ref{fig:1.2.b} compares Euler's method with a very accurate solution.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/s12_b.pdf}
+\caption{The nonlinear equation of Section~\ref{sec:1.2.4}, started at zero, computed with a very small step (line) and by Euler's method with steps of 0.25 (circles).}
+\label{fig:1.2.b}
+\end{figure}
+
+Time runs along the bottom and $x$ goes up the side. The line is the solution computed so accurately that its error is far below the thickness of the line. The circles are Euler's method with the coarse step
+\[
+h = 0.25 .
+\]
+The circles lag behind the line where it curves upward, because each step uses the slope at its beginning, which is the smallest slope over the step. They catch up, and pass the line slightly, where the curve bends over.
+
+If we make the step smaller, Euler's value at
+\[
+t = 2
+\]
+approaches the accurate value
+\[
+x(2) = 1.1936 .
+\]
+We compute this with the following code. The accurate value is Euler's method again, with steps of one ten-thousandth, so small that the error is far below the fourth decimal.
+
+Consider the following code, which runs Euler's method for several steps and prints the error at time 2:
+\begin{lstlisting}
+f = lambda x, t: t - x**2             # the right-hand side of dx/dt = t - x^2
+def euler(h, T=2.0):
+    x, t = 0.0, 0.0                   # start at zero
+    for n in range(round(T / h)):     # T/h steps to reach time T
+        x = x + h * f(x, t)           # Euler step: slope at the start of the step
+        t = t + h
+    return x
+
+xc = euler(0.0001); print(f"careful x(2) = {xc:.4f}")   # a very small step
+for h in [0.25, 0.1, 0.01, 0.001]:
+    xe = euler(h)
+    print(f"h = {h:5.3f}  steps = {round(2/h):4d}", end="  ")
+    print(f"x(2) = {xe:.4f}  error = {xe - xc:+.4f}")
+\end{lstlisting}
+Output:
+\begin{lstlisting}[language={}]
+careful x(2) = 1.1936
+h = 0.250  steps =    8  x(2) = 1.1978  error = +0.0042
+h = 0.100  steps =   20  x(2) = 1.1946  error = +0.0010
+h = 0.010  steps =  200  x(2) = 1.1937  error = +0.0001
+h = 0.001  steps = 2000  x(2) = 1.1936  error = +0.0000
+\end{lstlisting}
+
+Table~\ref{tab:1.2.euler} shows the same numbers side by side.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{rrrr}
+\toprule
+step $h$ & number of steps & Euler's $x(2)$ & error of Euler's $x(2)$ \\
+\midrule
+0.250 & 8 & 1.1978 & $+0.0042$ \\
+0.100 & 20 & 1.1946 & $+0.0010$ \\
+0.010 & 200 & 1.1937 & $+0.0001$ \\
+0.001 & 2000 & 1.1936 & $+0.0000$ \\
+\bottomrule
+\end{tabular}
+\caption{Euler's method on the equation of Section~\ref{sec:1.2.4}, started at zero. For each of four steps, the value it gives at time 2 and how far that is from the accurate value 1.1936.}
+\label{tab:1.2.euler}
+\end{table}
+
+Notice the last column. Every time the step is made ten times smaller, the error goes down about ten times as well. \textbf{The error of Euler's method is roughly proportional to the step.} The accurate value, with its step of 0.0001, should therefore be off by only about a millionth, so all four of its decimals can be trusted. It also agrees to five decimals with the value obtained from the Airy functions, although this is not an independent test, since the Airy functions are themselves computed in a similar way.
+
+We have obtained the number we wanted without any formula, at the price of a great deal of arithmetic, which a computer does well.
+
+Some nonlinear equations do have formulas. The equation
+\[
+\frac{dx}{dt} = -x^3, \qquad x(0) = 1,
+\]
+can be separated as we separated the plain equation. Dividing by the cube of $x$ gives
+\[
+\frac{1}{x^3}\,\frac{dx}{dt} = \frac{d}{dt}\Bigl(-\frac{1}{2x^2}\Bigr) = -1,
+\]
+so that
+\[
+\frac{1}{2x(t)^2} - \frac{1}{2x(0)^2} = t, \qquad \frac{1}{x(t)^2} = 1 + 2t, \qquad x(t) = \frac{1}{\sqrt{1 + 2t}} .
+\]
+We confirm this by differentiating:
+\[
+\frac{dx}{dt} = -\frac{1}{2}\,(1+2t)^{-3/2}\cdot 2 = -(1+2t)^{-3/2} = -x^3 .
+\]
+Such cases are exceptions, and a slightly more complicated equation has no formula.
+
+The same holds with noise in the equation. \textbf{Linear stochastic differential equations can be solved analytically, and nearly all others require numerical methods.} In this course we do both. We study numerical methods because they work for nearly every equation. We also find analytical solutions for certain stochastic differential equations, because they tell us directly how such equations behave and because they are the standard against which we test the numerical methods.
+
+\subsection{The General Form of an SDE}\label{sec:1.2.5}
+
+The equations we study nearly always take one form. Until we can state it more safely in Section~\ref{sec:1.3}, we use it as a working definition.
+
+\label{def:1.2.sde}\textbf{Stochastic differential equation.} An equation is a \textbf{stochastic differential equation}, or \textbf{SDE}, if it can be written as
+\[
+\frac{dx}{dt} = f(x,t) + g(x,t)\,\xi(t),
+\]
+where $f$ and $g$ are deterministic functions and $\xi(t)$ is the noise term.
+
+A function is \textbf{deterministic} if it gives a definite number, the same every time, when we give it the values of $x$ and $t$. All the randomness is in the third ingredient, $\xi(t)$, which is called the \textbf{noise term}. If we drop the noise, $f$ alone gives the ordinary differential equation we started from, and $g$ determines how strongly the noise acts, which may depend on $x$ and on the time.
+
+Our noisy runs have this form. The equation that drew the thin lines of Figure~\ref{fig:1.2.a} is
+\[
+\frac{dx}{dt} = -x + \sigma\,\xi(t), \qquad \sigma = 0.3,
+\]
+so that
+\[
+f(x,t) = -x, \qquad g(x,t) = \sigma .
+\]
+Here $g$ is a constant, because the uncertainty sits in a source term added from outside.
+
+The uncertainty could also be in a parameter. Suppose the rate at which $x$ runs down is not exactly one but fluctuates about one. Then
+\[
+\frac{dx}{dt} = -\bigl(1 + \sigma\,\xi(t)\bigr)\,x = -x - \sigma\,x\,\xi(t),
+\]
+which has the same form with
+\[
+f(x,t) = -x, \qquad g(x,t) = -\sigma x .
+\]
+The noise now acts more strongly when $x$ is large.
+
+Both equations are linear, because $f$ and $g$ contain $x$ only to the first power. This is what the definition requires.
+
+\label{def:1.2.linsde}\textbf{Linear SDE.} A stochastic differential equation is \textbf{linear} if
+\[
+f(x,t) = a(t)\,x + b(t), \qquad g(x,t) = c(t)\,x + d(t),
+\]
+for some given functions $a$, $b$, $c$ and $d$ of time.
+
+We can now return to the question of a formula for the thin lines. Our noisy equation is the linear equation of Section~\ref{sec:1.2.3} with the source
+\[
+s(t) = \xi(t),
+\]
+and for that equation we found, for any source,
+\[
+x(t) = e^{-t}\,x(0) + \sigma\int_0^t e^{-(t-u)}\,s(u)\,du .
+\]
+With the start at one, the formula for the thin lines should therefore be
+\[
+x(t) = e^{-t} + \sigma\int_0^t e^{-(t-u)}\,\xi(u)\,du .
+\]
+Does this solve the problem? Only in part. The formula is only as good as the integral in it, and to compute the integral we need to know what $\xi(t)$ is. The thin lines of Figure~\ref{fig:1.2.a} show that the source jumps about from moment to moment far more wildly than any function we have integrated before, and it is not clear that an ordinary integral of such a thing makes sense. We leave open what $\xi(t)$ is until Section~\ref{sec:2.7}.
+
+There is a useful hint here. What we were able to write down was an integral of the noise, and no derivative of anything. This suggests that the safe way to state any equation of this kind, linear or not, is to integrate it and write it as an integral equation.
+
+\subsection*{What's Next?}
+
+In this section, we learned that:
+\begin{itemize}
+\item the plain equation has the solution
+\[ \frac{dx}{dt} = -x,\quad x(0) = 1 \qquad\Longrightarrow\qquad x(t) = e^{-t}; \]
+\item a linear equation with a source $s(t)$ of strength $\sigma$ is solved, whatever the source, by
+\[ \frac{dx}{dt} = -x + \sigma\,s(t) \qquad\Longrightarrow\qquad x(t) = e^{-t}x(0) + \sigma\int_0^t e^{-(t-u)}s(u)\,du ; \]
+\item linear equations obey superposition, so the effects of separate sources add;
+\item most nonlinear equations have no formula for their solution, and Liouville proved this for
+\[ \frac{dx}{dt} = t - x^2 ; \]
+\item such equations are solved numerically, for example with Euler's steps
+\[ x_{n+1} = x_n + h\,f(x_n, t_n) ; \]
+\item as for ordinary differential equations, usually only linear SDEs can be solved analytically, and the course treats both numerical methods and analytical solutions;
+\item an SDE typically has the form below, with $f$ and $g$ deterministic and $\xi(t)$ the noise term:
+\[ \frac{dx}{dt} = f(x,t) + g(x,t)\,\xi(t). \]
+\end{itemize}
+
+Our noisy example has $f(x,t) = -x$ and $g(x,t) = \sigma$, and what $\xi(t)$ is remains open until Section~\ref{sec:2.7}. In Section~\ref{sec:1.3}, we write a differential equation as an integral equation, which does not need the slope of the path, and we see what is left to define when the right-hand side is noise.
