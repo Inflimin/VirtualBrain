@@ -1,0 +1,373 @@
+\section{How We Study SDEs}\label{sec:1.2}
+
+In Section~\ref{sec:1.1}, we added a source that fluctuates in time to the equation of the decaying quantity and found that the solution is a family of curves. The equation without the source is easy, since we can write its solution as a formula. The question is how much of this carries over. Can we write a formula for the equation with the source, and what do we do with equations for which no formula exists?
+
+In this section, we sort equations into those that can be solved with a formula and those that cannot. The position of this course is the following. Only linear equations can usually be solved analytically, and most equations that arise in applications need numerical methods. The course treats both. Analytic solutions of linear equations also serve as tests for the numerical methods, because we know the exact answer to compare with. We solve the plain equation, solve the linear equation with a given source, meet an equation with no formula, compute its solution with Euler's method, and then write the general form of a stochastic differential equation.
+
+\subsection{Solving the Plain Equation}\label{sec:1.2.1}
+
+We start with the equation from Section~\ref{sec:1.1},
+
+\begin{equation*}
+\frac{dx}{dt} = -x, \qquad x(0) = 1.
+\end{equation*}
+
+We divide both sides by $x$, which is allowed as long as $x$ is not zero, and obtain
+
+\begin{equation*}
+\frac{1}{x}\frac{dx}{dt} = -1.
+\end{equation*}
+
+By the chain rule, the left-hand side is the derivative of $\ln x$ with respect to $t$, so
+
+\begin{equation*}
+\frac{d}{dt}\ln x = -1.
+\end{equation*}
+
+Integrating both sides gives
+
+\begin{equation*}
+\ln x = -t + C,
+\end{equation*}
+
+where $C$ is a constant. Taking the exponential gives
+
+\begin{equation*}
+x(t) = e^{C} e^{-t}.
+\end{equation*}
+
+The starting value requires
+
+\begin{equation*}
+e^{C} = 1, \qquad C = 0,
+\end{equation*}
+
+and therefore
+
+\begin{equation*}
+x(t) = e^{-t}.
+\end{equation*}
+
+The check is the same as in Section~\ref{sec:1.1}. The derivative of $e^{-t}$ is $-e^{-t}$, which equals $-x$, and the value at time $0$ is $1$. The solution takes the values
+
+\begin{equation*}
+x(1) = e^{-1} = 0.3679, \qquad x(2) = e^{-2} = 0.1353, \qquad x(3) = e^{-3} = 0.0498.
+\end{equation*}
+
+\subsection{The Linear Equation with a Source}\label{sec:1.2.2}
+
+A first-order equation is \textbf{linear} when the unknown $x$ and its derivative appear only to the first power and are not multiplied by each other. The equation with a source from Section~\ref{sec:1.1} is linear:
+
+\begin{equation}\label{eq:linsource}
+\frac{dx}{dt} = -x + \sigma\, s(t), \qquad x(0) = 1.
+\end{equation}
+
+Here $s(t)$ is a given function of time. We can solve this equation for any source with an \textbf{integrating factor}, which is a function we multiply the equation by so that the left-hand side becomes a single derivative.
+
+We multiply both sides of Equation~\eqref{eq:linsource} by $e^{t}$ and move the term with $x$ to the left:
+
+\begin{equation*}
+e^{t}\frac{dx}{dt} + e^{t}x = \sigma\, e^{t}s(t).
+\end{equation*}
+
+By the product rule, the left-hand side is the derivative of $e^{t}x$, so
+
+\begin{equation*}
+\frac{d}{dt}\bigl(e^{t}x\bigr) = \sigma\, e^{t}s(t).
+\end{equation*}
+
+We integrate from $0$ to $t$, using $u$ as the integration variable:
+
+\begin{equation*}
+e^{t}x(t) - x(0) = \sigma\int_0^t e^{u}s(u)\,du.
+\end{equation*}
+
+Multiplying by $e^{-t}$ and using the starting value $1$ gives the solution formula
+
+\begin{equation}\label{eq:linsol}
+\boxed{\,x(t) = e^{-t} + \sigma\int_0^t e^{-(t-u)}s(u)\,du\,}
+\end{equation}
+
+We verify the formula by differentiating. We write the integral as $e^{-t}$ times $\int_0^t e^{u}s(u)\,du$. We need the rule for differentiating an integral with a variable upper limit: if $g$ is continuous, then
+
+\begin{equation*}
+\frac{d}{dt}\int_0^t g(u)\,du = g(t).
+\end{equation*}
+
+With the product rule and this rule, the derivative of the solution is
+
+\begin{equation*}
+\frac{dx}{dt} = -e^{-t} - \sigma e^{-t}\int_0^t e^{u}s(u)\,du + \sigma e^{-t}e^{t}s(t).
+\end{equation*}
+
+The first two terms together equal $-x(t)$, and the product $e^{-t}e^{t}$ is $1$, so
+
+\begin{equation*}
+\frac{dx}{dt} = -x(t) + \sigma\, s(t).
+\end{equation*}
+
+At time $0$ the integral is zero, so the starting value is $1$. The formula solves the equation.
+
+The factor $e^{-(t-u)}$ in Equation~\eqref{eq:linsol} has a meaning. The source at time $u$ pushes $x$ at that moment, and the push then decays at the rate of the equation. After the time $t - u$ has passed, only the fraction $e^{-(t-u)}$ of it is left. A push from the present, with $u = t$, counts fully. A push from one time unit ago counts with the factor $e^{-1} = 0.3679$. The first term, $e^{-t}$, is the noise-free solution, and the integral is the accumulated effect of all pushes.
+
+\subsection{Superposition}\label{sec:1.2.3}
+
+Linear equations have a useful property. Suppose $x_1$ solves
+
+\begin{equation*}
+\frac{dx_1}{dt} = -x_1 + s_1(t),
+\end{equation*}
+
+and $x_2$ solves
+
+\begin{equation*}
+\frac{dx_2}{dt} = -x_2 + s_2(t).
+\end{equation*}
+
+Adding the two equations gives
+
+\begin{equation*}
+\frac{d}{dt}(x_1 + x_2) = -(x_1 + x_2) + s_1(t) + s_2(t).
+\end{equation*}
+
+\textbf{The important property is that the sum $x_1 + x_2$ solves the same linear equation with the source $s_1 + s_2$.} This is \textbf{superposition}. In the same way, multiplying $x_1$ and $s_1$ by a constant gives another solution. Equation~\eqref{eq:linsol} uses this property, since the solution is the sum of the noise-free solution $e^{-t}$ and the response to the source.
+
+Superposition fails when the equation is not linear. Consider the equation
+
+\begin{equation*}
+\frac{dx}{dt} = -x^{2}.
+\end{equation*}
+
+If $x_1$ and $x_2$ both solve it, the sum has the derivative
+
+\begin{equation*}
+\frac{d}{dt}(x_1 + x_2) = -x_1^{2} - x_2^{2}.
+\end{equation*}
+
+The equation for the sum would require
+
+\begin{equation*}
+-(x_1 + x_2)^{2} = -x_1^{2} - x_2^{2} - 2x_1x_2.
+\end{equation*}
+
+The two expressions differ by the cross term $2x_1x_2$, which is not zero in general. The sum is therefore not a solution.
+
+\subsection{An Equation with No Formula}\label{sec:1.2.4}
+
+Now consider the equation
+
+\begin{equation}\label{eq:riccati}
+\frac{dx}{dt} = t - x^{2}, \qquad x(0) = 0.
+\end{equation}
+
+The method of Section~\ref{sec:1.2.1} needs the right-hand side to separate into a function of $x$ times a function of $t$, and here the terms are added. The method of Section~\ref{sec:1.2.2} needs the equation to be linear, and here $x$ is squared. Neither method applies.
+
+The equation is a special case of the Riccati equation, in which the right-hand side has the form $a x^{2} + b t^{n}$. For Equation~\eqref{eq:riccati} we have the constants $-1$ and $1$ and the exponent $1$. Liouville showed that such an equation can be solved by integrals of elementary functions only when the exponent is $n = -2$ or
+
+\begin{equation*}
+n = -\frac{4k}{2k \pm 1}
+\end{equation*}
+
+for an integer $k$. Our exponent $1$ is not on this list. Hence no formula built from elementary functions and integrals of them exists.
+
+We can still name the solution. The substitution of $v'/v$ for $x$ turns Equation~\eqref{eq:riccati} into the linear second-order equation
+
+\begin{equation*}
+v'' = t\,v,
+\end{equation*}
+
+whose solutions are called Airy functions. This gives the solution a name, but it gives no formula we can evaluate with elementary operations, so a numerical method is needed.
+
+A nonlinear equation can have a formula, and we should not think all of them are hopeless. Consider
+
+\begin{equation*}
+\frac{dx}{dt} = -x^{3}, \qquad x(0) = 1.
+\end{equation*}
+
+Separating variables gives
+
+\begin{equation*}
+x^{-3}\,dx = -dt.
+\end{equation*}
+
+Integrating both sides gives
+
+\begin{equation*}
+-\frac{1}{2x^{2}} = -t + C.
+\end{equation*}
+
+The starting value gives
+
+\begin{equation*}
+C = -\frac{1}{2},
+\end{equation*}
+
+so
+
+\begin{equation*}
+\frac{1}{x^{2}} = 1 + 2t, \qquad x(t) = \frac{1}{\sqrt{1 + 2t}}.
+\end{equation*}
+
+As a check, the derivative is
+
+\begin{equation*}
+\frac{dx}{dt} = -(1 + 2t)^{-3/2} = -x^{3}.
+\end{equation*}
+
+\subsection{Euler's Method}\label{sec:1.2.5}
+
+When no formula exists, we compute the solution step by step. Suppose we know $x(t)$ at one time and want the value a short time $h$ later. The equation tells us the slope $dx/dt$ at the present time. If the slope stayed constant over the step, the change in $x$ would be the slope times the step. This gives
+
+\begin{equation*}
+x(t + h) \approx x(t) + h\,\frac{dx}{dt}.
+\end{equation*}
+
+For a general equation $dx/dt = f(x,t)$, the slope is $f(x(t),t)$. \textbf{Euler's method} starts at the known value $x_0$ at time $t_0$ and repeats the step
+
+\begin{equation*}
+x_{i+1} = x_i + h\, f(x_i, t_i), \qquad t_{i+1} = t_i + h.
+\end{equation*}
+
+We apply the method to Equation~\eqref{eq:riccati}. Figure~\ref{fig:1.2.b} compares the points of Euler's method with step $0.25$ to an accurate solution curve.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{figs/s12_b.pdf}
+\caption{The solution of $dx/dt = t - x^{2}$, $x(0) = 0$ (curve) and the points of Euler's method with step $h = 0.25$ (circles).}\label{fig:1.2.b}
+\end{figure}
+
+The circles in Figure~\ref{fig:1.2.b} lie close to the curve but not exactly on it. The reason is that the true slope changes during each step, while the method uses the slope at the start of the step. A smaller step lets the method follow the curve more closely. To measure this, we compute $x(2)$ with several steps. The reference is an Euler computation with the very small step $0.0001$, which gives $1.1936$.
+
+Consider the following code.
+
+\begin{lstlisting}
+def euler(f, x0, T, h):
+    n = int(round(T / h))
+    x, t = x0, 0.0
+    for _ in range(n):
+        x = x + h * f(x, t)
+        t = t + h
+    return x
+
+f = lambda x, t: t - x**2
+reference = euler(f, 0.0, 2.0, 0.0001)
+print("reference x(2) =", round(reference, 4))
+print("  h        steps   Euler x(2)   error")
+for h in (0.25, 0.1, 0.01, 0.001):
+    xe = euler(f, 0.0, 2.0, h)
+    print(f"{h:6.3f} {int(round(2/h)):8d} {xe:12.4f} {xe - reference:+9.4f}")
+\end{lstlisting}
+
+Output:
+
+\begin{lstlisting}[language={}]
+reference x(2) = 1.1936
+  h        steps   Euler x(2)   error
+ 0.250        8       1.1978   +0.0042
+ 0.100       20       1.1946   +0.0010
+ 0.010      200       1.1937   +0.0001
+ 0.001     2000       1.1936   +0.0000
+\end{lstlisting}
+
+Table~\ref{tab:euler} collects the results.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{rrrr}
+\toprule
+Step $h$ & Number of steps & Euler value of $x(2)$ & Error \\
+\midrule
+0.25 & 8 & 1.1978 & $+0.0042$ \\
+0.1 & 20 & 1.1946 & $+0.0010$ \\
+0.01 & 200 & 1.1937 & $+0.0001$ \\
+0.001 & 2000 & 1.1936 & $+0.0000$ \\
+\bottomrule
+\end{tabular}
+\caption{Euler's method for $dx/dt = t - x^{2}$, $x(0) = 0$, at $t = 2$.}\label{tab:euler}
+\end{table}
+
+Notice that each time the step becomes ten times smaller, the error becomes about ten times smaller. \textbf{The error of Euler's method is roughly proportional to the step.} The price of accuracy is the number of steps, which grows in the same proportion. We do not analyze the error further here. Chapter 4 does that.
+
+\subsection{The General Form of an SDE}\label{sec:1.2.6}
+
+We now return to equations with a fluctuating term. We write the general form as
+
+\begin{equation}\label{eq:sde}
+\frac{dx}{dt} = f(x,t) + g(x,t)\,\xi(t).
+\end{equation}
+
+Here $f$ and $g$ are deterministic functions of $x$ and $t$, and $\xi(t)$ is the fluctuating term, which we call the \textbf{noise}. The function $f$ gives the part of the rate of change that we can predict, and $g$ says how strongly the noise acts, possibly depending on the present value of $x$.
+
+The two equations of Section~\ref{sec:1.1} are examples. The equation with an added source,
+
+\begin{equation*}
+\frac{dx}{dt} = -x + \sigma\,\xi(t),
+\end{equation*}
+
+has the functions
+
+\begin{equation*}
+f = -x, \qquad g = \sigma.
+\end{equation*}
+
+The equation with a fluctuating rate, in which the noise $\sigma\xi(t)$ plays the role of $r(t)$, is
+
+\begin{equation*}
+\frac{dx}{dt} = -x - \sigma\,x\,\xi(t),
+\end{equation*}
+
+and has the functions
+
+\begin{equation*}
+f = -x, \qquad g = -\sigma x.
+\end{equation*}
+
+An SDE is \textbf{linear} when it has the form
+
+\begin{equation*}
+\frac{dx}{dt} = a(t)\,x + b(t) + \bigl(c(t)\,x + d(t)\bigr)\xi(t),
+\end{equation*}
+
+so that both $f$ and $g$ are of first degree in $x$. The added source is linear, with the coefficient functions
+
+\begin{equation*}
+a = -1, \quad b = 0, \quad c = 0, \quad d = \sigma.
+\end{equation*}
+
+The fluctuating rate is linear, with
+
+\begin{equation*}
+a = -1, \quad b = 0, \quad c = -\sigma, \quad d = 0.
+\end{equation*}
+
+The added-source equation is Equation~\eqref{eq:linsource} with the source $s$ replaced by $\xi$. Equation~\eqref{eq:linsol} then gives the formula
+
+\begin{equation*}
+x(t) = e^{-t} + \sigma\int_0^t e^{-(t-u)}\xi(u)\,du.
+\end{equation*}
+
+Figure~\ref{fig:1.2.a} shows the noise-free solution together with the five runs of Section~\ref{sec:1.1}. The formula describes each of these runs, one for each realization of the noise.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{figs/s12_a.pdf}
+\caption{The solution $e^{-t}$ (thick) and five runs of $dx/dt = -x + \sigma\xi(t)$ with $\sigma = 0.3$ (thin).}\label{fig:1.2.a}
+\end{figure}
+
+This formula does not settle the matter yet. To evaluate it, we need to know what the integral of $\xi$ is, and we do not know what $\xi$ is. We note, however, that in the formula $\xi$ appears only inside an integral. The noise is never differentiated or evaluated at a single time on its own. This suggests that we should state the equation itself in terms of integrals. Section~\ref{sec:1.3} does this. What the noise $\xi$ is, we find in Section~\ref{sec:2.7}, and the integral of the noise is defined in Section~\ref{sec:3.4}.
+
+\subsection*{What's Next?}
+
+In this section, we learned that:
+
+\begin{itemize}
+\item Only linear equations can usually be solved analytically, so most equations need numerical methods, and analytic solutions serve as tests for them.
+\item The equation $dx/dt = -x$ is solved by dividing by $x$ and using the chain rule, which gives the values $0.3679$, $0.1353$ and $0.0498$ at times 1, 2 and 3.
+\item The linear equation with a source is solved with the integrating factor $e^{t}$, which gives a solution formula with the factor $e^{-(t-u)}$ inside an integral over the source.
+\item Linear equations obey superposition, and nonlinear equations do not, because of cross terms such as $2x_1x_2$.
+\item The equation with right-hand side $t - x^{2}$ has no formula, but Euler's method computes its solution, with an error roughly proportional to the step.
+\item The general form of an SDE has a deterministic part $f$ and a noise part with the coefficient $g$, and it is linear when $f$ and $g$ are of first degree in $x$.
+\item The formula for the noisy linear equation is not yet a solution, because we do not know the integral of $\xi$.
+\end{itemize}
+
+The formula contains the noise only inside an integral. Section~\ref{sec:1.3} replaces the derivative in the equation by an integral, so that the equation can make sense even when the solution has no slope.

@@ -1,0 +1,224 @@
+\section{Why Stochastic Differential Equations}\label{sec:1.1}
+
+In a first course on ordinary differential equations, we learned to describe how a quantity changes in time. We write an equation for the rate of change, give the value at the starting time, and find one curve that satisfies both. Given the equation and the starting value, the curve is completely determined.
+
+Many systems do not behave that way. A small gust of wind, a molecule that reacts a little earlier than expected, or a measurement that is slightly off all act on the system in a way we cannot predict. If we add such an unpredictable source to an equation, there is no longer one curve to find. Every run of the system gives a different curve.
+
+In this section, we study one equation to see what changes when an unpredictable source is added. We then ask which questions replace ``what is the solution?'', look at three areas where such equations are used, and separate two kinds of uncertainty. We end with the idea of an effective description, which explains why a random source is a useful model.
+
+\subsection{An Equation with One Solution}\label{sec:1.1.1}
+
+Consider the equation
+
+\begin{equation}\label{eq:ode}
+\frac{dx}{dt} = -x, \qquad x(0) = 1, \qquad 0 \le t \le 5.
+\end{equation}
+
+The quantity $x$ could be the amount of a substance that decays at a rate proportional to the amount present. The solution is
+
+\begin{equation*}
+x(t) = e^{-t}.
+\end{equation*}
+
+We check it by substitution. The derivative of the proposed solution is
+
+\begin{equation*}
+\frac{dx}{dt} = -e^{-t} = -x,
+\end{equation*}
+
+so the equation holds. At the starting time the proposed solution has the value
+
+\begin{equation*}
+x(0) = e^{0} = 1,
+\end{equation*}
+
+so the starting value holds as well. Figure~\ref{fig:1.1.a} shows the curve. At time $1$ the solution has fallen to $0.368$, and at time $5$ it is $0.0067$, which are the values of
+
+\begin{equation*}
+e^{-1} = 0.368, \qquad e^{-5} = 0.0067.
+\end{equation*}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{figs/s11_a.pdf}
+\caption{The solution $x(t) = e^{-t}$ of the equation $dx/dt = -x$ with $x(0) = 1$.}\label{fig:1.1.a}
+\end{figure}
+
+Notice that the curve in Figure~\ref{fig:1.1.a} is the same every time we solve the equation. This is the picture we carry from ordinary differential equations: one equation, one starting value, one curve.
+
+\subsection{Adding a Fluctuating Source}\label{sec:1.1.2}
+
+Now we add a term to the right-hand side. We write
+
+\begin{equation}\label{eq:noisy}
+\frac{dx}{dt} = -x + \sigma\, s(t), \qquad x(0) = 1,
+\end{equation}
+
+where the number $\sigma$, equal to $0.3$, sets the strength of the source and $s(t)$ is a \textbf{source term that fluctuates in time}. By this we mean a term that takes a new, unpredictable value at every moment, so that we cannot write it as a formula in advance. What kind of object $s(t)$ is, we leave open for now. Section~\ref{sec:1.2} introduces the notation we will use for it, and Chapter 2 makes it precise.
+
+To see the effect, we ran the equation five times on a computer, with time step $0.001$ and the same starting value in each run. Figure~\ref{fig:1.1.b} shows the five curves together with the solution $e^{-t}$ of the equation without the source.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{figs/s11_b.pdf}
+\caption{Five runs of the equation $dx/dt = -x + \sigma s(t)$ with $\sigma = 0.3$ (thin lines) and the solution $e^{-t}$ of the equation without the source (dashed).}\label{fig:1.1.b}
+\end{figure}
+
+Notice three things in Figure~\ref{fig:1.1.b}. First, the five curves are all different, although the equation and the starting value are identical. Second, the curves wander around the dashed curve and do not follow it. Third, the curves do not settle down to zero. At time $5$ the dashed curve is at $0.0067$, while the five runs lie between $-0.20$ and $0.18$.
+
+\textbf{The important distinction is that the solution of an equation with a fluctuating source is a family of curves, each with its own probability of occurring.} Drawing five curves shows a few members of the family. It does not show the family itself.
+
+A \textbf{stochastic differential equation} is a differential equation in which some term fluctuates in time. Equation~\eqref{eq:noisy} is the first example we meet.
+
+\subsection{Questions About a Family of Curves}\label{sec:1.1.3}
+
+If there is no single solution curve, the question ``what is $x(3)$?'' has no single answer. We replace it by questions about the whole family, and we mention three.
+
+The first question is about the average. If we ran the equation many times and averaged the values $x(3)$, what number would we get? This average is called the \textbf{expectation} of $x(3)$, and we write it as
+
+\begin{equation*}
+\E[x(3)].
+\end{equation*}
+
+The second question is about the spread. Do the runs stay close to each other at time 3, or do they scatter widely? Here we only describe the spread in words. A precise definition comes with the variance in Section~\ref{sec:1.4} to Section~\ref{sec:1.11}, where we recall the language of probability.
+
+The third question is about an event. For example, we may ask how likely it is that $x$ is negative at some time. We write this chance as
+
+\begin{equation*}
+\P(x < 0).
+\end{equation*}
+
+The question matters in Figure~\ref{fig:1.1.b}. Every one of the five runs goes below zero at some time between time $0$ and time $5$, and the earliest crossing happens at about time $1.7$. For an amount of a chemical, a negative value has no meaning, so the model would need to be changed. We return to this in Section~\ref{sec:1.1.5}.
+
+\subsection{Applications}\label{sec:1.1.4}
+
+Equations with fluctuating terms are used wherever the unpredictable part of a system matters for the answer. We describe three areas.
+
+In \textbf{weather forecasting}, the equations of the atmosphere are deterministic, but the starting state is only known through imprecise measurements. In addition, processes that are smaller than the grid of the model, such as the formation of clouds, act on the resolved quantities in a way the model does not follow in detail. A forecast is therefore a set of possible futures with probabilities, and not one future.
+
+In \textbf{chemical reactions}, a reaction occurs when molecules meet, and the moments at which they meet are random. When a vessel holds only a small number of molecules, the amount of a substance changes in jumps at random times, and the curve of the amount differs from run to run.
+
+In the \textbf{trajectories of vessels in aerospace}, the path of a rocket or a satellite depends on forces that are not known exactly, such as wind gusts during ascent, small variations in thrust and errors in the sensors that measure the position. A designer needs the spread of the possible paths, for example to know how likely the vessel is to leave a safe corridor.
+
+In each area the uncertainty comes from something that is either too small, too fast or too numerous to follow in the model.
+
+\subsection{Uncertain Parameter and Uncertain Equation}\label{sec:1.1.5}
+
+Not every kind of uncertainty makes a stochastic differential equation. We compare two cases.
+
+In the first case, we are unsure about a number in the equation. Suppose the decay rate in Equation~\eqref{eq:ode} is a number $a$ that lies between $0.8$ and $1.2$, and we do not know which value it has. The equation becomes
+
+\begin{equation*}
+\frac{dx}{dt} = -a x, \qquad x(0) = 1,
+\end{equation*}
+
+and its solution is
+
+\begin{equation*}
+x(t) = e^{-a t}.
+\end{equation*}
+
+At time $1$ the three rates $0.8$, $1$ and $1.2$ give
+
+\begin{equation*}
+e^{-0.8} = 0.449, \qquad e^{-1} = 0.368, \qquad e^{-1.2} = 0.301.
+\end{equation*}
+
+Figure~\ref{fig:1.1.c} shows the three curves.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{figs/s11_c.pdf}
+\caption{The solutions $e^{-at}$ for three decay rates $a = 0.8$, $a = 1$ and $a = 1.2$.}\label{fig:1.1.c}
+\end{figure}
+
+Every curve in Figure~\ref{fig:1.1.c} is smooth. Once the number $a$ is known, the whole curve is known. This is an ordinary differential equation with a random number in it. It is not a stochastic differential equation, because no term fluctuates in time.
+
+In the second case, the equation itself fluctuates. Suppose the decay rate changes at every moment, so that it equals $1 + r(t)$ with a source $r(t)$ of the kind we met in Equation~\eqref{eq:noisy}. The equation becomes
+
+\begin{equation*}
+\frac{dx}{dt} = -\bigl(1 + r(t)\bigr)\, x, \qquad x(0) = 1.
+\end{equation*}
+
+This is a stochastic differential equation. Notice that the source multiplies $x$. When $x$ is small, the pushes are small as well. Figure~\ref{fig:1.1.d} shows five runs of this equation, computed with the same random numbers as the runs in Figure~\ref{fig:1.1.b}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{figs/s11_d.pdf}
+\caption{Five runs of $dx/dt = -(1 + r(t))x$ with the same random numbers as in Figure~\ref{fig:1.1.b} (thin lines) and the solution $e^{-t}$ (dashed).}\label{fig:1.1.d}
+\end{figure}
+
+The curves in Figure~\ref{fig:1.1.d} stay above zero. At time $5$ the five runs lie between $0.0032$ and $0.0068$, close to the dashed curve at $0.0067$. The reason is that the source is multiplied by $x$, so a run that approaches zero also receives smaller pushes. In Figure~\ref{fig:1.1.b} the source is added, and a run near zero is pushed with the same strength as a run far from zero. It therefore crosses zero. For an amount of a chemical, the second model is the better choice.
+
+The two models also differ in their spread. Consider the following code, which repeats the computation behind Figure~\ref{fig:1.1.b} and Figure~\ref{fig:1.1.d}. Each step advances $x$ by the deterministic change $-x\,\Delta t$ plus a push of size $\sigma\sqrt{\Delta t}$ times a standard normal random number. The method itself is explained in Section~4.6, and the reason for the factor $\sqrt{\Delta t}$ in Chapter 2.
+
+\begin{lstlisting}
+import numpy as np
+
+T, dt, sigma, nruns = 5.0, 0.001, 0.3, 5
+n = int(round(T / dt))
+rng = np.random.default_rng(11)
+add = np.empty((nruns, n + 1)); add[:, 0] = 1.0
+mul = np.empty((nruns, n + 1)); mul[:, 0] = 1.0
+for k in range(n):
+    z = rng.standard_normal(nruns)
+    add[:, k + 1] = add[:, k] - add[:, k] * dt + sigma * np.sqrt(dt) * z
+    mul[:, k + 1] = mul[:, k] - mul[:, k] * dt - sigma * mul[:, k] * np.sqrt(dt) * z
+
+t = np.linspace(0, T, n + 1)
+i3 = int(round(3 / dt))
+print("exp(-1) =", round(np.exp(-1), 3), " exp(-5) =", round(np.exp(-5), 4))
+print("additive, x(5) of the five runs:", np.round(add[:, -1], 2))
+print("additive, first time below zero:", np.round([t[np.argmax(r < 0)] for r in add], 2))
+print("additive, spread at t = 3:", round(add[:, i3].std(), 2))
+print("fluctuating rate, x(5):", np.round(mul[:, -1], 4))
+print("fluctuating rate, spread at t = 3:", round(mul[:, i3].std(), 3))
+print("fluctuating rate, minimum over all runs:", round(mul.min(), 4))
+\end{lstlisting}
+
+Output:
+
+\begin{lstlisting}[language={}]
+exp(-1) = 0.368  exp(-5) = 0.0067
+additive, x(5) of the five runs: [-0.05 -0.2  -0.18  0.18 -0.03]
+additive, first time below zero: [1.69 3.08 2.28 3.2  2.63]
+additive, spread at t = 3: 0.19
+fluctuating rate, x(5): [0.0068 0.0049 0.0056 0.0032 0.0053]
+fluctuating rate, spread at t = 3: 0.012
+fluctuating rate, minimum over all runs: 0.0032
+\end{lstlisting}
+
+The spread at time $3$ is about $0.19$ for the added source and about $0.012$ for the fluctuating rate. Both runs use the same random numbers. The difference comes from the way the source enters the equation, since at time $3$ the solution $e^{-t}$ is only $0.0498$ and the multiplied source acts on a small value.
+
+\subsection{Effective Descriptions}\label{sec:1.1.6}
+
+A random source in an equation does not claim that nature rolls dice. It is a way to describe the effect of many things that we choose not to follow. An \textbf{effective description} is a model that replaces a complicated system with many hidden parts by a simpler one in which the combined effect of the hidden parts is represented by a random source.
+
+The historical example is a small particle in water. Under a microscope, the particle is seen to jitter along an irregular path. Einstein (1905) and Smoluchowski explained that the water molecules strike the particle from all sides, and that the sum of these impacts is not zero at every moment. Langevin (1908) then wrote an equation for the particle with a fluctuating force in place of the individual impacts. No one tracks each molecule. The equation of motion contains one term that stands for all of them.
+
+This description works when the hidden pushes have three properties:
+
+\begin{itemize}
+\item there are many of them;
+\item they happen rapidly compared with the time scale on which $x$ changes;
+\item they are nearly unrelated to each other.
+\end{itemize}
+
+When these conditions hold, the pushes add up to a source that fluctuates, and the details of single pushes do not matter for $x$. When they fail, for example when a single large push dominates, a different model is needed.
+
+\subsection*{What's Next?}
+
+In this section, we learned that:
+
+\begin{itemize}
+\item The equation $dx/dt = -x$ with $x(0) = 1$ has one solution, $e^{-t}$.
+\item Adding a source term that fluctuates in time gives a different curve on every run, so the solution is a family of curves with probabilities.
+\item For such a family we ask about the average, written $\E[x(3)]$, about the spread, and about the chance of an event such as $\P(x < 0)$.
+\item A stochastic differential equation is a differential equation in which some term fluctuates in time.
+\item Weather forecasting, chemical reactions and trajectories of vessels in aerospace are three areas where such equations are used, because the uncertainty there is too small, too fast or too numerous to follow.
+\item An uncertain number in an equation gives smooth curves and an ordinary differential equation, while a fluctuating term gives rough curves and a stochastic differential equation.
+\item A source that multiplies $x$ keeps the runs positive, while an added source lets them go negative.
+\item An effective description represents many hidden pushes by one random source, and it works when the pushes are many, rapid and nearly unrelated.
+\end{itemize}
+
+We have not yet said what we can do with such an equation. Section~\ref{sec:1.2} asks which of these equations can be solved with a formula, introduces Euler's method for the others, and writes the general form of a stochastic differential equation.

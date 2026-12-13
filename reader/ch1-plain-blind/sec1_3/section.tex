@@ -1,0 +1,161 @@
+\section{From the Differential Equation to the Integral}\label{sec:1.3}
+
+In Section~\ref{sec:1.2}, we wrote the general form of a stochastic differential equation,
+
+\begin{equation*}
+\frac{dx}{dt} = f(x,t) + g(x,t)\,\xi(t),
+\end{equation*}
+
+and found that the solution formula for the linear case contains the noise only inside an integral. This raises a problem. The equation uses the derivative $dx/dt$, and a derivative is the slope of a tangent. The curves in Figure~\ref{fig:1.1.b} wander so irregularly that it is not clear that they have a tangent at any point. If a solution has no slope, an equation that is written with a slope cannot hold.
+
+The way out is to write the equation with an integral instead of a derivative. An integral adds up small contributions, and it can make sense where a slope does not. In this section, we derive the integral form of a differential equation, show that it is equivalent to the original equation, check it on the equation from Section~\ref{sec:1.1}, and say what has to be defined next.
+
+\subsection{The Integral Equation}\label{sec:1.3.1}
+
+Consider the equation
+
+\begin{equation}\label{eq:ode13}
+\frac{dx}{dt} = f(x,t), \qquad x(t_0) = x_0.
+\end{equation}
+
+We integrate both sides over the time from $t_0$ to $t$, using $s$ as the integration variable so that it is not confused with the upper limit $t$. The left-hand side becomes
+
+\begin{equation*}
+\int_{t_0}^{t}\frac{dx}{ds}\,ds = x(t) - x(t_0),
+\end{equation*}
+
+by the fundamental theorem of calculus. The right-hand side becomes the integral of $f$ along the path, where $x(s)$ is the value of the solution at time $s$:
+
+\begin{equation*}
+\int_{t_0}^{t} f\bigl(x(s),s\bigr)\,ds.
+\end{equation*}
+
+Equating the two and using the starting value gives the \textbf{integral equation}
+
+\begin{equation}\label{eq:inteq}
+x(t) = x(t_0) + \int_{t_0}^{t} f\bigl(x(s),s\bigr)\,ds.
+\end{equation}
+
+Notice that Equation~\eqref{eq:inteq} is not a solution formula. The unknown path $x$ appears on the left and also inside the integral on the right. We cannot evaluate the right-hand side without knowing $x$. The equation states a property of the path, and does not compute it.
+
+\subsection{Equivalence of the Two Forms}\label{sec:1.3.2}
+
+We showed that every solution of Equation~\eqref{eq:ode13} satisfies Equation~\eqref{eq:inteq}. The converse also holds, under one condition. Suppose a path $x$ satisfies Equation~\eqref{eq:inteq}, and suppose that the function $f(x(s),s)$ is continuous in $s$ along the path.
+
+First, we put the time equal to the starting time. The integral over an interval of length zero is zero, so
+
+\begin{equation*}
+x(t_0) = x(t_0) + 0,
+\end{equation*}
+
+and the initial value is built into the equation. Second, we differentiate Equation~\eqref{eq:inteq} with respect to $t$. The first term on the right is constant. For the integral, the fundamental theorem of calculus applies because the integrand is continuous, and it gives
+
+\begin{equation*}
+\frac{dx}{dt} = f\bigl(x(t),t\bigr).
+\end{equation*}
+
+This is Equation~\eqref{eq:ode13}. \textbf{For a continuous integrand, the integral equation and the differential equation with its initial value say the same thing.}
+
+\subsection{Checking the Integral Equation}\label{sec:1.3.3}
+
+We check Equation~\eqref{eq:inteq} on the equation from Section~\ref{sec:1.1}, where the function $f$ is minus $x$ and the solution is $e^{-s}$. Along the path, the function $f$ takes the values
+
+\begin{equation*}
+f\bigl(x(s),s\bigr) = -e^{-s}.
+\end{equation*}
+
+The integral from $0$ to $1$ is
+
+\begin{equation*}
+\int_0^1 -e^{-s}\,ds = \Bigl[e^{-s}\Bigr]_0^1 = e^{-1} - 1 = -0.6321.
+\end{equation*}
+
+The right-hand side of Equation~\eqref{eq:inteq} at time $1$ is therefore
+
+\begin{equation*}
+1 + (-0.6321) = 0.3679,
+\end{equation*}
+
+and this equals the value of the solution at time 1,
+
+\begin{equation*}
+x(1) = e^{-1} = 0.3679.
+\end{equation*}
+
+We can read the integral as an area. Figure~\ref{fig:1.3.a} shows the function $-e^{-s}$ and the hatched region between the curve and the axis from $0$ to $1$. The region lies below the axis, so its area counts as negative, and it equals $-0.6321$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{figs/s13_a.pdf}
+\caption{The function $f(x(s),s) = -e^{-s}$ along the path, with the area from $s = 0$ to $t = 1$ hatched.}\label{fig:1.3.a}
+\end{figure}
+
+The path is the running total of this area, added to the starting value. Figure~\ref{fig:1.3.b} shows the path $e^{-s}$. By time $1$ it has fallen from $1$ to $0.368$, a drop of $0.632$, which is the size of the area in Figure~\ref{fig:1.3.a}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{figs/s13_b.pdf}
+\caption{The path $x(s) = e^{-s}$, which falls by $0.632$ between $s = 0$ and $t = 1$.}\label{fig:1.3.b}
+\end{figure}
+
+Now we check the numbers with a computer. We split the interval from $0$ to $1$ into $1000$ strips of width $0.001$ and add up the areas of the rectangles whose heights are the values of $-e^{-s}$ at the midpoints of the strips. For comparison, we also solve the differential equation with Euler's method from Section~\ref{sec:1.2}, with step $0.0001$, which takes $10000$ steps.
+
+Consider the following code.
+
+\begin{lstlisting}
+import numpy as np
+
+# area under f(x(s), s) = -exp(-s) from 0 to 1, midpoint rule, 1000 strips
+n = 1000
+width = 1.0 / n
+mid = (np.arange(n) + 0.5) * width
+area = np.sum(-np.exp(-mid)) * width
+print("area  =", round(area, 4))
+print("1 + area =", round(1 + area, 4))
+
+# Euler for dx/dt = -x, x(0) = 1, step 0.0001
+h = 0.0001
+x = 1.0
+for _ in range(10000):
+    x = x + h * (-x)
+print("Euler x(1) =", round(x, 4))
+\end{lstlisting}
+
+Output:
+
+\begin{lstlisting}[language={}]
+area  = -0.6321
+1 + area = 0.3679
+Euler x(1) = 0.3679
+\end{lstlisting}
+
+The area is $-0.6321$, one plus the area is $0.3679$, and Euler's method gives $0.3679$. The three computations agree with the calculation by hand.
+
+\subsection{Integrals of Irregular Functions}\label{sec:1.3.4}
+
+The integral form is useful because it asks less of the path. A derivative requires a tangent at every point, and a path built as a running total of a function does not always have one. As a simple example, suppose the function $f$ jumps from one value to another at some time. The running total of this function is continuous, and it has a corner at the time of the jump, where no tangent exists. The integral equation still makes sense for this path, and the differential equation does not.
+
+Consider now the noise. If $f$ depends on the highly irregular noise $\xi$, as in Equation~\eqref{eq:sde}, the path has no tangent in the ordinary sense. The integral equation for such an equation has the form
+
+\begin{equation*}
+x(t) = x(t_0) + \int_{t_0}^{t} f\bigl(x(s),s\bigr)\,ds + \int_{t_0}^{t} g\bigl(x(s),s\bigr)\,\xi(s)\,ds.
+\end{equation*}
+
+The first integral is an ordinary one. The second is the problem. We must give a definition of the integral of a function that is highly irregular. When the function is smooth, as in the example above, nothing new is needed, and the usual integral from calculus is enough.
+
+Two things follow. First, the value of an integral of noise changes from run to run, since the noise changes from run to run. The integral is therefore a random quantity, and to define it and to describe it we need random variables, with their distributions, averages and variances. Second, the definition of the integral itself is the task of Section~\ref{sec:3.4}, and it relies on Brownian motion, which Chapter 2 introduces.
+
+\subsection*{What's Next?}
+
+In this section, we learned that:
+
+\begin{itemize}
+\item Integrating both sides of a differential equation gives the integral equation with the initial value built in.
+\item For a continuous integrand, the integral equation implies the differential equation and the initial value, so the two forms are equivalent.
+\item The integral equation is not a solution formula, because the path appears on both sides.
+\item For the decay equation, the area under the function along the path is $-0.6321$, and the path falls by $0.632$ from $1$ to $0.3679$.
+\item The integral form can make sense for a path with no tangent, and what we must define next is the integral of a highly irregular function.
+\item The integral of noise is random, so we need random variables to describe it.
+\end{itemize}
+
+We now need the language of probability. Section~\ref{sec:1.4} starts with a coin game, in which we count the gain from tossing a coin ten times, and Sections 1.4 to 1.11 recall the distributions, averages and variances that we will need for the stochastic integral.
