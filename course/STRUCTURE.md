@@ -19,7 +19,7 @@ normal. Every formula on its own line. Every number checked by code. No exercise
 | 3 | Stochastic Integrals (sections 3.2, 3.4 are referred to from Chapter 1) | How is the integral of a noisy function defined? |
 | 4 | Numerical methods for SDEs (section 4.6 is referred to from Chapter 1) | How do we compute solutions, and how accurate are they? |
 
-Chapter 1 sections: 1.0 Course Overview, 1.1 Why Stochastic Differential Equations, 1.2 How We Study SDEs,
+Chapter 1 sections: 1.1 Why Stochastic Differential Equations, 1.2 How We Study SDEs,
 1.3 From the Differential Equation to the Integral, 1.4 Discrete Random Variables, 1.5 Continuous Random Variables,
 1.6 Expectation and Variance, 1.7 Four Inequalities, 1.8 Independence and i.i.d. Variables, 1.9 Normal Random
 Variables, 1.10 The Central Limit Theorem, 1.11 The Strong Law of Large Numbers.
@@ -31,27 +31,6 @@ Chapter 1 running example (from 1.4 on): toss a coin N times, gain 1 euro per he
 Chapter 1 running equation (1.1 to 1.3): dx/dt = -x, x(0) = 1, with a fluctuating source of strength sigma = 0.3.
 
 ---
-
-## 1.0 Course Overview
-
-Purpose: tell the reader what the course is, how it is assessed, and how Chapter 1 is built, so that 1.1 can start
-with the problem and not with logistics.
-
-Learning objectives. After this section the reader can:
-- state what the course covers (numerical methods for SDEs) and how it is assessed;
-- say what the three parts of Chapter 1 do: motivation (1.1 to 1.3), recap of probability (1.4 to 1.11), and the
-  link to Chapter 2.
-
-Must cover:
-- assessment: project 45 percent (different topics, groups of two), exam 45 percent (tests theoretical concepts),
-  homework 10 percent; schedule is posted later;
-- Python examples are given in the recap and posted on Brightspace;
-- the prerequisite assumed: a first course on ordinary differential equations and basic calculus;
-- the map of Chapter 1 in three or four sentences.
-
-Must not cover: any mathematics of SDEs.
-Links back: none (first section). Links forward: 1.1.
-Assets: none.
 
 ## 1.1 Why Stochastic Differential Equations
 
