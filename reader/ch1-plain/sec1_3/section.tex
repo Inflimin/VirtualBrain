@@ -1,148 +1,85 @@
 \section{From the Differential Equation to the Integral}\label{sec:1.3}
 
-In Section~\ref{sec:1.2}, we wrote a stochastic differential equation in the form of an ordinary differential equation with a noise term added. On the left is a rate of change. On the right is a function that tells us how fast $x$ changes at the position $x$ and the time $t$, and one part of it is noise.
+In Section~\ref{sec:1.2}, we wrote an SDE as an ordinary differential equation with a noise term added. The left side is a derivative, the slope of the path. The path of an SDE is pushed at every instant, and its direction changes at every instant, so it is unclear that the slope exists.
 
-This raises a problem. Noise jumps up and down at every instant and is never the same twice. A path that is pushed at every instant has no tangent we can draw, so it is unclear what the derivative of such a path means.
+We need a form of the equation that does not use the slope. Ordinary differential equations have one, the integral equation.
 
-We therefore look for a way to state the equation that does not use the slope at all. Ordinary equations have had such a form all along: the integral equation. In this section, we derive it, show that it is equivalent to the differential equation, check it on an example, and see what it asks us to define when the right-hand side is noise.
+In this section, we derive the integral equation, show that it is equivalent to the differential equation, verify it on an example, and state what must be defined when the right-hand side is noise.
 
-\subsection{Integrating the Equation}\label{sec:1.3.1}
+\subsection{Deriving the Integral Equation}\label{sec:1.3.1}
 
-We first leave out the noise. Take an ordinary differential equation for a variable $x(t)$, with a right-hand side $f$ that depends on the position and the time, and a given starting value $x_0$ at a time $t_0$:
-\[
-\dot x = \frac{dx}{dt} = f(x,t),
-\qquad
-x(t_0) = x_0 .
-\]
-
-We integrate both sides from the starting time $t_0$ up to a later time $t$. The time inside the integral needs another name, $s$, so that $t$ stays free as the upper limit. On the left we integrate a derivative, which we can always do by the fundamental theorem of calculus:
-\[
-\int_{t_0}^{t} \frac{dx}{ds}\,ds = x(t) - x(t_0).
-\]
-On the right, the function $f$ is evaluated along the path, at the position $x(s)$ where we are at the time $s$:
-\[
-\int_{t_0}^{t} f\bigl(x(s),s\bigr)\,ds .
-\]
-The two sides were equal before we integrated, so they are equal afterwards:
-\[
-x(t) - x(t_0) = \int_{t_0}^{t} f\bigl(x(s),s\bigr)\,ds .
-\]
-Bringing the starting value to the other side gives
-\[
-x(t) = x(t_0) + \int_{t_0}^{t} f\bigl(x(s),s\bigr)\,ds .
-\]
-
-We use this equation throughout the course. The result is the following.
-
-\textbf{Integral equation.} Let $x(t)$ obey
+Consider the ordinary differential equation
 \[
 \frac{dx}{dt} = f(x,t), \qquad x(t_0) = x_0 .
 \]
-Integrating as above gives
+We integrate both sides from $t_0$ to $t$. The variable of integration is called $s$, so that $t$ remains the upper limit. The left side integrates to
 \[
-x(t) = x(t_0) + \int_{t_0}^{t} f\bigl(x(s),s\bigr)\,ds .
+\int_{t_0}^{t} \frac{dx}{ds}\,ds = x(t) - x(t_0)
 \]
-This is the \textbf{integral equation} that belongs to the differential equation.
-
-The meaning is plain. Where we are at the time $t$ is where we started, plus everything that $f$ has contributed along the way, which the integral adds up.
-
-\subsection{Going Back From the Integral to the Derivative}\label{sec:1.3.2}
-
-We have gone from the differential equation to the integral equation. Can we go back? We want the two to be \textbf{equivalent}, so that a path satisfies the integral equation exactly when it satisfies the differential equation with its starting value. Otherwise we have no right to replace the one by the other.
-
-\label{prop:1.3.equiv}\textbf{Equivalence.} Suppose $f\bigl(x(s),s\bigr)$ is a continuous function of $s$ along the path. Then a path $x(t)$ satisfies the differential equation with its starting value if and only if it satisfies the integral equation:
+by the fundamental theorem of calculus. On the right side, the function $f$ is evaluated along the path:
 \[
-\frac{dx}{dt} = f(x,t), \quad x(t_0)=x_0
+\int_{t_0}^{t} f\bigl(x(s),s\bigr)\,ds .
+\]
+Equating the two sides and moving $x(t_0)$ to the right gives the following.
+
+\textbf{Integral equation.} The problem $dx/dt = f(x,t)$, $x(t_0) = x_0$ leads to
+\[
+x(t) = x_0 + \int_{t_0}^{t} f\bigl(x(s),s\bigr)\,ds .
+\]
+
+The position at time $t$ is the starting position plus the total contribution of $f$ along the way.
+
+\subsection{Equivalence of the Two Forms}\label{sec:1.3.2}
+
+We need to know that the integral equation says the same as the differential equation. Otherwise we may not use it in its place.
+
+\textbf{Equivalence.} Suppose $f\bigl(x(s),s\bigr)$ is continuous in $s$ along the path. Then
+\[
+\frac{dx}{dt} = f(x,t), \quad x(t_0) = x_0
 \qquad\Longleftrightarrow\qquad
-x(t) = x(t_0) + \int_{t_0}^{t} f\bigl(x(s),s\bigr)\,ds .
+x(t) = x_0 + \int_{t_0}^{t} f\bigl(x(s),s\bigr)\,ds .
 \]
-We may then speak of the differential form and the integral form of the same equation.
 
-We went from left to right in Section~\ref{sec:1.3.1} by integrating both sides. For the way back, suppose a path $x(t)$ satisfies
+The direction from left to right is Section~\ref{sec:1.3.1}. For the other direction, suppose the integral equation holds for all $t$. At $t = t_0$ the integral is over an interval of length zero, so
 \[
-x(t) = x_0 + \int_{t_0}^{t} f\bigl(x(s),s\bigr)\,ds
+x(t_0) = x_0 + \int_{t_0}^{t_0} f\bigl(x(s),s\bigr)\,ds = x_0 .
 \]
-at every time $t$. If we put the upper limit equal to the lower limit, the integral runs over an interval of length zero and gives zero:
+Differentiating the integral equation with respect to $t$, the constant $x_0$ gives zero, and the fundamental theorem gives the integrand at the upper limit:
 \[
-x(t_0) = x_0 + \int_{t_0}^{t_0} f\bigl(x(s),s\bigr)\,ds = x_0 + 0 = x_0 .
+\frac{dx}{dt} = f\bigl(x(t),t\bigr).
 \]
-The path starts where it should.
+Continuity of the integrand is what the fundamental theorem needs here.
 
-Next we differentiate both sides with respect to $t$. The constant $x_0$ gives nothing. The derivative of an integral with respect to its upper limit is the integrand evaluated at that limit, which is the fundamental theorem read the other way round. So
-\[
-\frac{dx}{dt} = \frac{d}{dt}\int_{t_0}^{t} f\bigl(x(s),s\bigr)\,ds = f\bigl(x(t),t\bigr).
-\]
-The path satisfies the differential equation as well. Each form follows from the other, so they are two ways of writing one problem.
-
-The second step needs $f\bigl(x(s),s\bigr)$ to be a decent function of $s$, continuous for example, which holds for the smooth equations of a first course.
-
-Notice that the integral equation does not give a solution. The right-hand side looks like a formula for $x(t)$, yet $x$ also appears inside the integral. We have the same problem in another form, and we still have to find the path that fits it. What we gain from the new form is described in Section~\ref{sec:1.3.4}.
+The integral equation is not a solution formula. The unknown $x$ is on both sides, so we have the same problem in a different form.
 
 \subsection{Example: Exponential Decay}\label{sec:1.3.3}
 
-We apply this to the example we have carried through Sections~\ref{sec:1.1} and~\ref{sec:1.2}. It is the simplest linear equation, starting at the value $1$ at the time $0$:
+We take the equation of the previous sections:
 \[
-\frac{dx}{dt} = -x,
-\qquad
-x(0) = 1 .
+\frac{dx}{dt} = -x, \qquad x(0) = 1,
 \]
-Recall that its solution is the decaying exponential
+with the solution $x(t) = e^{-t}$. Here $f(x,t) = -x$, so along the path
 \[
-x(t) = e^{-t},
+f\bigl(x(s),s\bigr) = -e^{-s},
 \]
-because
-\[
-\frac{d}{dt}\,e^{-t} = -e^{-t} = -x(t),
-\]
-and at the start
-\[
-e^{0} = 1 .
-\]
-
-The right-hand side is
-\[
-f(x,t) = -x,
-\]
-which does not depend on the time. Along the path it becomes
-\[
-f\bigl(x(s),s\bigr) = -x(s) = -e^{-s}.
-\]
-We start at
-\[
-t_0 = 0, \qquad x_0 = 1,
-\]
-so the integral equation reads
+and the integral equation with $t_0 = 0$ and $x_0 = 1$ is
 \[
 x(t) = 1 + \int_{0}^{t} \bigl(-x(s)\bigr)\,ds .
 \]
-
-Does the exponential satisfy it? We put it in and do the integral:
+We insert the solution and integrate:
 \[
-1 + \int_{0}^{t} \bigl(-e^{-s}\bigr)\,ds
-= 1 + \Bigl[\,e^{-s}\,\Bigr]_{0}^{t}
-= 1 + \bigl(e^{-t} - 1\bigr)
-= e^{-t}.
+1 + \int_{0}^{t} \bigl(-e^{-s}\bigr)\,ds = 1 + \Bigl[\,e^{-s}\,\Bigr]_{0}^{t} = 1 + e^{-t} - 1 = e^{-t} .
 \]
-It does, at every time $t$.
-
-To have numbers, we stop the clock at
+The equation holds for every $t$. At $t = 1$ the integral is
 \[
-t = 1 .
+\int_{0}^{1} \bigl(-e^{-s}\bigr)\,ds = e^{-1} - 1 = 0.3679 - 1 = -0.6321,
 \]
-The integral is
+so that
 \[
-\int_{0}^{1} \bigl(-e^{-s}\bigr)\,ds = e^{-1} - 1 = 0.3679 - 1 = -0.6321 ,
-\]
-and the integral equation gives
-\[
-x(1) = 1 + (-0.6321) = 0.3679 ,
-\]
-which is
-\[
-e^{-1} = 0.3679 .
+x(1) = 1 - 0.6321 = 0.3679 = e^{-1} .
 \]
 
-Figure~\ref{fig:1.3.a} shows the integral as an area.
+Figure~\ref{fig:1.3.a} shows the function $f$ along the path and the integral as an area.
 
 \begin{figure}[H]
 \centering
@@ -151,7 +88,7 @@ Figure~\ref{fig:1.3.a} shows the integral as an area.
 \label{fig:1.3.a}
 \end{figure}
 
-The time $s$ runs along the bottom. The curve is the right-hand side $f$ along the path, which is how fast $x$ changes at each moment. It is not the path. It starts at $-1$, because at the start $x$ is $1$ and the rate is minus that. It then rises towards zero, because the smaller $x$ gets, the slower it decays. The integral is the area between the curve and the axis up to the time $1$. This area lies under the axis, so it counts as negative, with size $0.632$.
+The curve is the rate of change of $x$, and it must not be confused with the path. It starts at $-1$ and approaches zero as $x$ decreases. The hatched area up to $t = 1$ lies below the axis and has size $0.632$.
 
 Figure~\ref{fig:1.3.b} shows the path itself.
 
@@ -162,25 +99,23 @@ Figure~\ref{fig:1.3.b} shows the path itself.
 \label{fig:1.3.b}
 \end{figure}
 
-The curve is now the path $x(s)$. It starts at the height $1$ and has come down to $0.368$ by the time $1$, so it has fallen by
+The path falls from $1$ to $0.368$, a drop of
 \[
-1 - 0.368 = 0.632 ,
+1 - 0.368 = 0.632,
 \]
-which is the size of the hatched area in Figure~\ref{fig:1.3.a}. \textbf{The path falls by exactly the area under its rate.} In this example that is all the integral equation says.
+which equals the size of the hatched area. \textbf{The path changes by the area under its rate.}
 
-Here we knew the answer because we could do the integral by hand. Suppose we could not. A simple way to find the area is to cut it into a thousand thin strips between $0$ and $1$, each of width
+We now check both forms on a computer without using the exact solution. For the integral, we cut $[0,1]$ into $1000$ strips of width
 \[
-ds = 0.001 ,
+ds = 0.001
 \]
-and treat each strip as a rectangle whose height is the rate at its middle. The sum of height times width over all strips is very nearly the area.
-
-To check that this area is the drop, we also compute the path from the differential equation alone. Euler's method from Section~\ref{sec:1.2} does this without any area. With the step
+and add height times width, with the height taken at the middle of each strip. For the differential equation, we use Euler's method from Section~\ref{sec:1.2.4} with step
 \[
-h = 0.0001
+h = 0.0001,
 \]
-it takes ten thousand steps to reach the time $1$.
+which needs $10000$ steps.
 
-Consider the following code, which does both computations:
+Consider the following code:
 \begin{lstlisting}
 import numpy as np
 
@@ -209,44 +144,33 @@ area     = -0.6321
 1 + area = 0.3679
 Euler    = 0.3679
 \end{lstlisting}
-The strips add up to $-0.6321$, so the integral equation gives $0.3679$. Euler's steps, which use no area, give $0.3679$ as well, to four places.
+The integral form and Euler's method agree to four decimals.
 
-\subsection{What Is Left to Define}\label{sec:1.3.4}
+\subsection{What Remains to Be Defined}\label{sec:1.3.4}
 
-We return to the question from the opening of this section: what can an equation mean when its right-hand side jumps at every instant? The integral form never needs the slope of the path. It only needs the right-hand side added up along the path, which gives an area:
+The integral form uses no slope. It only needs the integral
 \[
 \int_{t_0}^{t} f\bigl(x(s),s\bigr)\,ds .
 \]
+A path may be too irregular to have a slope anywhere, but upward and downward variations can cancel in a sum, so an integral may still exist.
 
-Adding up is more forgiving than taking a slope. A curve can wiggle so violently that no tangent exists anywhere, and yet the upward and downward wiggles can nearly cancel in a sum, so that the total is well defined.
+\textbf{Our task is to define the integral of $f\bigl(x(s),s\bigr)$ when $f$ is highly irregular.} For a smooth $f$, the integral of calculus is enough, as in the example above. For noise it is not. We give the definition in Section~\ref{sec:3.4}, after Chapter~2 has described the noise.
 
-\textbf{What we have to do is define the integral}
-\[
-\int_{t_0}^{t} f\bigl(x(s),s\bigr)\,ds
-\]
-\textbf{when $f$ is highly irregular.} For a smooth $f$, such as the decaying exponential of our example, there is no difficulty, because the area under a smooth curve is the ordinary integral of calculus. When $f$ contains noise, there is no smooth curve to take the area under, and it is not obvious that the area has a meaning. It can be given a meaning if we are careful. We build the integral in Section~\ref{sec:3.4}.
+\subsection{Why We Need Random Variables}\label{sec:1.3.5}
 
-\subsection{From Integrals to Random Variables}\label{sec:1.3.5}
+The integral of noise is itself random. We cannot state its value for a single run, just as we cannot state the result of one coin toss. We can ask for its distribution: its average, its typical distance from the average, and the probability of a large deviation.
 
-Before we can build that integral, we need to know more about the quantities we are adding. The noise is random, so the right-hand side along the path is random, and so is the integral that adds it up. We cannot give its value in any one run, just as we cannot say how a coin will fall.
-
-What we can hope to give is its \textbf{distribution}. What is its average? How far does it typically stray from the average? How likely is a large excursion? These are questions about random variables, their distributions, their averages and their variances.
-
-We therefore review the most important properties of random variables in Sections~\ref{sec:1.4} to~\ref{sec:1.11}. We work out small examples in Python as we go, so that each property can be seen on the computer as well as derived on paper.
+These are properties of random variables. Sections~\ref{sec:1.4} to~\ref{sec:1.11} recall the properties we need, with Python examples.
 
 \subsection*{What's Next?}
 
 In this section, we learned that:
 \begin{itemize}
-\item an ordinary differential equation with a starting value can be integrated from $t_0$ to $t$;
-\item the result is the integral equation
-\[
-x(t) = x(t_0) + \int_{t_0}^{t} f\bigl(x(s),s\bigr)\,ds ;
-\]
-\item the two forms are equivalent, because differentiating the integral equation gives back the differential equation and putting $t = t_0$ gives back the starting value;
-\item in the example of exponential decay, with solution $e^{-t}$, the area under $f$ up to the time $1$ is $-0.632$, and the path falls from $1$ to $0.368$;
-\item the integral form needs no slope, only an area, so it can still make sense when $f$ is highly irregular;
-\item the integral of a noisy $f$ is defined in Section~\ref{sec:3.4}.
+\item integrating $dx/dt = f(x,t)$ gives $x(t) = x_0 + \int_{t_0}^{t} f(x(s),s)\,ds$;
+\item the integral form and the differential form are equivalent when $f$ along the path is continuous;
+\item in the example $dx/dt = -x$, the area under $f$ up to $t = 1$ is $-0.632$, and the path falls from $1$ to $0.368$ by that amount;
+\item the integral form needs no slope, so it may make sense for irregular paths;
+\item we must define the integral of an irregular $f$, which is done in Section~\ref{sec:3.4}, and for this we need random variables.
 \end{itemize}
 
-The integral of noise is itself random, so we need the language of random variables before we can define it. In Section~\ref{sec:1.4}, we start with the simplest random variables, the throw of a die and the toss of a coin, and with the coin game in which we toss a coin $N$ times and gain one euro for each head.
+We begin the recap of probability with the simplest random variables. In Section~\ref{sec:1.4}, we study the throw of a die and the toss of a coin, and the game in which a coin is tossed $N$ times and one euro is won for each head.
